@@ -55,6 +55,14 @@ export const THEMES: Record<ThemeId, Theme> = {
   christmas,
 };
 
+/**
+ * True only for a real theme id. `'constructor' in THEMES` is also true, so a
+ * plain `in` check lets a crafted value through to code that expects a theme.
+ */
+export function isThemeId(value: unknown): value is ThemeId {
+  return typeof value === 'string' && Object.prototype.hasOwnProperty.call(THEMES, value);
+}
+
 export function getTheme(id: ThemeId): Theme {
   return THEMES[id];
 }

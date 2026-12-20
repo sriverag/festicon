@@ -1,6 +1,6 @@
 import { renderIcon, resolveIconName } from '../render.js';
 import { getCurrentTheme, subscribe } from '../runtime/store.js';
-import { THEMES, type ThemeId } from '../themes/index.js';
+import { isThemeId, type ThemeId } from '../themes/index.js';
 
 /**
  * <festive-icon name="home" size="24" label="Home"></festive-icon>
@@ -22,7 +22,7 @@ function pinnedTheme(el: Element): ThemeId | null | undefined {
   const t = el.getAttribute('theme');
   if (t === null || t === 'auto') return undefined;
   if (t === 'none' || t === 'off') return null;
-  return t in THEMES ? (t as ThemeId) : undefined;
+  return isThemeId(t) ? t : undefined;
 }
 
 abstract class FestiveBase extends BaseElement {

@@ -28,8 +28,10 @@ const out = await build({ entryPoints: ['demo/main.ts'], bundle: true, format: '
 const js = out.outputFiles[0].text.replace(/<\/script/g, '<\\/script');
 // One self-contained file: the stylesheets are inlined where page.css imports them.
 const css = readFileSync('demo/css/page.css', 'utf8').replace(/@import url\("\.\/([\w.-]+)"\);/g, (_, f) => readFileSync(`demo/css/${f}`, 'utf8').trim());
+// The page carries copies of Lucide's icons, so it carries their licence too.
+const notice = `/*\nThis page inlines 14 icons from lucide-static, unmodified. Their licence:\n\n${readFileSync('node_modules/lucide-static/LICENSE', 'utf8').trim().replace(/\*\//g, '* /')}\n*/`;
 const html = readFileSync('demo/index.html', 'utf8')
-  .replace('/*CSS*/', () => css.trim())
+  .replace('/*CSS*/', () => `${css.trim()}\n${notice}`)
   .replace('<!--APP-->', () => `<script type="module">${js}</script>`);
 mkdirSync('demo/dist', { recursive: true });
 writeFileSync('demo/dist/index.html', html);

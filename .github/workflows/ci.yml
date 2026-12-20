@@ -5,6 +5,9 @@ on:
   schedule:
     # Weekly, so the date-table freshness test fires even without commits.
     - cron: '17 6 * * 1'
+# The workflow only reads the code; it needs no write access and uses no secrets.
+permissions:
+  contents: read
 jobs:
   test:
     runs-on: ubuntu-latest

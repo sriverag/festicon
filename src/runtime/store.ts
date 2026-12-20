@@ -1,6 +1,6 @@
 import { getActiveFestival, type ActiveFestival, type ResolveOptions } from '../calendar/resolve.js';
 import { detectRegion } from '../calendar/regions.js';
-import { THEMES, type ThemeId } from '../themes/index.js';
+import { isThemeId, type ThemeId } from '../themes/index.js';
 
 /**
  * Global runtime: holds configuration, works out the current theme, and
@@ -42,13 +42,14 @@ function readOverride(): ThemeId | null | undefined {
   try {
     const q = new URLSearchParams(window.location.search).get('festive');
     if (q !== null) {
+      // Only a value that means something is remembered; anything else is ignored.
       if (q === 'auto' || q === '') window.localStorage?.removeItem(STORAGE_KEY);
-      else window.localStorage?.setItem(STORAGE_KEY, q);
+      else if (q === 'off' || q === 'none' || isThemeId(q)) window.localStorage?.setItem(STORAGE_KEY, q);
     }
     const v = q ?? window.localStorage?.getItem(STORAGE_KEY);
     if (!v || v === 'auto') return undefined;
     if (v === 'off' || v === 'none') return null;
-    return v in THEMES ? (v as ThemeId) : undefined;
+    return isThemeId(v) ? v : undefined;
   } catch {
     return undefined; // storage blocked (privacy mode, sandboxed iframe)
   }

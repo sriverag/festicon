@@ -1,6 +1,6 @@
 import {
   BASE_ICON_NAMES, FESTIVALS, REGIONS, THEMES, addDays, configure, day, detectRegion, enabledFestivals,
-  formatDay, getActiveFestival, getState, ordinal, startAutoSwap, toCalendarDay,
+  formatDay, getActiveFestival, getState, isThemeId, ordinal, startAutoSwap, toCalendarDay,
   type ActiveFestival, type BaseIconName, type FestiveConfig, type ThemeId,
 } from '../src/index.js';
 import '../src/adapters/web-component.js';
@@ -256,9 +256,9 @@ const hot = (window as unknown as { claude?: { hot?: { snapshot(fn: () => unknow
 hot?.snapshot(() => state);
 function start(saved: Partial<State> = {}) {
   if (saved && typeof saved === 'object') {
-    if (typeof saved.region === 'string' && (saved.region === '' || saved.region in REGIONS)) state.region = saved.region;
+    if (typeof saved.region === 'string' && (saved.region === '' || Object.keys(REGIONS).includes(saved.region))) state.region = saved.region;
     if (typeof saved.date === 'string' && /^\d{4}-\d\d-\d\d$/.test(saved.date)) state.date = saved.date;
-    if (saved.pick === 'auto' || saved.pick === 'none' || (typeof saved.pick === 'string' && saved.pick in THEMES)) state.pick = saved.pick as State['pick'];
+    if (saved.pick === 'auto' || saved.pick === 'none' || isThemeId(saved.pick)) state.pick = saved.pick as State['pick'];
     if (typeof saved.mono === 'boolean') state.mono = saved.mono;
     if (typeof saved.swap === 'boolean') state.swap = saved.swap;
     if (Array.isArray(saved.plus)) state.plus = saved.plus.filter((f) => typeof f === 'string');
