@@ -1,7 +1,7 @@
 /**
  * A small built-in icon set: 24×24, 2px round strokes, `currentColor`.
- * Same grid and stroke conventions as Lucide/Feather/Tabler, so festive
- * decorations line up identically on those libraries via `decorateSvg`.
+ * Same grid and stroke conventions as Lucide/Feather/Tabler, so the festive
+ * versions can stand in for those libraries' icons during a festival.
  *
  * Each entry is the inner markup of the <svg>.
  */
@@ -24,3 +24,25 @@ export const BASE_ICONS = {
 
 export type BaseIconName = keyof typeof BASE_ICONS;
 export const BASE_ICON_NAMES = Object.keys(BASE_ICONS) as BaseIconName[];
+
+/**
+ * Names other icon libraries use for the same icons (Lucide, Feather, Tabler,
+ * Heroicons, Material Symbols, Font Awesome, Phosphor), so an app can keep its
+ * library and swap in the festive version by the name it already uses.
+ */
+export const ICON_ALIASES: Record<string, BaseIconName> = {
+  house: 'home', 'home-2': 'home',
+  'magnifying-glass': 'search', 'search-normal': 'search', zoom: 'search',
+  person: 'user', profile: 'user', account: 'user', 'account-circle': 'user', 'user-round': 'user', 'user-circle': 'user',
+  cog: 'settings', gear: 'settings', 'cog-6-tooth': 'settings', sliders: 'settings', 'sliders-horizontal': 'settings', tune: 'settings', 'adjustments-horizontal': 'settings',
+  notifications: 'bell', notification: 'bell', 'bell-ring': 'bell',
+  favorite: 'heart', like: 'heart',
+  grade: 'star', 'star-rate': 'star',
+  'shopping-cart': 'cart', basket: 'cart', 'shopping-basket': 'cart',
+  envelope: 'mail', email: 'mail', inbox: 'mail',
+  event: 'calendar', 'calendar-days': 'calendar', 'calendar-today': 'calendar',
+  message: 'chat', 'message-square': 'chat', 'chat-bubble': 'chat', 'chat-bubble-left': 'chat', comment: 'chat',
+  delete: 'trash', 'trash-2': 'trash', 'trash-can': 'trash', bin: 'trash',
+  'folder-open': 'folder',
+  photo: 'image', picture: 'image',
+};

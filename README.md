@@ -1,6 +1,6 @@
 # festive-icons
 
-Icons that dress up for whatever is being celebrated **where your user is**: pumpkins around Halloween, a Santa hat in December, a diya for Diwali, a lantern for Lunar New Year, a crescent for Eid. They switch over **automatically at local midnight**, with no deploy, no cron job and no server.
+An icon set that is **redrawn for whatever is being celebrated where your user is**. Around Halloween the home icon becomes a haunted house, the profile icon a ghost, the cart carries a pumpkin. In December the profile wears a Santa hat and the cart carries a gift. There are 18 festive sets, from Diwali to Lunar New Year to Eid. The set switches **automatically at local midnight**, with no deploy, no cron job and no server.
 
 ```html
 <script type="module">
@@ -9,27 +9,35 @@ Icons that dress up for whatever is being celebrated **where your user is**: pum
 
 <festive-icon name="bell" label="Notifications"></festive-icon>
 
-<!-- or keep your existing icon library and just wrap it -->
-<festive-decor><svg class="lucide lucide-house">…</svg></festive-decor>
+<!-- or keep your existing icon library: your icon shows normally,
+     and the festive drawing takes its place during a festival -->
+<festive-swap name="house"><svg class="lucide lucide-house">…</svg></festive-swap>
 ```
 
 ## How it works
 
 ```
- date + region ──► calendar engine ──► active festival ──► theme ──► decorated icon
- (local midnight)   21 festivals,        "during" beats      corner badge
-                    7 calendar systems   "before"/"after"    + knockout mask
+ date + region ──► calendar engine ──► active festival ──► that festival's icon set
+ (local midnight)   21 festivals,        "during" beats      14 icons × 18 sets
+                    7 calendar systems   "before"/"after"
 ```
 
 1. **Calendar engine** (`src/calendar`) works out the observed days of each festival for any year. Fixed dates (Halloween), rules (4th Thursday of November), computus (Western and Orthodox Easter), and other calendars (Hebrew, Persian, Islamic Umm al-Qura via `Intl`). Lunar New Year, Diwali and Holi use checked date tables.
 2. **Regions** (`src/calendar/regions.ts`) decide which festivals show by default in 136 countries. The region comes from your user's profile, or failing that from their time zone (and then their language). Users can add their own celebrations (`celebrate`) or opt out (`exclude`).
 3. **Resolver** picks one festival per day. A festival on its actual days beats one that is approaching or winding down. Then priority. True ties (Christmas and Hanukkah overlap in 2027) alternate daily.
-4. **Renderer** puts a small decoration on the icon's top corner and cuts the icon away underneath it, like a notification badge. It works on any 24-grid icon, and on other viewBoxes too.
+4. **Icon sets** (`src/themes`, `src/icons/templates.ts`). Every one of the 14 icons has a drawing in every one of the 18 sets (252 in total, enforced by a test).
 5. **Runtime** re-checks at local midnight, when the tab becomes visible again, and hourly as a safety net (sleeping laptops, travellers changing time zone). It then pushes the change to every mounted icon.
 
-### Why decorations and not redrawn icon sets
+### How the sets are drawn
 
-Redrawing every icon for every festival is 14 icons × 18 themes = 252 drawings for the built-in set alone. It's thousands if you use Lucide or Material. A corner decoration scales to **any** icon library at zero extra cost and leaves your icons recognizable. Themes *can* replace specific icons when it's worth it (Halloween turns the `user` icon into a ghost), but use that sparingly.
+Each festival defines two or three **motifs** (pumpkin and bat; tree, gift and bauble) and its colours. Each icon is then drawn one of two ways:
+
+- **Drawn specially** where the festival has a natural counterpart. Halloween: haunted house, ghost, witch-hat bell. Christmas: Santa-hat profile, house with chimney and wreath, bell with a bow, tree-topper star. Lunar New Year: upturned eaves with a lantern in the doorway. Carnival: masked profile, bunting on the house. Día de Muertos: sugar-skull profile. About 25 icons so far.
+- **Built from a template** otherwise. The icon keeps the outline that makes it recognisable and carries the motif as part of the drawing: the item riding in the cart, the seal on the envelope, the picture on the calendar page, the knobs on the settings sliders.
+
+Templates are what make full coverage affordable, and they are the first place to invest if you want a set to feel more bespoke: add an entry under that theme's `icons`.
+
+All drawings use the same 24-unit grid and 2-unit round stroke as Lucide, Feather and Tabler. Outlines stay in `currentColor`, so they follow your text colour in light and dark mode. Motifs use the festival's colours, or `currentColor` with `mono`.
 
 ## Usage
 
@@ -49,7 +57,7 @@ configure({
 ```html
 <festive-icon name="home" size="24" label="Home"></festive-icon>
 <festive-icon name="cart" theme="none"></festive-icon>      <!-- pin plain -->
-<festive-decor mono><i class="material-icons">home</i></festive-decor>
+<festive-swap name="shopping_cart"><i class="material-icons">shopping_cart</i></festive-swap>
 ```
 
 ### React
@@ -59,23 +67,31 @@ import { FestiveIcon, Festive, useFestiveTheme } from 'festive-icons/react';
 import { House } from 'lucide-react';
 
 <FestiveIcon name="bell" label="Notifications" />
-<Festive><House /></Festive>                 // wrap any icon component
+<Festive name="house"><House /></Festive>    // keep your library; swapped during festivals
 const { theme, active } = useFestiveTheme(); // e.g. to theme a banner too
 ```
 
 Server-side rendering outputs plain icons. The client upgrades them after hydration, so a server and client in different time zones can't cause a hydration mismatch.
 
+### Keeping your own icon library
+
+`<festive-swap>` and `<Festive>` take the name your library uses (`house`, `shopping-cart`, `envelope`, `magnifying-glass`…) and map it to the matching festive drawing. Outside festivals your icon renders untouched. During one, the festive drawing replaces it at the same size.
+
+Two limits to know about:
+
+- Only the 14 icons listed in `src/icons/base.ts` have festive drawings. Any other icon stays plain during a festival. To cover more of your app, add the icon to `BASE_ICONS` and a template for it.
+- The festive drawings are outline icons. They sit well next to Lucide, Feather, Tabler and outline Heroicons, and will look out of place next to filled sets such as Material's default style.
+
 ### Strings: SSR, email, native
 
 ```ts
-import { renderIcon, decorateSvg, getActiveFestival } from 'festive-icons';
+import { renderIcon, getActiveFestival } from 'festive-icons';
 
 const theme = getActiveFestival(new Date(), { region: 'IN' })?.theme;
-renderIcon('mail', theme);                          // built-in icon → SVG string
-decorateSvg(readFileSync('lucide/house.svg', 'utf8'), theme);  // any library
+renderIcon('mail', theme);   // → SVG string
 ```
 
-`npm run icons:static` pre-renders every icon × theme to `dist-static/` along with a `manifest.json` of today's theme per region, for consumers that can't run JS.
+`npm run icons:static` pre-renders every icon in every set to `dist-static/` along with a `manifest.json` of today's set per region, for consumers that can't run JS.
 
 ### Options
 
@@ -87,7 +103,7 @@ decorateSvg(readFileSync('lucide/house.svg', 'utf8'), theme);  // any library
 | `timeZone` | Evaluate "today" in this IANA zone instead of the device's. |
 | `enabled` | Master switch. Bind it to a user setting. |
 | `force` | Pin a theme (or `null`) for QA, previews or a remote kill switch. |
-| `mono` / `tint` / `dir` | Single-colour decorations / recolour strokes / RTL placement. |
+| `mono` | Draw the whole icon in `currentColor`. |
 
 Add `?festive=halloween` to any URL to preview a theme (`?festive=off` to disable, `?festive=auto` to reset). The choice is remembered in localStorage.
 
@@ -122,9 +138,13 @@ Some regions have local tweaks. Philippine Christmas starts in September (the "-
 - **Sources disagree.** For Holi 2027–2030, the panchang and the Indian government gazette differ by a day. The table covers both days rather than picking one.
 - **Region defaults are a starting point**, not an authority on anyone's culture. Have people from your key markets review `regions.ts`. Festivals not modelled yet: Rosh Hashanah, Passover, Vesak, Mid-Autumn, Pongal, Kwanzaa, Pride, national days.
 
-## Design rules for decorations
+## Design rules for the artwork
 
-Flat, at most three colours, readable at 16px. Original, generic motifs only. **No snow**, because Christmas falls in summer in the southern hemisphere. No symbols that double as political or national emblems (Eid uses a crescent with a sparkle, not the crescent-and-star). Every decoration has a `mono` version that uses only `currentColor`, for strict design systems.
+- Original, generic motifs only. No characters, logos or brand art.
+- **No snow.** Christmas falls in summer in the southern hemisphere.
+- No symbols that double as political or national emblems. Ramadan and Eid use a crescent with a sparkle, and their star icon never carries a crescent.
+- **Nothing sacred on the trash icon.** By default the bin only takes the festival's colour on its lid. Halloween, Carnival and New Year's opt in to a motif.
+- Every icon must still read as itself. A cart is still a cart.
 
 ## Development
 
@@ -137,4 +157,4 @@ npm run demo         # → demo/dist/index.html (single self-contained page)
 npm run icons:static # → dist-static/
 ```
 
-Add a festival: add an entry to `FESTIVALS` (`src/calendar/festivals.ts`), a theme in `src/themes/index.ts`, add it to the relevant regions, and add a test with dates checked against at least two published sources.
+Add a festival: add an entry to `FESTIVALS` (`src/calendar/festivals.ts`), an icon set in `src/themes/index.ts` (motifs, colours and any specially drawn icons), add it to the relevant regions, and add a test with dates checked against at least two published sources.

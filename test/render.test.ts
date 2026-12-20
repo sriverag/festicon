@@ -1,58 +1,65 @@
-import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { decorateSvg, renderIcon } from '../src/render.js';
-import { BASE_ICON_NAMES } from '../src/icons/base.js';
+import { festiveArt, renderIcon, resolveIconName } from '../src/render.js';
+import { BASE_ICONS, BASE_ICON_NAMES, ICON_ALIASES } from '../src/icons/base.js';
 import { THEMES, type ThemeId } from '../src/themes/index.js';
 import { computeState } from '../src/runtime/store.js';
+
+const themeIds = Object.keys(THEMES) as ThemeId[];
 
 describe('rendering', () => {
   it('renders plain icons with no theme', () => {
     const svg = renderIcon('home', null);
-    expect(svg).not.toContain('mask');
+    expect(svg).toContain(BASE_ICONS.home);
     expect(svg).toContain('data-festive="none"');
   });
 
-  it('renders every icon × theme', () => {
-    for (const t of Object.keys(THEMES) as ThemeId[])
+  it('has a festive drawing of every icon in every theme', () => {
+    for (const t of themeIds)
       for (const n of BASE_ICON_NAMES) {
         const svg = renderIcon(n, t);
-        expect(svg).toMatch(/^<svg[\s\S]*<\/svg>$/);
-        expect(svg).toContain('festive-decoration');
+        expect(svg, `${t}/${n}`).toMatch(/^<svg[\s\S]*<\/svg>$/);
+        expect(festiveArt(n, t), `${t}/${n}`).not.toBe(BASE_ICONS[n]);
       }
   });
 
-  it('mono mode uses only currentColor', () => {
-    for (const t of Object.keys(THEMES) as ThemeId[]) {
-      const svg = renderIcon('star', t, { mono: true });
-      const deco = svg.slice(svg.indexOf('festive-decoration'));
-      expect(deco, t).not.toMatch(/#[0-9a-f]{3,6}/i);
+  it('resolves every colour class in the artwork', () => {
+    for (const t of themeIds) for (const n of BASE_ICON_NAMES) expect(renderIcon(n, t), `${t}/${n}`).not.toContain('class=');
+  });
+
+  it('gives each theme its own drawings', () => {
+    // Eid deliberately continues Ramadan's set (same crescent and lantern), so it is left out here.
+    const distinct = themeIds.filter((t) => t !== 'eid');
+    for (const n of BASE_ICON_NAMES) {
+      const drawings = new Set(distinct.map((t) => festiveArt(n, t)));
+      // The plain trash differs only by lid colour, which two themes share.
+      expect(drawings.size, n).toBeGreaterThanOrEqual(n === 'trash' ? distinct.length - 1 : distinct.length);
     }
   });
 
-  it('gives each instance a unique mask id', () => {
-    const ids = [renderIcon('home', 'halloween'), renderIcon('home', 'halloween')].map((s) => /mask id="([^"]+)"/.exec(s)![1]);
-    expect(ids[0]).not.toBe(ids[1]);
+  it('mono mode uses only currentColor', () => {
+    for (const t of themeIds) for (const n of BASE_ICON_NAMES) expect(renderIcon(n, t, { mono: true }), `${t}/${n}`).not.toMatch(/#[0-9a-f]{3,6}/i);
+  });
+
+  it('never puts a sacred symbol on the trash icon', () => {
+    const religious: ThemeId[] = ['ramadan', 'eid', 'easter', 'orthodox-easter', 'diwali', 'hanukkah', 'christmas', 'holi', 'nowruz'];
+    for (const t of religious) expect(festiveArt('trash', t), t).not.toContain('<g ');
+  });
+
+  it('never pairs a star with a crescent', () => {
+    for (const t of ['ramadan', 'eid'] as ThemeId[]) expect(festiveArt('star', t), t).not.toContain('<g ');
   });
 
   it('escapes labels', () => {
     expect(renderIcon('home', null, { title: '"><script>' })).not.toContain('<script>');
   });
 
-  it('decorates icons from other libraries (Lucide)', () => {
-    const src = readFileSync(new URL('../node_modules/lucide-static/icons/house.svg', import.meta.url), 'utf8');
-    const out = decorateSvg(src, 'christmas');
-    expect(out).toContain('lucide-house');
-    expect(out).toContain('festive-decoration');
-    expect(decorateSvg(src, null)).toBe(src);
-  });
-
-  it('scales to non-24 viewBoxes (e.g. Material 0 -960 960 960)', () => {
-    const out = decorateSvg('<svg viewBox="0 -960 960 960"><path d="M0 0"/></svg>', 'diwali');
-    expect(out).toContain('translate(500 -980)');
-  });
-
-  it('places decorations top-left for RTL', () => {
-    expect(renderIcon('home', 'eid', { dir: 'rtl' })).toContain('translate(-0.5 -0.5)');
+  it('understands the names other icon libraries use', () => {
+    expect(resolveIconName('house')).toBe('home'); // Lucide
+    expect(resolveIconName('shopping_cart')).toBe('cart'); // Material Symbols
+    expect(resolveIconName('MagnifyingGlass'.replace(/([a-z])([A-Z])/g, '$1-$2'))).toBe('search'); // Heroicons
+    expect(resolveIconName('envelope')).toBe('mail'); // Font Awesome
+    expect(resolveIconName('rocket')).toBeUndefined();
+    for (const target of Object.values(ICON_ALIASES)) expect(BASE_ICONS[target]).toBeDefined();
   });
 });
 

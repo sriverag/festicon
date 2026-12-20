@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Festive icons</title>
-<meta name="claude:search" content="Interactive demo of an icon library that dresses its icons up for whatever is being celebrated, such as Halloween pumpkins, Christmas hats, Diwali lamps, Eid crescents or Lunar New Year lanterns. Pick a country and a date to see which festival applies there and how the icons change, including icons from a third-party library. Works like seasonal Google Doodles, but for an app's UI icons.">
+<meta name="claude:search" content="Interactive demo of an icon library whose icons are redrawn for whatever is being celebrated: a haunted house and ghost for Halloween, a Santa hat and gift cart for Christmas, lamps for Diwali, lanterns for Lunar New Year. Pick a country and a date to see which festival applies there and the full festive icon set, including how icons from a third-party library are swapped. Works like seasonal Google Doodles, but for an app's UI icons.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -35,10 +35,13 @@ select[multiple]{min-height:120px}
 .stage{display:grid;gap:24px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
 figure{margin:0;display:grid;justify-items:center;gap:6px;padding:14px 4px;border-radius:10px;background:var(--bg)}
-figure festive-icon,figure festive-decor{font-size:32px;width:32px;height:32px}
+figure festive-icon,figure festive-swap{font-size:32px;width:32px;height:32px}
 figcaption{font-size:13px;color:var(--muted)}
-#gallery{display:flex;flex-wrap:wrap;gap:8px}
-.chip{display:inline-flex;gap:8px;align-items:center;cursor:pointer}
+#gallery{display:grid;gap:8px}
+.set{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:12px;align-items:center;text-align:start;cursor:pointer;padding:10px 12px}
+.set-name{font-weight:600}
+.set-icons{display:flex;flex-wrap:wrap;gap:10px;line-height:0}
+@media(max-width:600px){.set{grid-template-columns:minmax(0,1fr)}}
 ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center}
 time{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
@@ -48,7 +51,7 @@ time{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
 <body>
 <header><div class="wrap">
   <h1>Festive icons</h1>
-  <p>Icons that decorate themselves for whatever is being celebrated where the user is, and switch at local midnight with no deploy. Pick a country and a date to try it.</p>
+  <p>Every icon is redrawn for whatever is being celebrated where the user is, and the set switches at local midnight with no deploy. Pick a country and a date to try it.</p>
 </div></header>
 <div class="wrap"><main>
   <aside>
@@ -66,8 +69,7 @@ time{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
     <label for="force">Force a theme (QA / preview)
       <select id="force"></select>
     </label>
-    <label class="check"><input type="checkbox" id="mono"> Monochrome decorations</label>
-    <label class="check"><input type="checkbox" id="rtl"> Right-to-left layout</label>
+    <label class="check"><input type="checkbox" id="mono"> Single colour</label>
     <div>
       <h2>Defaults for this country</h2>
       <div id="region-list" class="muted"></div>
@@ -82,7 +84,7 @@ time{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
       <div id="builtin" class="grid"></div>
     </section>
     <section>
-      <h2>Your existing library (Lucide, decorated as-is)</h2>
+      <h2>Your existing library (Lucide), swapped during festivals</h2>
       <div id="lucide" class="grid"></div>
     </section>
     <section>
@@ -90,12 +92,12 @@ time{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
       <ul id="upcoming" class="big"></ul>
     </section>
     <section>
-      <h2>All themes</h2>
+      <h2>All 18 icon sets</h2>
       <div id="gallery"></div>
     </section>
   </div>
 </main></div>
 <!--APP-->
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#region,#date,#force,#mono,#rtl').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#region,#date,#force,#mono').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

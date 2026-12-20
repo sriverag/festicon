@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
-import { renderDecoration, renderIcon, type RenderOptions } from '../render.js';
+import { renderIcon, resolveIconName, type RenderOptions } from '../render.js';
 import { getState, subscribe, type FestiveState } from '../runtime/store.js';
 import type { BaseIconName } from '../icons/base.js';
 import type { ThemeId } from '../themes/index.js';
@@ -26,46 +26,47 @@ export interface FestiveIconProps extends Omit<RenderOptions, 'title'> {
   style?: CSSProperties;
 }
 
-/** A built-in icon that follows the festive calendar. */
+/** A built-in icon that is redrawn for the current festival. */
 export function FestiveIcon({ name, theme, label, style, className, ...opts }: FestiveIconProps) {
   const auto = useFestiveTheme().theme;
   const t = theme === undefined ? auto : theme;
   const html = useMemo(
     () => renderIcon(name, t, { ...opts, title: label, size: opts.size ?? '1em' }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [name, t, label, opts.size, opts.mono, opts.tint, opts.dir, opts.strokeWidth, opts.scale],
+    [name, t, label, opts.size, opts.mono, opts.strokeWidth],
   );
   return <span className={className} style={{ display: 'inline-flex', ...style }} dangerouslySetInnerHTML={{ __html: html }} />;
 }
 
 export interface FestiveProps {
+  /** Which icon this is: a built-in name, or your library's name for it ("house", "shopping-cart"). */
+  name: string;
+  /** Your library's icon, shown whenever no festival is active. */
   children: ReactNode;
   theme?: ThemeId | null;
   mono?: boolean;
-  dir?: 'ltr' | 'rtl';
+  label?: string;
   className?: string;
 }
 
 /**
- * Decorate *any* icon component: <Festive><LucideHome /></Festive>.
- * Uses a CSS mask for the knockout, so it works with SVG components, icon
- * fonts and <img> alike.
+ * Keep your icon library: <Festive name="house"><House /></Festive>.
+ * Outside festivals it renders your icon untouched. During one, it shows the
+ * festive drawing of the same icon at the same size. An unknown name stays plain.
  */
-export function Festive({ children, theme, mono, dir = 'ltr', className }: FestiveProps) {
+export function Festive({ name, children, theme, mono, label, className }: FestiveProps) {
   const auto = useFestiveTheme().theme;
   const t = theme === undefined ? auto : theme;
-  const fx = dir === 'rtl' ? '23%' : '77%';
-  const mask = `radial-gradient(circle at ${fx} 23%, transparent 34%, #000 35%)`;
+  const base = resolveIconName(name);
+  if (!t || !base) return <span className={className} style={{ display: 'inline-flex', lineHeight: 0 }}>{children}</span>;
   return (
     <span className={className} style={{ position: 'relative', display: 'inline-flex', lineHeight: 0 }}>
-      <span style={t ? { display: 'inline-flex', WebkitMask: mask, mask } : { display: 'inline-flex' }}>{children}</span>
-      {t && (
-        <span
-          aria-hidden
-          style={{ position: 'absolute', top: '-2%', [dir === 'rtl' ? 'left' : 'right']: '-2%', width: '50%', height: '50%', pointerEvents: 'none' }}
-          dangerouslySetInnerHTML={{ __html: renderDecoration(t, { mono }) }}
-        />
-      )}
+      {/* Kept in the layout, hidden, so the size never shifts. */}
+      <span aria-hidden style={{ display: 'inline-flex', visibility: 'hidden' }}>{children}</span>
+      <span
+        style={{ position: 'absolute', inset: 0 }}
+        dangerouslySetInnerHTML={{ __html: renderIcon(base, t, { size: '100%', mono, title: label }) }}
+      />
     </span>
   );
 }

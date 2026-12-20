@@ -3,7 +3,7 @@ import {
   getActiveFestivals, upcomingFestivals, toCalendarDay, formatDay, type ThemeId,
 } from '../src/index.js';
 import '../src/adapters/web-component.js';
-// Lucide icons, inlined at build time, to show decorating a third-party library.
+// Lucide icons, inlined at build time, to show swapping a third-party library's icons.
 import { LUCIDE } from './lucide.generated.js';
 
 const $ = <T extends HTMLElement>(s: string) => document.querySelector(s) as T;
@@ -28,15 +28,15 @@ const force = $<HTMLSelectElement>('#force');
 force.innerHTML = `<option value="">Follow calendar</option><option value="none">Plain (off)</option>` +
   Object.values(THEMES).map((t) => `<option value="${t.id}">${t.name}</option>`).join('');
 const mono = $<HTMLInputElement>('#mono');
-const rtl = $<HTMLInputElement>('#rtl');
 
 $('#builtin').innerHTML = BASE_ICON_NAMES.map((n) => `<figure><festive-icon name="${n}" size="32" label="${n}"></festive-icon><figcaption>${n}</figcaption></figure>`).join('');
-$('#lucide').innerHTML = Object.entries(LUCIDE).map(([n, svg]) => `<figure><festive-decor>${svg}</festive-decor><figcaption>${n}</figcaption></figure>`).join('');
+$('#lucide').innerHTML = Object.entries(LUCIDE).map(([n, svg]) => `<figure><festive-swap name="${n}">${svg}</festive-swap><figcaption>${n}</figcaption></figure>`).join('');
 $('#gallery').innerHTML = Object.values(THEMES).map((t) =>
-  `<button class="chip" data-theme="${t.id}"><festive-icon name="star" size="28" theme="${t.id}"></festive-icon><span>${t.name}</span></button>`).join('');
+  `<button class="set" data-theme="${t.id}"><span class="set-name">${t.name}</span><span class="set-icons">` +
+  BASE_ICON_NAMES.map((n) => `<festive-icon name="${n}" size="30" theme="${t.id}"></festive-icon>`).join('') + `</span></button>`).join('');
 $('#gallery').addEventListener('click', (e) => {
   const b = (e.target as HTMLElement).closest('button');
-  if (b) { force.value = b.dataset.theme!; apply(); }
+  if (b) { force.value = b.dataset.theme!; apply(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
 });
 
 function apply() {
@@ -49,11 +49,7 @@ function apply() {
     force: force.value === '' ? undefined : force.value === 'none' ? null : (force.value as ThemeId),
     allowUrlOverride: false,
   });
-  document.querySelectorAll('festive-icon:not([theme]), festive-decor').forEach((el) => {
-    el.toggleAttribute('mono', mono.checked);
-    el.setAttribute('dir', rtl.checked ? 'rtl' : 'ltr');
-  });
-  document.querySelectorAll<HTMLElement>('#builtin, #lucide').forEach((el) => (el.dir = rtl.checked ? 'rtl' : 'ltr'));
+  document.querySelectorAll('festive-icon, festive-swap').forEach((el) => el.toggleAttribute('mono', mono.checked));
 
   const s = getState();
   const all = getActiveFestivals(when, { region, celebrate: extra });
@@ -68,7 +64,7 @@ function apply() {
   $('#region-list').textContent = region ? (REGIONS[region]?.festivals ?? []).map((id) => FESTIVALS_BY_ID[id]?.name).join(' · ') : 'New Year’s only';
 }
 
-[regionSel, dateIn, celebrate, force, mono, rtl].forEach((el) => el.addEventListener('input', apply));
+[regionSel, dateIn, celebrate, force, mono].forEach((el) => el.addEventListener('input', apply));
 $('#today').addEventListener('click', () => { dateIn.value = formatDay(toCalendarDay(new Date())); force.value = ''; apply(); });
 $('#detected').textContent = detected ? `${regionNames.of(detected)} (from ${Intl.DateTimeFormat().resolvedOptions().timeZone})` : 'not detected';
 subscribe(() => {});

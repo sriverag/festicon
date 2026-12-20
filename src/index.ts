@@ -10,9 +10,9 @@ export {
   type ResolveOptions,
   type Phase,
 } from './calendar/resolve.js';
-export { THEMES, getTheme, type Theme, type ThemeId } from './themes/index.js';
-export { BASE_ICONS, BASE_ICON_NAMES, type BaseIconName } from './icons/base.js';
-export { renderIcon, decorateSvg, renderDecoration, type RenderOptions, type DecorateOptions } from './render.js';
+export { THEMES, getTheme, type Theme, type ThemeId, type Art, type MotifKey } from './themes/index.js';
+export { BASE_ICONS, BASE_ICON_NAMES, ICON_ALIASES, type BaseIconName } from './icons/base.js';
+export { renderIcon, festiveArt, resolveIconName, type RenderOptions } from './render.js';
 export {
   configure,
   getState,
