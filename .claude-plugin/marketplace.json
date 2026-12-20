@@ -1,0 +1,14 @@
+{
+  "name": "festive-icons",
+  "description": "Skills for adding festive-icons to a project.",
+  "owner": {
+    "name": "sriverag"
+  },
+  "plugins": [
+    {
+      "name": "festive-icons",
+      "source": "./",
+      "description": "A skill that wires festive-icons into a project and checks that it works."
+    }
+  ]
+}

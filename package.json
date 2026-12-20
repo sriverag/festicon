@@ -18,20 +18,33 @@
     "./react": {
       "types": "./dist/adapters/react.d.ts",
       "default": "./dist/adapters/react.js"
+    },
+    "./auto": {
+      "types": "./dist/auto.d.ts",
+      "default": "./dist/auto.js"
+    },
+    "./browser": {
+      "types": "./dist/browser.d.ts",
+      "default": "./dist/festive-icons.js"
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "skills"
   ],
   "sideEffects": [
-    "**/adapters/web-component.*"
+    "**/adapters/web-component.*",
+    "**/auto.*",
+    "**/browser.*",
+    "**/festive-icons.js"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "tsc -p tsconfig.build.json && node scripts/build-browser.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "demo": "node scripts/build-demo.mjs",
-    "icons:static": "tsx scripts/build-static.ts"
+    "icons:static": "tsx scripts/build-static.ts",
+    "prepare": "npm run build"
   },
   "peerDependencies": {
     "react": ">=17"
@@ -46,11 +59,29 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "esbuild": "^0.28.2",
+    "happy-dom": "^21.0.4",
     "lucide-static": "^1.94.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sriverag/festive-icons.git"
+  },
+  "keywords": [
+    "icons",
+    "seasonal",
+    "holiday",
+    "festive",
+    "halloween",
+    "christmas",
+    "diwali",
+    "lunar-new-year",
+    "eid",
+    "web-components",
+    "react"
+  ]
 }

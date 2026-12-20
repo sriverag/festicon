@@ -2,17 +2,93 @@
 
 An icon set that is **redrawn for whatever is being celebrated where your user is**. Around Halloween the home icon becomes a haunted house, the profile icon a ghost and the calendar a tombstone marked 31. In December the cart is a sleigh, the cog a wreath and the search handle a candy cane. There are 18 festive sets, from Diwali to Lunar New Year to Eid, and every icon in every one is drawn by hand: 252 drawings, no templates. The set switches **automatically at local midnight**, with no deploy, no cron job and no server.
 
+## Quick start
+
+### 1. Install
+
+```bash
+npm install github:sriverag/festive-icons
+```
+
+The package is not on the npm registry yet, and this repository is private, so the install needs git access to it. It has no runtime dependencies. Everything (calendar, 136 regions, all 18 sets) is about 30 KB gzipped.
+
+### 2. Make your icons festive
+
+Pick one. They can be mixed.
+
+**One line, keeping the icon library you already use.** Add this to your client entry point:
+
+```js
+import 'festive-icons/auto';
+```
+
+It finds the icons already on the page (Lucide, Tabler, Feather, Font Awesome, Bootstrap Icons, Phosphor, Material Icons, MUI and more) and draws the festive version in their place for as long as a festival lasts. Your markup does not change. [Details and limits](#auto-swap).
+
+**An element, in any framework.**
+
 ```html
 <script type="module">
   import 'festive-icons/web-component';
 </script>
 
 <festive-icon name="bell" label="Notifications"></festive-icon>
-
-<!-- or keep your existing icon library: your icon shows normally,
-     and the festive drawing takes its place during a festival -->
-<festive-swap name="house"><svg class="lucide lucide-house">…</svg></festive-swap>
 ```
+
+**React**, including server rendering.
+
+```tsx
+import { FestiveIcon, Festive } from 'festive-icons/react';
+import { House } from 'lucide-react';
+
+<FestiveIcon name="bell" label="Notifications" />
+<Festive name="house"><House /></Festive>   // your icon, swapped during festivals
+```
+
+### 3. Tell it who the user is (optional)
+
+With no configuration, the country is detected from the device's time zone. If you know more, pass it:
+
+```js
+import { configure } from 'festive-icons';
+
+configure({
+  region: currentUser.country,        // best signal; omit to auto-detect
+  celebrate: currentUser.holidays,    // e.g. ['diwali', 'eid-al-fitr']
+  enabled: currentUser.prefs.seasonal !== false,
+});
+```
+
+### 4. Preview it
+
+Add `?festive=halloween` to any URL of your app to see a set without waiting for October. `?festive=off` shows the plain icons and `?festive=auto` goes back to the calendar. The choice is remembered in localStorage.
+
+### No bundler?
+
+`npm run build` also produces one self-contained file, `dist/festive-icons.js`. Copy it next to your pages:
+
+```html
+<script type="module" src="/festive-icons.js"></script>
+```
+
+That registers `<festive-icon>` and `<festive-swap>` and starts auto-swap. To configure it, import from the same file in an inline module: `import { configure } from '/festive-icons.js'`.
+
+## Set it up with Claude Code
+
+The repository doubles as a Claude Code plugin with one skill, `add-festive-icons`. It inspects the project (framework, icon library, server rendering, where the user's country lives), installs the package, wires up the right option from step 2, and checks the result with a preview.
+
+```
+/plugin install festive-icons --marketplace sriverag/festive-icons
+```
+
+Then ask Claude to "add festive icons to this app", or run `/festive-icons:add-festive-icons`. The one-step install line needs Claude Code 2.1.275 or later; on older versions run `/plugin marketplace add sriverag/festive-icons` and then `/plugin install festive-icons@festive-icons`. Because the repository is private, Claude Code uses your own git credentials to fetch it.
+
+Prefer not to install a plugin? The skill ships in the package. Copy it into your project:
+
+```bash
+mkdir -p .claude/skills && cp -r node_modules/festive-icons/skills/add-festive-icons .claude/skills/
+```
+
+The skill itself is [`skills/add-festive-icons/SKILL.md`](skills/add-festive-icons/SKILL.md). It is plain Markdown, so it also works as instructions for other coding agents.
 
 ## How it works
 
@@ -45,26 +121,53 @@ Some ideas carry a little of the festival's meaning: the Ramadan calendar counts
 
 All drawings use the same 24-unit grid and 2-unit round stroke as Lucide, Feather and Tabler. Outlines stay in `currentColor`, so they follow your text colour in light and dark mode. Accents use the festival's colours (up to five), or `currentColor` with `mono`. The shared drawing kit (shells, hearts, stars, flames, flowers, placement helpers) is in `src/themes/kit.ts`.
 
-## Usage
+## Usage in detail
 
-### Any framework: Web Components
+### Auto-swap
 
 ```js
-import { configure } from 'festive-icons';
-import 'festive-icons/web-component';
+import 'festive-icons/auto';                 // starts when the DOM is ready
 
-configure({
-  region: currentUser.country,        // best signal; omit to auto-detect
-  celebrate: currentUser.holidays,    // e.g. ['diwali', 'eid-al-fitr']
-  enabled: currentUser.prefs.seasonal !== false,
-});
+import { startAutoSwap } from 'festive-icons'; // or start it yourself
+const stop = startAutoSwap({ root: document.querySelector('#app'), mono: false });
 ```
+
+It recognises an icon by the name its library leaves in the DOM:
+
+| Library | Recognised from |
+|---|---|
+| Lucide (`lucide`, `lucide-react`…) | `<svg class="lucide lucide-house">` |
+| Tabler | `<svg class="icon icon-tabler icon-tabler-home">`, `<i class="ti ti-home">` |
+| Feather | `<svg class="feather feather-home">` |
+| Font Awesome | `<i class="fa-solid fa-house">`, `<svg class="svg-inline--fa fa-house">` |
+| Bootstrap Icons | `<i class="bi bi-house">` |
+| Phosphor (web font) | `<i class="ph ph-house">` |
+| Remix Icon, Material Design Icons | `<i class="ri-home-line">`, `<i class="mdi mdi-home">` |
+| Material Icons / Symbols | `<span class="material-icons">home</span>` |
+| MUI icons | `<svg class="MuiSvgIcon-root" data-testid="HomeIcon">` |
+| Anything else | add `data-festive-icon="home"` to the icon's element |
+
+How it swaps: nothing is removed. The festive drawing is added as one extra child (a `<g>` inside an SVG icon, a small `<svg>` inside an icon-font element) and the original is hidden with CSS, so the icon keeps its box and frameworks that own the node keep working. When the festival ends, or you call `stop()`, the extra child is removed. A `MutationObserver` picks up icons that are added, renamed or re-rendered later.
+
+Limits:
+
+- **Server-rendered React.** Don't import `festive-icons/auto` there: it would change the DOM before React has compared it with the server's HTML. Call `startAutoSwap()` in a `useEffect` in a client component in your root layout, or use `<Festive>`.
+- **Libraries that leave no name in the DOM** (Heroicons, react-icons, Phosphor's React components, SVG sprites) are not recognised. Mark those icons with `data-festive-icon`, or wrap them.
+- **Shadow DOM** is not scanned. Pass an element inside the shadow root as `root`.
+- It adds one `<style>` element to the page, which a strict Content-Security-Policy may block.
+- Put `data-festive-skip` on anything that must never change (a logo, for example), or on an ancestor.
+
+Checked in a real browser against Lucide, Font Awesome, Bootstrap Icons, Phosphor, Material Icons and Tabler's web font. The other rows in the table are covered by unit tests on their class names only.
+
+### Web Components
 
 ```html
 <festive-icon name="home" size="24" label="Home"></festive-icon>
 <festive-icon name="cart" theme="none"></festive-icon>      <!-- pin plain -->
 <festive-swap name="shopping_cart"><i class="material-icons">shopping_cart</i></festive-swap>
 ```
+
+Both elements accept `theme="halloween"` or `theme="none"` to pin a set, and `mono` to draw in the text colour only.
 
 ### React
 
@@ -79,14 +182,12 @@ const { theme, active } = useFestiveTheme(); // e.g. to theme a banner too
 
 Server-side rendering outputs plain icons. The client upgrades them after hydration, so a server and client in different time zones can't cause a hydration mismatch.
 
-### Keeping your own icon library
+### What changes and what doesn't
 
-`<festive-swap>` and `<Festive>` take the name your library uses (`house`, `shopping-cart`, `envelope`, `magnifying-glass`…) and map it to the matching festive drawing. Outside festivals your icon renders untouched. During one, the festive drawing replaces it at the same size.
+Whichever option you use, two limits apply:
 
-Two limits to know about:
-
-- Only the 14 icons listed in `src/icons/base.ts` have festive drawings. Any other icon stays plain during a festival. To cover more of your app, add the icon to `BASE_ICONS` and a drawing for it in each set (the type system will list the sets that are missing one).
-- The festive drawings are outline icons. They sit well next to Lucide, Feather, Tabler and outline Heroicons, and will look out of place next to filled sets such as Material's default style.
+- Only the 14 icons listed in `src/icons/base.ts` have festive drawings (`home`, `search`, `user`, `settings`, `bell`, `heart`, `star`, `cart`, `mail`, `calendar`, `chat`, `trash`, `folder`, `image`). Any other icon stays plain during a festival. Names from other libraries (`house`, `shopping-cart`, `envelope`, `magnifying-glass`…) are mapped to these. To cover more of your app, add the icon to `BASE_ICONS` and a drawing for it in each set (the type system will list the sets that are missing one).
+- The festive drawings are outline icons. They sit well next to Lucide, Feather, Tabler and outline Heroicons, and will look lighter next to filled sets such as Material's default style or Font Awesome solid.
 
 ### Strings: SSR, email, native
 
@@ -109,9 +210,8 @@ renderIcon('mail', theme);   // → SVG string
 | `timeZone` | Evaluate "today" in this IANA zone instead of the device's. |
 | `enabled` | Master switch. Bind it to a user setting. |
 | `force` | Pin a theme (or `null`) for QA, previews or a remote kill switch. |
-| `mono` | Draw the whole icon in `currentColor`. |
 
-Add `?festive=halloween` to any URL to preview a theme (`?festive=off` to disable, `?festive=auto` to reset). The choice is remembered in localStorage.
+`mono` (draw the whole icon in `currentColor`) is not a `configure` option. Set it where the icon is drawn: the `mono` attribute or prop, `renderIcon(name, theme, { mono: true })`, or `startAutoSwap({ mono: true })`.
 
 ## Festivals
 
@@ -157,10 +257,10 @@ Some regions have local tweaks. Philippine Christmas starts in September (the "-
 
 ```bash
 npm install
-npm test             # vitest: dates, festivals, resolver, rendering, React SSR
+npm test             # vitest: dates, festivals, resolver, rendering, React SSR, auto-swap
 npm run typecheck
-npm run build        # → dist/
-npm run demo         # → demo/dist/index.html (single self-contained page)
+npm run build        # → dist/ (modules) and dist/festive-icons.js (single-file browser build)
+npm run demo         # → demo/dist/index.html, the landing page (single self-contained file)
 npm run icons:static # → dist-static/
 ```
 

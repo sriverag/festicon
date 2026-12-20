@@ -23,3 +23,4 @@ export {
   type FestiveConfig,
   type FestiveState,
 } from './runtime/store.js';
+export { startAutoSwap, detectIconName, type AutoSwapOptions, type IconElementLike } from './auto-swap.js';

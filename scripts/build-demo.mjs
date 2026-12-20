@@ -1,16 +1,32 @@
-// Bundles the demo into a single self-contained HTML file: demo/dist/index.html
+// Bundles the landing page into a single self-contained HTML file: demo/dist/index.html
 import { build } from 'esbuild';
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
 
-const names = ['house', 'search', 'bell', 'shopping-cart', 'mail', 'settings', 'user', 'calendar'];
+// Lucide's own SVGs, inlined, to show a third-party library being auto-swapped.
+const names = ['house', 'search', 'user', 'settings', 'bell', 'heart', 'star', 'shopping-cart', 'mail', 'calendar', 'message-square', 'trash-2', 'folder', 'image'];
 const lucide = Object.fromEntries(
-  names.map((n) => [n, readFileSync(`node_modules/lucide-static/icons/${n}.svg`, 'utf8').replace(/<!--.*?-->/s, '').replace(/width="24"/, 'width="32"').replace(/height="24"/, 'height="32"').trim()]),
+  names.map((n) => [n, readFileSync(`node_modules/lucide-static/icons/${n}.svg`, 'utf8').replace(/<!--.*?-->/s, '').replace(/\s+width="24"/, '').replace(/\s+height="24"/, '').replace(/\n\s*/g, ' ').trim()]),
 );
 writeFileSync('demo/lucide.generated.ts', `export const LUCIDE: Record<string, string> = ${JSON.stringify(lucide, null, 2)};\n`);
 
+// What each icon turned into: the one-line note above every drawing in src/themes/sets.
+const icons = ['home', 'search', 'user', 'settings', 'bell', 'heart', 'star', 'cart', 'mail', 'calendar', 'chat', 'trash', 'folder', 'image'];
+const captions = {};
+for (const file of readdirSync('src/themes/sets')) {
+  const src = readFileSync(`src/themes/sets/${file}`, 'utf8');
+  const set = {};
+  for (const m of src.matchAll(/((?:^[ \t]*\/\/.*\n)+)[ \t]*(\w+):/gm)) {
+    if (icons.includes(m[2])) set[m[2]] = m[1].split('\n').map((l) => l.replace(/^\s*\/\/\s?/, '')).join(' ').trim();
+  }
+  const missing = icons.filter((n) => !set[n]);
+  if (missing.length) throw new Error(`${file}: no note above ${missing.join(', ')}`);
+  captions[file.replace(/\.ts$/, '')] = set;
+}
+writeFileSync('demo/captions.generated.ts', `export const CAPTIONS: Record<string, Record<string, string>> = ${JSON.stringify(captions, null, 2)};\n`);
+
 const out = await build({ entryPoints: ['demo/main.ts'], bundle: true, format: 'esm', minify: false, write: false, target: 'es2020' });
 const js = out.outputFiles[0].text.replace(/<\/script/g, '<\\/script');
-const html = readFileSync('demo/index.html', 'utf8').replace('<!--APP-->', `<script type="module">${js}</script>`);
+const html = readFileSync('demo/index.html', 'utf8').replace('<!--APP-->', () => `<script type="module">${js}</script>`);
 mkdirSync('demo/dist', { recursive: true });
 writeFileSync('demo/dist/index.html', html);
 console.log(`demo/dist/index.html (${(html.length / 1024).toFixed(1)} KB)`);
