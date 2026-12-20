@@ -1,12 +1,12 @@
 import {
-  BASE_ICON_NAMES, FESTIVALS, REGIONS, THEMES, addDays, computeState, configure, day, detectRegion, enabledFestivals,
-  formatDay, getActiveFestival, getState, ordinal, renderIcon, startAutoSwap, toCalendarDay,
+  BASE_ICON_NAMES, FESTIVALS, REGIONS, THEMES, addDays, configure, day, detectRegion, enabledFestivals,
+  formatDay, getActiveFestival, getState, ordinal, startAutoSwap, toCalendarDay,
   type ActiveFestival, type BaseIconName, type FestiveConfig, type ThemeId,
 } from '../src/index.js';
 import '../src/adapters/web-component.js';
 import { CAPTIONS } from './captions.generated.js';
 import { LUCIDE } from './lucide.generated.js';
-import { PALETTES, PLAIN, type Palette } from './palettes.js';
+import { SIGNS } from './palettes.js';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const icon = (name: BaseIconName, attrs = '') => `<festive-icon name="${name}"${attrs ? ' ' + attrs : ''}></festive-icon>`;
@@ -30,43 +30,23 @@ const state: State = { region: detectRegion() ?? 'US', date: todayStr(), pick: '
 
 // ---------- static markup ----------
 
-$('spec').innerHTML = BASE_ICON_NAMES.map((n) => icon(n, `label="${n}"`)).join('');
+$('spec').innerHTML = BASE_ICON_NAMES.map((n) => `<span class="cell">${icon(n, `label="${n}"`)}</span>`).join('');
 
 $('dock').insertAdjacentHTML(
   'beforeend',
   `<button class="chip text" type="button" data-pick="auto"><span>Today</span></button>` +
-    themeIds.map((id) => `<button class="chip" type="button" data-pick="${id}" title="${THEMES[id].name}">${icon(PALETTES[id].sign, `theme="${id}" data-keep`)}<span>${THEMES[id].name}</span></button>`).join('') +
+    themeIds.map((id) => `<button class="chip" type="button" data-pick="${id}" title="${THEMES[id].name}">${icon(SIGNS[id], `theme="${id}" data-keep`)}<span>${THEMES[id].name}</span></button>`).join('') +
     `<button class="chip" type="button" data-pick="none" title="Everyday icons">${icon('star', 'theme="none"')}<span>Everyday</span></button>`,
 );
-
-const NAV: [BaseIconName, string, string?][] = [
-  ['home', 'Home'], ['mail', 'Inbox', '3'], ['calendar', 'Calendar'], ['chat', 'Messages'],
-  ['folder', 'Files'], ['image', 'Photos'], ['trash', 'Trash'], ['settings', 'Settings'],
-];
-const GOODS = [['Enamel camping mug', '$18'], ['Merino hiking socks', '$24'], ['Beeswax candle', '$12']];
-$('app').innerHTML =
-  `<div class="app-nav">${NAV.map(([n, label, count], i) => `<div${i === 0 ? ' class="on"' : ''}>${icon(n)}${label}${count ? `<small>${count}</small>` : ''}</div>`).join('')}</div>` +
-  `<div class="app-main"><div class="app-bar"><div class="app-search">${icon('search')}Search the shop</div>${icon('bell')}${icon('cart')}${icon('user')}</div>` +
-  `<div class="goods">${GOODS.map(([name, price]) =>
-    `<div class="good"><div class="shot">${icon('image')}</div><div class="good-row"><span>${name}</span>${icon('heart')}</div>` +
-    `<div class="good-row"><span class="stars">${icon('star').repeat(5)}</span><span>${price}</span></div><div class="add">${icon('cart')}Add to cart</div></div>`).join('')}</div></div>`;
-$('phone').innerHTML =
-  `<div class="phone-top">${icon('search')}<span>Inbox</span>${icon('bell')}</div>` +
-  `<div class="phone-list">` +
-  ([['mail', 'Your order has shipped', 'Arriving Thursday'], ['calendar', 'Dinner on Saturday', '7:30 pm, at ours'], ['chat', 'Noor sent a message', '“On my way!”'], ['folder', 'Receipts', '12 files']] as const)
-    .map(([n, a, b]) => `<div>${icon(n)}<span><b>${a}</b>${b}</span></div>`).join('') +
-  `</div><div class="tabs">` +
-  ([['home', 'Home'], ['search', 'Search'], ['cart', 'Cart'], ['heart', 'Saved'], ['user', 'You']] as const).map(([n, l]) => `<div>${icon(n)}${l}</div>`).join('') +
-  `</div>`;
 
 $('own').innerHTML = Object.values(LUCIDE).join('');
 
 $('turned').innerHTML = BASE_ICON_NAMES.map((n) =>
-  `<li>${icon(n, 'theme="none" class="was"')}<span class="to" aria-hidden="true">→</span>${icon(n, 'class="is"')}<div><b>${n}</b><span data-cap="${n}"></span></div></li>`).join('');
+  `<li><b>${n}</b>${icon(n, 'theme="none" class="was"')}${icon(n, 'class="is"')}<span data-cap="${n}"></span></li>`).join('');
 
-const vars = (p: Palette) => `--s-bg:${p.bg};--s-fg:${p.fg};--s-card:${p.card};--s-ink:${p.ink}`;
+// Every set prints in its own two inks: data-theme scopes the colour tokens to the row.
 $('strips').innerHTML = themeIds.map((id) =>
-  `<button class="strip" type="button" data-pick="${id}" style="${vars(PALETTES[id])}"><span>${THEMES[id].name}</span>` +
+  `<button class="strip" type="button" data-pick="${id}" data-theme="${id}"><span class="strip-name">${THEMES[id].name}</span>` +
   `<span class="strip-icons">${BASE_ICON_NAMES.map((n) => icon(n, `theme="${id}" data-keep`)).join('')}</span></button>`).join('');
 
 const regionSel = $<HTMLSelectElement>('region');
@@ -108,18 +88,6 @@ const short = new Intl.DateTimeFormat('en', { day: 'numeric', month: 'short', ti
 const long = new Intl.DateTimeFormat('en', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const utc = (c: { y: number; m: number; d: number }) => new Date(Date.UTC(c.y, c.m - 1, c.d));
 
-function wallpaper(theme: ThemeId | null, color: string): string {
-  // A loose scatter of the set's own icons, drawn in the text colour, for the hero's backdrop.
-  const spots: [BaseIconName, number, number, number, number][] = [
-    ['star', 18, 22, 1.5, -12], ['bell', 150, 8, 1.9, 14], ['heart', 232, 96, 1.4, -8], ['home', 60, 128, 2.1, 9],
-    ['mail', 168, 190, 1.7, -15], ['cart', 14, 232, 1.5, 6], ['calendar', 250, 236, 1.3, 18], ['chat', 112, 262, 1.2, -6],
-  ];
-  const inner = spots.map(([n, x, y, s, r]) =>
-    `<g transform="translate(${x} ${y}) rotate(${r} ${12 * s} ${12 * s}) scale(${s})">${renderIcon(n, theme, { mono: true }).replace(/^<svg[^>]*>|<\/svg>$/g, '')}</g>`).join('');
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300" fill="none" stroke="${color}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${inner.replace(/currentColor/g, color)}</svg>`;
-  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
-}
-
 function config(): FestiveConfig {
   const [y, m, d] = state.date.split('-').map(Number);
   const when = new Date(y!, m! - 1, d!, 12);
@@ -135,11 +103,8 @@ let swapKey = '';
 function paint() {
   configure(config());
   const theme = getState().theme;
-  const p = theme ? PALETTES[theme] : PLAIN;
-  const root = document.documentElement;
-  for (const [k, v] of Object.entries({ bg: p.bg, fg: p.fg, card: p.card, ink: p.ink, accent: p.accent, 'on-accent': p.onAccent })) root.style.setProperty(`--${k}`, v);
-  root.style.setProperty('--wall', wallpaper(theme, p.fg));
-  root.style.colorScheme = p.dark ? 'dark' : 'light';
+  // The page is re-inked in the celebration's two colours (css/tokens.css).
+  document.documentElement.dataset.theme = theme ?? 'none';
 
   // What the calendar says for this place and date, whatever is being previewed.
   const opts = { region: state.region || undefined, celebrate: state.plus, exclude: state.minus };
@@ -191,12 +156,14 @@ function paint() {
   const at = ordinal(today) - ordinal(jan1);
   $('year-title').textContent = `${y} in ${place}`;
   $('track').innerHTML =
-    runs.map((r, i) => `<button class="seg" type="button" data-run="${i}" style="left:${(r.start / days) * 100}%;width:${((r.end - r.start + 1) / days) * 100}%;--s-bg:${PALETTES[r.a.theme].bg === p.card ? PALETTES[r.a.theme].accent : PALETTES[r.a.theme].bg}" title="${r.a.festival.name}" aria-label="${r.a.festival.name}"></button>`).join('') +
+    runs.map((r, i) => `<button class="seg" type="button" data-run="${i}" data-theme="${r.a.theme}" style="left:${(r.start / days) * 100}%;width:${((r.end - r.start + 1) / days) * 100}%" title="${r.a.festival.name}" aria-label="${r.a.festival.name}"></button>`).join('') +
     `<span class="pin" style="left:${((at + 0.5) / days) * 100}%"></span>`;
   $('runs').innerHTML = runs.length
-    ? runs.map((r, i) =>
-        `<li><button type="button" data-run="${i}"${at >= r.start && at <= r.end ? ' class="on"' : ''}>${icon(PALETTES[r.a.theme].sign, `theme="${r.a.theme}" data-keep`)}<span>${r.a.festival.name}</span>` +
-        `<time>${short.format(utc(addDays(jan1, r.start)))} – ${short.format(utc(addDays(jan1, r.end)))}</time></button></li>`).join('')
+    ? runs.map((r, i) => {
+        const on = at >= r.start && at <= r.end;
+        return `<li><button type="button" data-run="${i}"${on ? ' class="on"' : ''}>${icon(SIGNS[r.a.theme], `theme="${r.a.theme}" data-keep${on ? ' mono' : ''}`)}<span>${r.a.festival.name}</span>` +
+          `<time>${short.format(utc(addDays(jan1, r.start)))} to ${short.format(utc(addDays(jan1, r.end)))}</time></button></li>`;
+      }).join('')
     : '<li class="small">Nothing is switched on for this user.</li>';
   jumps = runs.map((r) => {
     const first = Math.max(r.start, Math.min(r.end, ordinal(r.a.occurrence.start) - ordinal(jan1)));
@@ -213,24 +180,8 @@ function paint() {
 }
 let jumps: string[] = [];
 
-/** Repaint; when the celebration changes, let the new colours spread out from where the visitor clicked. */
-function commit(ev?: Event) {
-  const next = computeState({ ...config() }).theme;
-  const doc = document as Document & { startViewTransition?: (fn: () => void) => { ready: Promise<void> } };
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (next === getState().theme || !doc.startViewTransition || still || !ev) return paint();
-  const box = ev.target instanceof Element ? ev.target.getBoundingClientRect() : undefined;
-  const pe = ev as PointerEvent;
-  const x = pe.clientX || (box ? box.left + box.width / 2 : innerWidth / 2);
-  const y = pe.clientY || (box ? box.top + box.height / 2 : 0);
-  const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-  doc.startViewTransition(paint).ready.then(() => {
-    document.documentElement.animate(
-      { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
-      { duration: 620, easing: 'cubic-bezier(.3,.7,.2,1)', pseudoElement: '::view-transition-new(root)' },
-    );
-  }).catch(() => {});
-}
+/** Repaint. The press does not tween: the new inks are simply there. */
+const commit = (_ev?: Event) => paint();
 
 // ---------- events ----------
 

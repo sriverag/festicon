@@ -4,364 +4,199 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Festive icons</title>
-<meta name="claude:search" content="Landing page for festive-icons, an icon library whose icons are redrawn for whatever is being celebrated where the user is: a haunted house at Halloween, a sleigh for a cart at Christmas, lamps for Diwali. Pick one of 18 celebrations and the whole page changes colour with the icons, shown inside a sample shop app and alongside a third-party icon set. Choose a country and date to see the year's festivals there, then copy the setup snippets. Like seasonal Google Doodles, but for an app's UI icons.">
+<meta name="description" content="An icon library whose icons are redrawn by hand for whatever your user is celebrating: 14 icons, 18 celebrations, 136 countries, no server.">
+<meta name="claude:search" content="Landing page for festive-icons, an icon library whose icons are redrawn for whatever is being celebrated where the user is: a haunted house at Halloween, a sleigh for a cart at Christmas, lamps for Diwali. Pick one of 18 celebrations and the page is re-inked in that celebration's two colours along with every icon, including a row of third-party Lucide icons. Choose a country and a date to see the year's festivals, then copy the install and setup snippets.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..150,900&family=Archivo:wght@400;600&family=Archivo+Narrow:wght@600&display=swap" rel="stylesheet">
 <style>
-:root{
-  /* Layout idea: one flat colour field per celebration, set from script; the icons always sit on
-     paper cards. A sticky picker re-skins the whole page, headline word included. */
-  --bg:#e7eaf0; --fg:#141821;          /* the field and the text on it */
-  --card:#ffffff; --ink:#141821;       /* paper, and the icons' outline colour */
-  --accent:#141821; --on-accent:#ffffff;
-  --display:"Bricolage Grotesque","Arial Rounded MT Bold",ui-rounded,system-ui,sans-serif;
-  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
-  --line:color-mix(in oklab,var(--fg) 24%,transparent);
-  --ink-soft:color-mix(in oklab,var(--ink) 72%,var(--card));
-  --ink-line:color-mix(in oklab,var(--ink) 14%,transparent);
-  --wall:none;
-  color-scheme:light;
-}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 var(--body);overflow-x:clip;transition:background-color .35s,color .35s}
-.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
-.card :focus-visible{outline-color:var(--ink)}
-h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
-h2{font-size:clamp(32px,5vw,58px);font-weight:750;line-height:1;letter-spacing:-.025em;font-stretch:88%}
-h3{font-size:21px;font-weight:700;letter-spacing:-.01em}
-p{margin:0}
-section{padding:clamp(48px,8vw,104px) 0 0;scroll-margin-top:72px}
-.lede{font-size:clamp(18px,2vw,21px);max-width:58ch;margin-top:16px}
-.card{background:var(--card);color:var(--ink);border-radius:22px;transition:background-color .35s,color .35s}
-festive-icon{flex:none}
-
-/* top bar */
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:6px;flex-wrap:wrap}
-.mark{display:inline-flex;align-items:center;gap:10px;font:700 20px var(--display);letter-spacing:-.01em;text-decoration:none}
-.mark festive-icon{font-size:26px}
-.top nav{display:flex;gap:6px 22px;flex-wrap:wrap;font-weight:600;font-size:15px}
-.top nav a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
-.top nav a:hover{border-bottom-color:currentColor}
-
-/* hero */
-.hero{position:relative;padding:clamp(28px,5vw,56px) 0 clamp(36px,5vw,60px)}
-.hero::before{content:"";position:absolute;inset:-90px 0 0;background-image:var(--wall);background-size:300px 300px;opacity:.09;pointer-events:none}
-.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:end}
-h1{font-size:clamp(46px,8.6vw,118px);font-weight:800;line-height:.9;letter-spacing:-.035em;font-stretch:82%}
-h1 em{font-style:normal;color:var(--accent);display:inline-block}
-#status{font-weight:600;font-size:15px;display:flex;gap:10px;align-items:baseline;margin-bottom:22px;max-width:60ch}
-#status::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--accent);translate:0 -1px}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 22px;border-radius:25px;font:700 17px var(--body);text-decoration:none;border:2px solid var(--fg);color:var(--fg);background:none;cursor:pointer}
-.btn.main{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
-.btn festive-icon{font-size:22px}
-.btn:hover{translate:0 -2px}
-.spec{padding:clamp(18px,2.4vw,30px)}
-.spec-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.8vw,24px) 8px;justify-items:center;font-size:clamp(40px,5vw,60px)}
-.spec-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px;padding-top:14px;border-top:1px solid var(--ink-line);font-size:14px;color:var(--ink-soft)}
-.spec-foot b{color:var(--ink)}
-
-/* the picker */
-.dock{position:sticky;top:0;z-index:5;background:color-mix(in oklab,var(--bg) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-block:1px solid var(--line);transition:background-color .35s}
-.dock-in{display:flex;align-items:center;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
-.dock-in::-webkit-scrollbar{display:none}
-.dock-label{flex:none;font:700 14px var(--display);letter-spacing:.01em;margin-right:6px}
-.chip{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;min-width:44px;padding:0 10px;border:0;border-radius:22px;background:var(--card);color:var(--ink);font:700 15px var(--body);cursor:pointer;transition:background-color .2s,color .2s}
-.chip festive-icon{font-size:24px}
-.chip span{display:none;white-space:nowrap}
-.chip.text span,.chip[aria-pressed=true] span{display:inline}
-.chip.text,.chip[aria-pressed=true]{padding:0 16px}
-.chip[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
-.chip.now:not([aria-pressed=true]){box-shadow:0 0 0 3px var(--accent)}
-.chip:hover{translate:0 -2px}
-@media(min-width:900px){.chip{height:40px;min-width:40px;padding:0 8px;border-radius:20px}.chip festive-icon{font-size:22px}.dock-in{gap:6px}}
-
-/* examples */
-.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:20px;margin-top:36px;align-items:stretch}
-figure{margin:0}
-figcaption{font-size:15px;margin-top:12px;max-width:70ch}
-.app{display:grid;grid-template-columns:200px minmax(0,1fr);overflow:hidden;height:100%}
-.app-nav{padding:18px 12px;border-right:1px solid var(--ink-line);display:grid;gap:2px;align-content:start;font-weight:600;font-size:15px}
-.app-nav div{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:12px}
-.app-nav div.on{background:color-mix(in oklab,var(--ink) 9%,transparent)}
-.app-nav festive-icon{font-size:24px}
-.app-nav small{margin-left:auto;font:600 12px var(--mono);background:var(--ink);color:var(--card);border-radius:9px;padding:1px 7px}
-.app-main{padding:18px;display:grid;gap:18px;align-content:start}
-.app-bar{display:flex;gap:14px;align-items:center}
-.app-search{flex:1;display:flex;gap:10px;align-items:center;height:44px;padding:0 14px;border-radius:22px;background:color-mix(in oklab,var(--ink) 7%,transparent);color:var(--ink-soft);font-size:15px}
-.app-search festive-icon,.app-bar>festive-icon{font-size:24px;color:var(--ink)}
-.goods{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
-.good{border:1px solid var(--ink-line);border-radius:16px;padding:12px;display:grid;gap:10px}
-.shot{display:grid;place-items:center;aspect-ratio:16/10;border-radius:10px;background:color-mix(in oklab,var(--ink) 6%,transparent);font-size:46px}
-.good-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700}
-.good-row festive-icon{font-size:24px}
-.stars{display:flex;gap:2px;font-size:18px}
-.add{display:flex;align-items:center;justify-content:center;gap:8px;height:42px;border-radius:21px;background:var(--ink);color:var(--card);font-weight:700;font-size:15px}
-.add festive-icon{font-size:22px}
-.phone{padding:14px 12px 10px;display:grid;grid-template-rows:auto 1fr auto;gap:14px;border-radius:34px;min-height:380px}
-.phone-top{display:flex;justify-content:space-between;align-items:center;font-weight:700;padding:4px 8px}
-.phone-top festive-icon{font-size:24px}
-.phone-list{display:grid;gap:8px;align-content:start;padding:0 4px;font-size:14px}
-.phone-list div{display:flex;gap:12px;align-items:center;padding:10px;border-radius:14px;background:color-mix(in oklab,var(--ink) 6%,transparent)}
-.phone-list festive-icon{font-size:26px}
-.phone-list b{display:block;font-size:15px}
-.tabs{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--ink-line);padding-top:8px;font-size:11px;font-weight:600;text-align:center}
-.tabs div{display:grid;justify-items:center;gap:2px}
-.tabs festive-icon{font-size:26px}
-.own{margin-top:20px;padding:clamp(18px,2.4vw,28px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 28px;align-items:center}
-.own p{color:var(--ink-soft);font-size:15px;max-width:60ch;margin-top:6px}
-.own-row{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 22px}
-.own-row svg{width:34px;height:34px}
-.switch{display:inline-flex;align-items:center;gap:10px;font-weight:700;cursor:pointer;min-height:44px}
-.switch input{appearance:none;color:inherit;flex:none;width:46px;height:28px;border-radius:14px;background:color-mix(in oklab,currentColor 30%,transparent);position:relative;margin:0;cursor:pointer;transition:background-color .2s}
-.switch input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--card);transition:translate .2s}
-.switch input:checked{background:currentColor}
-.switch input:checked::after{translate:18px 0}
-code,pre{font-family:var(--mono);font-size:.86em}
-:not(pre)>code{background:color-mix(in oklab,currentColor 12%,transparent);border-radius:6px;padding:.1em .35em}
-
-/* every icon, redrawn */
-.turned{list-style:none;margin:36px 0 0;padding:clamp(10px,2vw,22px);display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:0 28px}
-.turned li{display:grid;grid-template-columns:26px 16px 52px minmax(0,1fr);gap:10px;align-items:center;padding:14px 8px;border-bottom:1px solid var(--ink-line)}
-.turned .was{font-size:26px;color:var(--ink-soft)}
-.turned .to{color:var(--ink-soft);font-size:14px}
-.turned .is{font-size:52px}
-.turned b{font:700 14px var(--mono);display:block}
-.turned span{font-size:15px;color:var(--ink-soft);line-height:1.35;display:block}
-.strips{display:grid;gap:6px;margin-top:20px}
-.strip{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:14px;align-items:center;text-align:start;border:0;border-radius:18px;padding:8px 8px 8px 18px;background:var(--s-bg);color:var(--s-fg);font:700 19px var(--display);cursor:pointer}
-.strip-icons{display:flex;flex-wrap:wrap;gap:8px 12px;padding:10px 14px;border-radius:12px;background:var(--s-card);color:var(--s-ink);font-size:28px;line-height:0}
-.strip:hover{translate:4px 0}
-.strip[aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--fg)}
-
-/* how + playground */
-.steps{list-style:none;counter-reset:s;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
-.steps li{counter-increment:s;border-top:2px solid var(--fg);padding-top:14px}
-.steps li::before{content:counter(s);font:800 44px/1 var(--display);display:block;margin-bottom:10px;color:var(--accent)}
-.steps p{font-size:16px;margin-top:6px}
-.play{margin-top:40px;padding:clamp(18px,2.6vw,32px);display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px 40px}
-.play h3{margin-bottom:14px}
-.fields{display:grid;gap:14px;align-content:start}
-label.f{display:grid;gap:5px;font-weight:700;font-size:14px}
-select,input[type=date]{font:inherit;font-size:16px;font-weight:500;min-height:46px;border-radius:12px;border:1.5px solid var(--ink-line);background:var(--card);color:var(--ink);padding:8px 12px;width:100%;color-scheme:inherit}
-.mini{font:700 15px var(--body);min-height:44px;border-radius:22px;border:1.5px solid var(--ink);background:none;color:var(--ink);padding:0 16px;cursor:pointer}
-.togs{display:flex;flex-wrap:wrap;gap:6px}
-.tog{position:relative;font-size:13px;font-weight:600}
-.tog input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.tog span{display:block;padding:6px 11px;border-radius:16px;border:1.5px solid var(--ink-line);color:var(--ink-soft)}
-.tog input:checked+span{background:var(--ink);color:var(--card);border-color:var(--ink)}
-.tog input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
-.small{font-size:14px;color:var(--ink-soft)}
-.months{display:grid;grid-template-columns:repeat(12,1fr);font:600 11px var(--mono);color:var(--ink-soft);margin-bottom:4px}
-.track{position:relative;height:46px;border-radius:10px;background:color-mix(in oklab,var(--ink) 7%,transparent);overflow:hidden}
-.seg{position:absolute;top:0;bottom:0;border:0;padding:0;min-width:3px;cursor:pointer;background:var(--s-bg);box-shadow:inset 0 0 0 1.5px color-mix(in oklab,var(--ink) 35%,transparent)}
-.seg:hover{filter:brightness(1.15)}
-.pin{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);pointer-events:none}
-.pin::after{content:"";position:absolute;top:0;left:-4px;border:5px solid transparent;border-top-color:var(--ink)}
-.runs{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:6px 20px}
-.runs button{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:start;border:0;background:none;color:inherit;font:600 15px var(--body);padding:7px 8px;border-radius:10px;cursor:pointer}
-.runs button:hover,.runs button.on{background:color-mix(in oklab,var(--ink) 8%,transparent)}
-.runs festive-icon{font-size:26px}
-.runs time{font:500 12px var(--mono);color:var(--ink-soft);font-variant-numeric:tabular-nums;white-space:nowrap}
-
-/* setup */
-.setup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:36px}
-.how-card{padding:clamp(18px,2.4vw,28px);display:grid;gap:12px;align-content:start}
-.how-card.wide{grid-column:1/-1}
-.how-card p{font-size:15.5px;color:var(--ink-soft);max-width:68ch}
-.how-card p b{color:var(--ink)}
-.tag{font:700 12px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft)}
-.code{position:relative;border-radius:14px;background:#12141c;color:#eef0f6}
-.code pre{margin:0;padding:16px 18px;overflow-x:auto;line-height:1.6;font-size:13.5px;padding-right:86px}
-.code .c{color:#8d94a8}
-.copy{position:absolute;top:8px;right:8px;font:700 12px var(--body);min-height:32px;padding:0 12px;border-radius:16px;border:1px solid #ffffff40;background:#ffffff14;color:#fff;cursor:pointer}
-.copy:hover{background:#ffffff2e}
-.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
-
-footer{margin-top:clamp(56px,8vw,110px);border-top:1px solid var(--line);padding:32px 0 56px;font-size:15px}
-.foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px 48px}
-.foot h3{font-size:17px;margin-bottom:6px}
-
-@media(max-width:900px){
-  .hero-grid,.duo,.play,.setup{grid-template-columns:minmax(0,1fr)}
-  .phone{min-height:0}
-  .own{grid-template-columns:minmax(0,1fr)}
-}
-@media(max-width:640px){
-  .app{grid-template-columns:minmax(0,1fr)}
-  .app-nav{grid-template-columns:repeat(4,1fr);border-right:0;border-bottom:1px solid var(--ink-line);font-size:11px;padding:10px}
-  .app-nav div{flex-direction:column;gap:2px;padding:6px 2px;text-align:center}
-  .app-nav small{display:none}
-  .good:nth-child(3){display:none}
-  .strip{grid-template-columns:minmax(0,1fr);padding:10px 8px 8px;gap:8px}
-  .strip>span:first-child{padding-left:8px}
-  .strip-icons{font-size:24px;gap:8px 10px}
-  .turned li{grid-template-columns:22px 12px 44px minmax(0,1fr)}
-  .turned .is{font-size:44px}
-}
-::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{transition:none!important}
-  .btn:hover,.chip:hover,.strip:hover{translate:none}
-}
+/*CSS*/
 </style>
 </head>
 <body>
-<header class="top wrap">
-  <a class="mark" href="#top"><festive-icon name="star"></festive-icon>festive-icons</a>
+<header class="nav"><div class="container nav-in">
+  <a class="mark" href="#top"><festive-icon name="star"></festive-icon>Festive icons</a>
   <nav aria-label="Sections">
-    <a href="#examples">In an app</a>
+    <a href="#examples">With your icons</a>
     <a href="#sets">All 18 sets</a>
     <a href="#how">How it decides</a>
-    <a href="#setup">Add it</a>
+    <a class="btn btn-secondary" href="#setup">Add it</a>
   </nav>
-</header>
+</div></header>
 
 <main id="top">
-<div class="hero"><div class="wrap hero-grid">
-  <div>
-    <p id="status" aria-live="polite"></p>
-    <h1>Icons that dress up for <em id="word">the holidays</em>.</h1>
-    <p class="lede">Every icon in your app is redrawn for whatever is being celebrated where your user is. The set changes by itself at local midnight. No deploy, no cron job, no server.</p>
-    <div class="cta">
-      <a class="btn main" href="#setup"><festive-icon name="cart" mono data-keep></festive-icon>Add it to your project</a>
-      <a class="btn" href="#how">Try another country</a>
+<section class="hero"><div class="container grid hero-grid">
+  <div class="hero-text">
+    <h1>Icons that dress up for <span id="word">the holidays</span></h1>
+    <p class="lead">Every icon is redrawn by hand for whatever your user is celebrating.</p>
+    <div class="actions">
+      <div class="code on-ink"><pre><code>npm install github:sriverag/festive-icons</code></pre><button class="copy btn btn-primary" type="button">Copy</button></div>
+      <a class="btn btn-secondary" href="#how">Try another country</a>
     </div>
   </div>
-  <div class="card spec">
-    <div class="spec-grid" id="spec"></div>
-    <div class="spec-foot"><span><b id="spec-name">Everyday</b> set</span><span>14 icons × 18 celebrations, each drawn by hand</span></div>
-  </div>
-</div></div>
-
-<div class="dock"><div class="wrap dock-in" id="dock" role="group" aria-label="Pick a celebration">
-  <span class="dock-label">Pick a celebration</span>
-</div></div>
-
-<section id="examples"><div class="wrap">
-  <h2>Same app, different day.</h2>
-  <p class="lede">These screens are made of ordinary <code>&lt;festive-icon&gt;</code> elements. Their markup never changes. Pick a celebration above and watch the cart, the bell and the bin.</p>
-  <div class="duo">
-    <figure>
-      <div class="card app" id="app"></div>
-    </figure>
-    <figure>
-      <div class="card phone" id="phone"></div>
-    </figure>
-  </div>
-  <p style="font-size:15px;margin-top:12px">A made-up shop, for illustration.</p>
-
-  <div class="card own">
-    <div>
-      <h3>Already using an icon library? Keep it.</h3>
-      <p>These are Lucide’s own SVGs, untouched in the page source. One import finds them and draws the festive version in their place for as long as the festival lasts. It also recognises Tabler, Feather, Font Awesome, Bootstrap Icons, Phosphor, Material Icons and MUI.</p>
+  <figure class="bill">
+    <div class="spec" id="spec"></div>
+    <div class="bill-fig">
+      <p><span class="figure">14</span><span class="label">icons</span></p>
+      <p><span class="figure">18</span><span class="label">sets</span></p>
     </div>
-    <label class="switch" for="swap"><input type="checkbox" id="swap" checked>Auto-swap</label>
-    <div class="own-row" id="own"></div>
-    <div class="code" style="grid-column:1/-1"><pre><code>import 'festive-icons/auto';</code></pre><button class="copy" type="button">Copy</button></div>
-  </div>
+    <figcaption class="bill-foot">
+      <p class="bill-name"><span id="spec-name">Everyday</span> set</p>
+      <p id="status" aria-live="polite"></p>
+    </figcaption>
+  </figure>
 </div></section>
 
-<section id="sets"><div class="wrap">
-  <h2>What each icon turned into.</h2>
-  <p class="lede">Nothing is stamped on. Each icon is redrawn as something from the celebration, and still has to read as itself.</p>
-  <ul class="card turned" id="turned"></ul>
+<div class="dock"><div class="container dock-in" id="dock" role="group" aria-label="Pick a celebration">
+  <span class="dock-label">Pick a celebration</span>
+</div></div>
+<noscript><p class="container">This page draws its icons with the library itself, so it needs JavaScript.</p></noscript>
 
-  <h3 style="margin-top:56px;font-size:28px">All 18 sets</h3>
+<section class="stage" id="examples"><div class="container">
+  <h2>1. Same app, different day</h2>
+  <div class="grid intro">
+    <div>
+      <p class="lead">Already using an icon library? Keep it.</p>
+      <p>These are Lucide&rsquo;s own SVGs, untouched in the page source. One import finds them and draws the festive version in their place for as long as the festival lasts. It also recognises Tabler, Feather, Font Awesome, Bootstrap Icons, Phosphor, Material Icons and MUI.</p>
+    </div>
+    <div class="own-tools">
+      <label class="switch" for="swap"><input type="checkbox" id="swap" checked>Auto-swap</label>
+      <div class="code on-ink"><pre><code>import 'festive-icons/auto';</code></pre><button class="copy btn btn-secondary" type="button">Copy</button></div>
+    </div>
+  </div>
+  <div class="own-row" id="own"></div>
+</div></section>
+
+<section class="stage" id="sets"><div class="container">
+  <h2>2. What each icon turned into</h2>
+  <div class="grid intro">
+    <p class="lead">Nothing is stamped on. Each icon is redrawn as something from the celebration, and still has to read as itself.</p>
+    <span></span>
+  </div>
+  <div class="turned-head" aria-hidden="true"><span>Icon</span><span>Everyday</span><span>Redrawn</span><span>What it became</span></div>
+  <ul class="turned" id="turned"></ul>
+
+  <h3 class="sets-head">All 18 sets</h3>
   <div class="strips" id="strips"></div>
 </div></section>
 
-<section id="how"><div class="wrap">
-  <h2>How it decides.</h2>
-  <ol class="steps">
-    <li><h3>Where is the user?</h3><p>Their country, from your user profile if you pass it, otherwise from the device’s time zone. 136 countries have a default list of celebrations.</p></li>
-    <li><h3>What falls on today?</h3><p>21 festivals across seven calendar systems: fixed dates, weekday rules, both Easter computations, and the Hebrew, Persian and Islamic calendars.</p></li>
-    <li><h3>Which one wins?</h3><p>A festival on its actual days beats one that is approaching or winding down. People can add their own celebrations or switch any off.</p></li>
-    <li><h3>Swap at midnight.</h3><p>The check runs again at local midnight and when the tab wakes up, then every icon on the page redraws.</p></li>
-  </ol>
-
-  <div class="card play">
-    <div class="fields">
-      <h3>Try it anywhere</h3>
-      <label class="f" for="region">Country<select id="region"></select></label>
-      <label class="f" for="date">Date<input type="date" id="date"></label>
-      <button class="mini" id="today" type="button">Back to today</button>
-      <label class="switch" for="mono"><input type="checkbox" id="mono">Single colour</label>
-    </div>
-    <div>
+<section class="stage" id="how"><div class="container">
+  <h2>3. How it decides</h2>
+  <div class="grid pinned">
+    <ol class="panels">
+      <li>
+        <h3>Where is the user?</h3>
+        <p>Their country, from your user profile if you pass it, otherwise from the device&rsquo;s time zone. 136 countries have a default list of celebrations.</p>
+        <div class="controls"><label class="field field-select" for="region">Country<select id="region"></select></label></div>
+      </li>
+      <li>
+        <h3>What falls on today?</h3>
+        <p>21 festivals across seven calendar systems: fixed dates, weekday rules, both Easter computations, and the Hebrew, Persian and Islamic calendars.</p>
+        <div class="controls">
+          <label class="field" for="date">Date<input type="date" id="date"></label>
+          <button class="btn btn-secondary" id="today" type="button">Back to today</button>
+        </div>
+      </li>
+      <li>
+        <h3>Which one wins?</h3>
+        <p>A festival on its actual days beats one that is approaching or winding down. People can add their own celebrations or switch any off.</p>
+        <div class="controls">
+          <p class="small">The country sets the defaults. Filled ones are on.</p>
+          <div class="togs" id="togs" role="group" aria-label="Celebrated by this user"></div>
+        </div>
+      </li>
+      <li>
+        <h3>Swap at midnight</h3>
+        <p>The check runs again at local midnight and when the tab wakes up, then every icon on the page redraws. No deploy, no cron job, no server.</p>
+      </li>
+    </ol>
+    <div class="year">
       <h3 id="year-title">The year in icons</h3>
       <div class="months" aria-hidden="true"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
       <div class="track" id="track"></div>
       <ul class="runs" id="runs"></ul>
-      <h3 style="margin:26px 0 6px;font-size:17px">Celebrated by this user</h3>
-      <p class="small" style="margin-bottom:10px">Filled ones are on. The country sets the defaults; switch any on or off, the way a settings page would.</p>
-      <div class="togs" id="togs"></div>
+      <label class="switch" for="mono"><input type="checkbox" id="mono">Single colour</label>
     </div>
   </div>
 </div></section>
 
-<section id="setup"><div class="wrap">
-  <h2>Add it to your project.</h2>
-  <div class="setup">
-    <div class="card how-card wide">
-      <span class="tag">1 · Install</span>
-      <div class="code"><pre><code>npm install github:sriverag/festive-icons</code></pre><button class="copy" type="button">Copy</button></div>
-      <p>Not on npm yet, and the repository is private for now, so this needs access to it. No runtime dependencies. About 30 KB gzipped with all 18 sets.</p>
-    </div>
-    <div class="card how-card wide">
-      <span class="tag">2 · Pick how your icons get festive</span>
-      <div class="three">
-        <div>
-          <p><b>One line.</b> Keeps the icon library you have.</p>
-          <div class="code" style="margin-top:10px"><pre><code>import 'festive-icons/auto';</code></pre><button class="copy" type="button">Copy</button></div>
+<section class="stage" id="setup"><div class="container">
+  <h2>4. Add it to your project</h2>
+  <ol class="rows">
+    <li class="grid">
+      <div>
+        <h3>Install</h3>
+        <p>Not on npm yet, and the repository is private for now, so this needs access to it. No runtime dependencies. About 30 KB gzipped with all 18 sets.</p>
+      </div>
+      <div class="code on-ink"><pre><code>npm install github:sriverag/festive-icons</code></pre><button class="copy btn btn-secondary" type="button">Copy</button></div>
+    </li>
+    <li class="grid">
+      <div>
+        <h3>Pick how your icons get festive</h3>
+      </div>
+      <div class="ways">
+        <div class="ways-pick" role="radiogroup" aria-label="How your icons get festive">
+          <label for="way-auto"><input type="radio" name="way" id="way-auto" checked>One line</label>
+          <label for="way-element"><input type="radio" name="way" id="way-element">An element</label>
+          <label for="way-react"><input type="radio" name="way" id="way-react">React</label>
         </div>
-        <div>
-          <p><b>An element.</b> Works in any framework.</p>
-          <div class="code" style="margin-top:10px"><pre><code>import 'festive-icons/web-component';
+        <div class="way" data-way="auto">
+          <p>Keeps the icon library you have.</p>
+          <div class="code on-ink"><pre><code>import 'festive-icons/auto';</code></pre><button class="copy btn btn-secondary" type="button">Copy</button></div>
+        </div>
+        <div class="way" data-way="element">
+          <p>Works in any framework.</p>
+          <div class="code on-ink"><pre><code>import 'festive-icons/web-component';
 
 &lt;festive-icon name="bell"
-  label="Notifications"&gt;&lt;/festive-icon&gt;</code></pre><button class="copy" type="button">Copy</button></div>
+  label="Notifications"&gt;&lt;/festive-icon&gt;</code></pre><button class="copy btn btn-secondary" type="button">Copy</button></div>
         </div>
-        <div>
-          <p><b>React.</b> Safe with server rendering.</p>
-          <div class="code" style="margin-top:10px"><pre><code>import { FestiveIcon, Festive }
+        <div class="way" data-way="react">
+          <p>Safe with server rendering.</p>
+          <div class="code on-ink"><pre><code>import { FestiveIcon, Festive }
   from 'festive-icons/react';
 
 &lt;FestiveIcon name="bell" /&gt;
-&lt;Festive name="house"&gt;&lt;House /&gt;&lt;/Festive&gt;</code></pre><button class="copy" type="button">Copy</button></div>
+&lt;Festive name="house"&gt;&lt;House /&gt;&lt;/Festive&gt;</code></pre><button class="copy btn btn-secondary" type="button">Copy</button></div>
         </div>
       </div>
-    </div>
-    <div class="card how-card">
-      <span class="tag">3 · Tell it who the user is (optional)</span>
-      <div class="code"><pre><code>import { configure } from 'festive-icons';
+    </li>
+    <li class="grid">
+      <div>
+        <h3>Tell it who the user is</h3>
+        <p>Optional. Preview any set by adding <code>?festive=halloween</code> to a URL. <code>?festive=off</code> turns it off.</p>
+      </div>
+      <div class="code on-ink"><pre><code>import { configure } from 'festive-icons';
 
 configure({
   region: user.country,        <span class="c">// else: time zone</span>
   celebrate: user.holidays,    <span class="c">// ['diwali']</span>
   enabled: user.prefs.seasonal <span class="c">// a settings switch</span>
-});</code></pre><button class="copy" type="button">Copy</button></div>
-      <p>Preview any set by adding <code>?festive=halloween</code> to a URL. <code>?festive=off</code> turns it off.</p>
-    </div>
-    <div class="card how-card">
-      <span class="tag">Or let Claude Code do it</span>
-      <div class="code"><pre><code>/plugin install festive-icons --marketplace sriverag/festive-icons</code></pre><button class="copy" type="button">Copy</button></div>
-      <p>Then ask it to <b>add festive icons to this app</b>. The skill finds your framework and icon library, wires up the right option above, adds a user setting if you want one, and checks it with a preview.</p>
-    </div>
-  </div>
+});</code></pre><button class="copy btn btn-secondary" type="button">Copy</button></div>
+    </li>
+    <li class="grid">
+      <div>
+        <h3>Or let Claude Code do it</h3>
+        <p>Then ask it to add festive icons to this app. The skill finds your framework and icon library, wires up the right option above, adds a user setting if you want one, and checks it with a preview.</p>
+      </div>
+      <div class="code on-ink"><pre><code>/plugin install festive-icons --marketplace sriverag/festive-icons</code></pre><button class="copy btn btn-secondary" type="button">Copy</button></div>
+    </li>
+  </ol>
+</div></section>
+
+<section class="close on-ink"><div class="container grid">
+  <h2>One install, one import</h2>
+  <div class="code"><pre><code>npm install github:sriverag/festive-icons</code></pre><button class="copy btn btn-primary" type="button">Copy</button></div>
 </div></section>
 </main>
 
-<footer><div class="wrap foot">
-  <div><h3>Drawing rules</h3><p>A 24-unit grid and 2-unit round strokes, like Lucide, Feather and Tabler. Outlines follow your text colour. No national or political emblems, nothing sacred on the bin, no caricatures of people.</p></div>
-  <div><h3>Dates</h3><p>Lunar New Year, Diwali and Holi come from checked tables (to 2035 and 2030). Islamic dates use the Umm al-Qura calendar and can differ by a day from a local moon sighting.</p></div>
-  <div><h3>Not reviewed yet</h3><p>The drawings have not been reviewed by people who celebrate each festival. Before shipping to a market, show its set to someone who does.</p></div>
+<footer class="foot"><div class="container">
+  <p class="foot-statement">Festive icons</p>
+  <dl class="notes">
+    <div class="grid"><dt>Drawing rules</dt><dd>A 24-unit grid and 2-unit round strokes, like Lucide, Feather and Tabler. Outlines follow your text colour. No national or political emblems, nothing sacred on the bin, no caricatures of people.</dd></div>
+    <div class="grid"><dt>Dates</dt><dd>Lunar New Year, Diwali and Holi come from checked tables (to 2035 and 2030). Islamic dates use the Umm al-Qura calendar and can differ by a day from a local moon sighting.</dd></div>
+    <div class="grid"><dt>Not reviewed yet</dt><dd>The drawings have not been reviewed by people who celebrate each festival. Before shipping to a market, show its set to someone who does.</dd></div>
+  </dl>
 </div></footer>
 <!--APP-->
 </body>

@@ -1,0 +1,48 @@
+:root {
+  color-scheme: light;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  --color-paper: oklch(91.5% 0.014 92); --color-paper-2: oklch(87.5% 0.018 90); --color-paper-3: oklch(83% 0.021 88);
+  --color-ink: oklch(17% 0.008 60); --color-ink-2: oklch(29% 0.01 60); --color-muted: oklch(42% 0.012 70);
+  --color-rule: oklch(78% 0.02 85);
+  --color-accent: oklch(65% 0.12 212); --color-accent-ink: oklch(17% 0.008 60); --color-focus: oklch(17% 0.008 60);
+  --color-accent-2: oklch(71% 0.19 50); --color-accent-2-ink: oklch(17% 0.008 60);
+  --color-mix: oklch(35.5% 0.121 142);
+  --blend: multiply; --texture-opacity: 0.06;
+  --font-display: "Anybody", ui-sans-serif, sans-serif; --font-body: "Archivo", ui-sans-serif, sans-serif;
+  --font-outlier: "Archivo Narrow", ui-sans-serif, sans-serif;
+  --radius-card: 0; --radius-pill: 0; --rule-hair: 1px; --rule-bar: 4px;
+  --shadow-card: none;
+  --tracking-display: -0.01em; --display-weight: 900; --display-stretch: 140%;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --nav-h: 64px; --dock-h: 56px; --control-h: 48px; --row-h: 72px;
+}
+/* The two pass fields, resolved again wherever a set is scoped to one element. */
+:root, [data-theme] { --color-field: var(--color-accent); --color-field-2: var(--color-accent-2); }
+/* One two-colour print job per celebration: the same stock and ink, pass 1 and pass 2 re-inked. */
+[data-theme="new-year"] { --color-accent: oklch(82% 0.15 90); --color-accent-2: oklch(68% 0.12 268); }
+[data-theme="lunar-new-year"] { --color-accent: oklch(65% 0.21 28); --color-accent-2: oklch(84% 0.15 88); }
+[data-theme="valentines"] { --color-accent: oklch(76% 0.13 5); --color-accent-2: oklch(65% 0.21 22); }
+[data-theme="carnival"] { --color-accent: oklch(68% 0.16 300); --color-accent-2: oklch(86% 0.16 98); }
+[data-theme="st-patricks"] { --color-accent: oklch(70% 0.17 148); --color-accent-2: oklch(85% 0.15 95); }
+[data-theme="holi"] { --color-accent: oklch(67% 0.22 350); --color-accent-2: oklch(76% 0.12 195); }
+[data-theme="nowruz"] { --color-accent: oklch(78% 0.16 135); --color-accent-2: oklch(66% 0.2 25); }
+[data-theme="ramadan"] { --color-accent: oklch(68% 0.1 262); --color-accent-2: oklch(83% 0.13 88); }
+[data-theme="eid"] { --color-accent: oklch(70% 0.11 180); --color-accent-2: oklch(85% 0.13 90); }
+[data-theme="easter"] { --color-accent: oklch(76% 0.11 300); --color-accent-2: oklch(89% 0.12 100); }
+[data-theme="orthodox-easter"] { --color-accent: oklch(65% 0.2 25); --color-accent-2: oklch(83% 0.12 85); }
+[data-theme="songkran"] { --color-accent: oklch(74% 0.12 230); --color-accent-2: oklch(87% 0.15 98); }
+[data-theme="halloween"] { --color-accent: oklch(73% 0.17 55); --color-accent-2: oklch(66% 0.16 300); }
+[data-theme="dia-de-muertos"] { --color-accent: oklch(67% 0.2 355); --color-accent-2: oklch(81% 0.16 75); }
+[data-theme="diwali"] { --color-accent: oklch(77% 0.16 65); --color-accent-2: oklch(66% 0.16 320); }
+[data-theme="thanksgiving"] { --color-accent: oklch(66% 0.14 42); --color-accent-2: oklch(83% 0.13 90); }
+[data-theme="hanukkah"] { --color-accent: oklch(70% 0.13 255); --color-accent-2: oklch(86% 0.1 92); }
+[data-theme="christmas"] { --color-accent: oklch(68% 0.15 150); --color-accent-2: oklch(66% 0.2 25); }
+

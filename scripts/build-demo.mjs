@@ -26,7 +26,11 @@ writeFileSync('demo/captions.generated.ts', `export const CAPTIONS: Record<strin
 
 const out = await build({ entryPoints: ['demo/main.ts'], bundle: true, format: 'esm', minify: false, write: false, target: 'es2020' });
 const js = out.outputFiles[0].text.replace(/<\/script/g, '<\\/script');
-const html = readFileSync('demo/index.html', 'utf8').replace('<!--APP-->', () => `<script type="module">${js}</script>`);
+// One self-contained file: the stylesheets are inlined where page.css imports them.
+const css = readFileSync('demo/css/page.css', 'utf8').replace(/@import url\("\.\/([\w.-]+)"\);/g, (_, f) => readFileSync(`demo/css/${f}`, 'utf8').trim());
+const html = readFileSync('demo/index.html', 'utf8')
+  .replace('/*CSS*/', () => css.trim())
+  .replace('<!--APP-->', () => `<script type="module">${js}</script>`);
 mkdirSync('demo/dist', { recursive: true });
 writeFileSync('demo/dist/index.html', html);
 console.log(`demo/dist/index.html (${(html.length / 1024).toFixed(1)} KB)`);

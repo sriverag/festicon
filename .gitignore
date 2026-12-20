@@ -4,3 +4,4 @@ demo/dist
 demo/lucide.generated.ts
 dist-static
 demo/captions.generated.ts
+.hallmark/
