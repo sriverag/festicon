@@ -1,6 +1,6 @@
 # festive-icons
 
-An icon set that is **redrawn for whatever is being celebrated where your user is**. Around Halloween the home icon becomes a haunted house, the profile icon a ghost, the cart carries a pumpkin. In December the profile wears a Santa hat and the cart carries a gift. There are 18 festive sets, from Diwali to Lunar New Year to Eid. The set switches **automatically at local midnight**, with no deploy, no cron job and no server.
+An icon set that is **redrawn for whatever is being celebrated where your user is**. Around Halloween the home icon becomes a haunted house, the profile icon a ghost and the calendar a tombstone marked 31. In December the cart is a sleigh, the cog a wreath and the search handle a candy cane. There are 18 festive sets, from Diwali to Lunar New Year to Eid, and every icon in every one is drawn by hand: 252 drawings, no templates. The set switches **automatically at local midnight**, with no deploy, no cron job and no server.
 
 ```html
 <script type="module">
@@ -25,19 +25,25 @@ An icon set that is **redrawn for whatever is being celebrated where your user i
 1. **Calendar engine** (`src/calendar`) works out the observed days of each festival for any year. Fixed dates (Halloween), rules (4th Thursday of November), computus (Western and Orthodox Easter), and other calendars (Hebrew, Persian, Islamic Umm al-Qura via `Intl`). Lunar New Year, Diwali and Holi use checked date tables.
 2. **Regions** (`src/calendar/regions.ts`) decide which festivals show by default in 136 countries. The region comes from your user's profile, or failing that from their time zone (and then their language). Users can add their own celebrations (`celebrate`) or opt out (`exclude`).
 3. **Resolver** picks one festival per day. A festival on its actual days beats one that is approaching or winding down. Then priority. True ties (Christmas and Hanukkah overlap in 2027) alternate daily.
-4. **Icon sets** (`src/themes`, `src/icons/templates.ts`). Every one of the 14 icons has a drawing in every one of the 18 sets (252 in total, enforced by a test).
+4. **Icon sets** (`src/themes/sets`, one file per festival). Every one of the 14 icons has its own drawing in every one of the 18 sets (252 in total; the type system and a test both enforce it).
 5. **Runtime** re-checks at local midnight, when the tab becomes visible again, and hourly as a safety net (sleeping laptops, travellers changing time zone). It then pushes the change to every mounted icon.
 
 ### How the sets are drawn
 
-Each festival defines two or three **motifs** (pumpkin and bat; tree, gift and bauble) and its colours. Each icon is then drawn one of two ways:
+Each icon is reimagined as something from the festival, while still doing its job. Nothing is stamped on or shared between sets. A few examples:
 
-- **Drawn specially** where the festival has a natural counterpart. Halloween: haunted house, ghost, witch-hat bell. Christmas: Santa-hat profile, house with chimney and wreath, bell with a bow, tree-topper star. Lunar New Year: upturned eaves with a lantern in the doorway. Carnival: masked profile, bunting on the house. Día de Muertos: sugar-skull profile. About 25 icons so far.
-- **Built from a template** otherwise. The icon keeps the outline that makes it recognisable and carries the motif as part of the drawing: the item riding in the cart, the seal on the envelope, the picture on the calendar page, the knobs on the settings sliders.
+| | search | settings | bell | cart | mail | trash |
+|---|---|---|---|---|---|---|
+| **Halloween** | an eyeball on a broomstick | two bones | wears a witch's hat | trick-or-treat bucket | flies in on bat wings | something is looking out |
+| **Lunar New Year** | an old coin on a red cord | chopsticks and dumplings | knot and tassel | mandarins | the red envelope | a broom, sweeping out the old year |
+| **Ramadan** | looking for the new moon | sunrise and sunset | a lit lantern | dates and water | sealed with a crescent | plain, patterned |
+| **Diwali** | a rangoli on a sparkler | a chakri (spinning firework) | brass temple bell | rockets | rangoli seal | spent rocket sticks |
+| **Thanksgiving** | a drumstick | fork and knife (a place setting) | a cloche: dinner is served | pumpkin and corn | the flap is a slice of pie | raked leaves |
+| **Songkran** | a bowl of scented water | rippling tracks, droplet knobs | splashing | a bucket of water | sealed in a waterproof pouch | soaked |
 
-Templates are what make full coverage affordable, and they are the first place to invest if you want a set to feel more bespoke: add an entry under that theme's `icons`.
+Some ideas carry a little of the festival's meaning: the Ramadan calendar counts the days of the fast, the Hanukkah calendar counts eight nights, the Pascha calendar shows two calendars (old style and new), the Holi calendar shows the full moon the festival falls on, and the Nowruz calendar shows a sunrise ("new day").
 
-All drawings use the same 24-unit grid and 2-unit round stroke as Lucide, Feather and Tabler. Outlines stay in `currentColor`, so they follow your text colour in light and dark mode. Motifs use the festival's colours, or `currentColor` with `mono`.
+All drawings use the same 24-unit grid and 2-unit round stroke as Lucide, Feather and Tabler. Outlines stay in `currentColor`, so they follow your text colour in light and dark mode. Accents use the festival's colours (up to five), or `currentColor` with `mono`. The shared drawing kit (shells, hearts, stars, flames, flowers, placement helpers) is in `src/themes/kit.ts`.
 
 ## Usage
 
@@ -79,7 +85,7 @@ Server-side rendering outputs plain icons. The client upgrades them after hydrat
 
 Two limits to know about:
 
-- Only the 14 icons listed in `src/icons/base.ts` have festive drawings. Any other icon stays plain during a festival. To cover more of your app, add the icon to `BASE_ICONS` and a template for it.
+- Only the 14 icons listed in `src/icons/base.ts` have festive drawings. Any other icon stays plain during a festival. To cover more of your app, add the icon to `BASE_ICONS` and a drawing for it in each set (the type system will list the sets that are missing one).
 - The festive drawings are outline icons. They sit well next to Lucide, Feather, Tabler and outline Heroicons, and will look out of place next to filled sets such as Material's default style.
 
 ### Strings: SSR, email, native
@@ -140,10 +146,11 @@ Some regions have local tweaks. Philippine Christmas starts in September (the "-
 
 ## Design rules for the artwork
 
-- Original, generic motifs only. No characters, logos or brand art.
+- Original, generic drawings only. No characters, logos or brand art.
 - **No snow.** Christmas falls in summer in the southern hemisphere.
-- No symbols that double as political or national emblems. Ramadan and Eid use a crescent with a sparkle, and their star icon never carries a crescent.
-- **Nothing sacred on the trash icon.** By default the bin only takes the festival's colour on its lid. Halloween, Carnival and New Year's opt in to a motif.
+- No symbols that double as political or national emblems. The Ramadan and Eid star icons never carry a crescent (a test checks it), and no six-pointed star is used for Hanukkah.
+- **Nothing sacred on the trash icon.** Bins get the harmless leftovers: gift wrap, raked leaves, gelt wrappers, spent rocket sticks. The crescent, the lantern, the red Pascha egg and the festival lights are kept out of them by a test.
+- No caricatures of people. Profiles wear hats, ears, wings or garlands, or hold a lamp; none imitates dress or features.
 - Every icon must still read as itself. A cart is still a cart.
 
 ## Development
@@ -157,4 +164,4 @@ npm run demo         # → demo/dist/index.html (single self-contained page)
 npm run icons:static # → dist-static/
 ```
 
-Add a festival: add an entry to `FESTIVALS` (`src/calendar/festivals.ts`), an icon set in `src/themes/index.ts` (motifs, colours and any specially drawn icons), add it to the relevant regions, and add a test with dates checked against at least two published sources.
+Add a festival: add an entry to `FESTIVALS` (`src/calendar/festivals.ts`), an icon set in `src/themes/sets/` (its colours and a drawing for each of the 14 icons), register it in `src/themes/index.ts`, add it to the relevant regions, and add a test with dates checked against at least two published sources.

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { festiveArt, renderIcon, resolveIconName } from '../src/render.js';
 import { BASE_ICONS, BASE_ICON_NAMES, ICON_ALIASES } from '../src/icons/base.js';
 import { THEMES, type ThemeId } from '../src/themes/index.js';
+import { CRESCENT, EGG, FLAME } from '../src/themes/kit.js';
 import { computeState } from '../src/runtime/store.js';
 
 const themeIds = Object.keys(THEMES) as ThemeId[];
@@ -26,14 +27,15 @@ describe('rendering', () => {
     for (const t of themeIds) for (const n of BASE_ICON_NAMES) expect(renderIcon(n, t), `${t}/${n}`).not.toContain('class=');
   });
 
-  it('gives each theme its own drawings', () => {
-    // Eid deliberately continues Ramadan's set (same crescent and lantern), so it is left out here.
-    const distinct = themeIds.filter((t) => t !== 'eid');
+  it('gives each theme its own drawing of every icon', () => {
     for (const n of BASE_ICON_NAMES) {
-      const drawings = new Set(distinct.map((t) => festiveArt(n, t)));
-      // The plain trash differs only by lid colour, which two themes share.
-      expect(drawings.size, n).toBeGreaterThanOrEqual(n === 'trash' ? distinct.length - 1 : distinct.length);
+      const drawings = new Set(themeIds.map((t) => festiveArt(n, t)));
+      expect(drawings.size, n).toBe(themeIds.length);
     }
+  });
+
+  it('draws every icon in every set by hand', () => {
+    for (const t of themeIds) expect(Object.keys(THEMES[t].icons).sort(), t).toEqual([...BASE_ICON_NAMES].sort());
   });
 
   it('mono mode uses only currentColor', () => {
@@ -41,12 +43,19 @@ describe('rendering', () => {
   });
 
   it('never puts a sacred symbol on the trash icon', () => {
-    const religious: ThemeId[] = ['ramadan', 'eid', 'easter', 'orthodox-easter', 'diwali', 'hanukkah', 'christmas', 'holi', 'nowruz'];
-    for (const t of religious) expect(festiveArt('trash', t), t).not.toContain('<g ');
+    // The crescent, the lantern, the red Pascha egg and the festival lights stay out of the bin.
+    const sacred: Partial<Record<ThemeId, string[]>> = {
+      ramadan: [CRESCENT, 'M5.400.4h1.2'],
+      eid: [CRESCENT],
+      'orthodox-easter': [EGG, FLAME],
+      diwali: [FLAME],
+      hanukkah: [FLAME],
+    };
+    for (const [t, shapes] of Object.entries(sacred)) for (const d of shapes!) expect(festiveArt('trash', t as ThemeId), t).not.toContain(d);
   });
 
   it('never pairs a star with a crescent', () => {
-    for (const t of ['ramadan', 'eid'] as ThemeId[]) expect(festiveArt('star', t), t).not.toContain('<g ');
+    for (const t of ['ramadan', 'eid'] as ThemeId[]) expect(festiveArt('star', t), t).not.toContain(CRESCENT);
   });
 
   it('escapes labels', () => {

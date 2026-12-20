@@ -1,6 +1,5 @@
 import { BASE_ICONS, ICON_ALIASES, type BaseIconName } from './icons/base.js';
-import { DEFAULT_MOTIF, TEMPLATES } from './icons/templates.js';
-import { THEMES, type ArtHelpers, type Theme, type ThemeId } from './themes/index.js';
+import { THEMES, type Theme, type ThemeId } from './themes/index.js';
 
 export interface RenderOptions {
   size?: number | string;
@@ -26,34 +25,22 @@ export function resolveIconName(name: string): BaseIconName | undefined {
   return ICON_ALIASES[key];
 }
 
-const G = (motif: string, cx: number, cy: number, size: number) =>
-  `<g class="G" transform="translate(${+(cx - size / 2).toFixed(2)} ${+(cy - size / 2).toFixed(2)}) scale(${+(size / 12).toFixed(4)})">${motif}</g>`;
+const KEYS = ['a', 'b', 'c', 'd', 'e'];
 
 /** Resolve the colour classes used in the artwork to real attributes. */
 function paint(markup: string, theme: Theme, mono: boolean): string {
-  const [a, b = a, c = a] = theme.colors;
-  const colors: Record<string, string> = mono ? { a: 'currentColor', b: 'currentColor', c: 'currentColor' } : { a, b, c };
-  return markup.replace(/class="(a|b|c|af|bf|cf|kf|G)"/g, (_, k: string) => {
+  const color = (key: string) => (mono ? 'currentColor' : theme.colors[KEYS.indexOf(key)] ?? theme.colors[0]);
+  return markup.replace(/class="([a-e]f?|kf|G)"/g, (_, k: string) => {
     if (k === 'kf') return 'fill="currentColor" stroke="none"';
-    if (k === 'G') return `fill="${colors.a}" stroke="${colors.a}" stroke-width="0"`;
-    const color = colors[k[0]!]!;
-    return k.length === 2 ? `fill="${color}" stroke="none"` : `stroke="${color}"`;
+    if (k === 'G') return `fill="${color('a')}" stroke="${color('a')}" stroke-width="0"`;
+    return k.length === 2 ? `fill="${color(k[0]!)}" stroke="none"` : `stroke="${color(k)}"`;
   });
 }
 
 /** Inner markup of an icon as drawn for a theme. */
 export function festiveArt(name: BaseIconName, themeId: ThemeId, mono = false): string {
   const theme = THEMES[themeId];
-  const helpers: ArtHelpers = { ...theme.motifs, G };
-  const special = theme.icons?.[name];
-  let art: string;
-  if (special !== undefined) {
-    art = typeof special === 'function' ? special(helpers) : special;
-  } else {
-    const key = theme.use?.[name] ?? DEFAULT_MOTIF[name];
-    art = TEMPLATES[name](helpers, key === 'none' ? null : theme.motifs[key]);
-  }
-  return paint(art, theme, mono);
+  return paint(theme.icons[name], theme, mono);
 }
 
 /** Render an icon as drawn for `theme` (null/undefined → the plain icon). */
