@@ -1,6 +1,8 @@
-// Bundles the landing page into a single self-contained HTML file: demo/dist/index.html
+// Builds the site into demo/dist: the landing page as a single self-contained HTML file (index.html),
+// and, through build-sets.mjs, a static page per celebration with its drawings as SVG files, and sitemap.xml.
 import { build } from 'esbuild';
 import { readFileSync, readdirSync, writeFileSync, mkdirSync, cpSync } from 'node:fs';
+import { buildSets } from './build-sets.mjs';
 
 // Lucide's own SVGs, inlined, to show a third-party library being auto-swapped.
 const names = [
@@ -36,11 +38,23 @@ const js = out.outputFiles[0].text.replace(/<\/script/g, '<\\/script');
 const css = readFileSync('demo/css/page.css', 'utf8').replace(/@import url\("\.\/([\w.-]+)"\);/g, (_, f) => readFileSync(`demo/css/${f}`, 'utf8').trim());
 // The page carries copies of Lucide's icons, so it carries their licence too.
 const notice = `/*\nThis page inlines ${names.length} icons from lucide-static, unmodified. Their licence:\n\n${readFileSync('node_modules/lucide-static/LICENSE', 'utf8').trim().replace(/\*\//g, '* /')}\n*/`;
-const html = readFileSync('demo/index.html', 'utf8')
+const page = readFileSync('demo/index.html', 'utf8');
+mkdirSync('demo/dist', { recursive: true });
+
+// The set pages are written from the library itself, bundled here so this script can import it.
+const bundled = await build({ stdin: { contents: "export * from './src/index.ts'; export { SIGNS } from './demo/palettes.ts';", resolveDir: '.', loader: 'ts' }, bundle: true, format: 'esm', write: false, target: 'es2022' });
+const lib = await import(`data:text/javascript;base64,${Buffer.from(bundled.outputFiles[0].text).toString('base64')}`);
+const strips = buildSets({
+  lib, captions, signs: lib.SIGNS, notice: '',
+  css: `${css.trim()}\n${readFileSync('demo/css/sets.css', 'utf8').trim()}`,
+  fonts: page.match(/<link rel="preconnect"[\s\S]*?rel="stylesheet">/)[0],
+});
+
+const html = page
+  .replace('<!--STRIPS-->', () => strips)
   .replace('/*CSS*/', () => `${css.trim()}\n${notice}`)
   .replace('<!--APP-->', () => `<script type="module">${js}</script>`);
-mkdirSync('demo/dist', { recursive: true });
 writeFileSync('demo/dist/index.html', html);
 // What search engines and link previews fetch alongside the page: the favicon and the social card.
 cpSync('demo/static', 'demo/dist', { recursive: true });
-console.log(`demo/dist/index.html (${(html.length / 1024).toFixed(1)} KB)`);
+console.log(`demo/dist/index.html (${(html.length / 1024).toFixed(1)} KB), ${Object.keys(lib.THEMES).length} set pages, sitemap.xml`);

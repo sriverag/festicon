@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
-      - run: npm run demo # → demo/dist/index.html, a single self-contained file
+      - run: npm run demo # → demo/dist: the landing page, a page and 24 SVGs per set, sitemap.xml
       - uses: actions/upload-pages-artifact@v3
         with: { path: demo/dist }
   deploy:

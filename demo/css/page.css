@@ -161,12 +161,13 @@ body::after { content: ""; position: fixed; inset: 0; z-index: var(--z-tooltip);
 .turned li:hover .is { scale: 1.25; rotate: -6deg; }
 .sets-head { margin-top: var(--space-3xl); }
 .strips { display: grid; margin-top: var(--space-lg); border-top: var(--rule-bar) solid var(--color-ink); }
-.strip { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); align-items: stretch; min-height: var(--control-h); padding: 0; border: 0; border-bottom: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); background: none; color: inherit; text-align: left; cursor: pointer; }
-.strip-name { display: flex; align-items: center; padding: var(--space-xs) var(--space-md); background: var(--color-field); color: var(--color-accent-ink); font: 600 var(--text-sm)/1.15 var(--font-outlier); mix-blend-mode: var(--blend); }
-.strip-icons { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); justify-items: center; align-items: center; row-gap: var(--space-xs); min-width: 0; padding: var(--space-sm) var(--space-md); font-size: min(var(--text-2xl), 2.3vw); }
-.strip:hover .strip-name { background: var(--color-field-2); color: var(--color-accent-2-ink); }
-.strip:active .strip-name { background: color-mix(in oklab, var(--color-field-2) 82%, var(--color-ink)); }
-.strip[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--color-ink); }
+.strip { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); align-items: stretch; min-height: var(--control-h); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.strip-name { display: flex; align-items: center; padding: var(--space-xs) var(--space-md); background: var(--color-field); color: var(--color-accent-ink); font: 600 var(--text-sm)/1.15 var(--font-outlier); text-decoration-color: currentColor; mix-blend-mode: var(--blend); }
+.strip-icons { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); justify-items: center; align-items: center; row-gap: var(--space-xs); min-width: 0; padding: var(--space-sm) var(--space-md); border: 0; border-radius: var(--radius-card); background: none; color: inherit; font-size: min(var(--text-2xl), 2.3vw); cursor: pointer; }
+.strip-name:hover { background: var(--color-field-2); color: var(--color-accent-2-ink); }
+.strip-name:active { background: color-mix(in oklab, var(--color-field-2) 82%, var(--color-ink)); }
+.strip-icons:hover { background: var(--color-paper-2); }
+.strip-icons[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--color-ink); }
 
 /* 3 · how it decides */
 .pinned { margin-top: var(--space-2xl); align-items: start; row-gap: var(--space-2xl); }

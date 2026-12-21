@@ -48,10 +48,19 @@ $('own').innerHTML = Object.values(LUCIDE).join('');
 $('turned').innerHTML = BASE_ICON_NAMES.map((n) =>
   `<li><b>${n}</b>${icon(n, 'theme="none" class="was"')}${icon(n, 'class="is"')}<span data-cap="${n}"></span></li>`).join('');
 
-// Every set prints in its own two inks: data-theme scopes the colour tokens to the row.
-$('strips').innerHTML = themeIds.map((id) =>
-  `<button class="strip" type="button" data-pick="${id}" data-theme="${id}"><span class="strip-name">${THEMES[id].name}</span>` +
-  `<span class="strip-icons">${BASE_ICON_NAMES.map((n) => icon(n, `theme="${id}" data-keep`)).join('')}</span></button>`).join('');
+// The rows are in the page source, each with a link to its set's page; the button beside it gets the icons.
+// Every set prints in its own two inks: data-theme on the row scopes the colour tokens to it.
+document.querySelectorAll<HTMLElement>('#strips .strip-icons').forEach((el) => {
+  el.innerHTML = BASE_ICON_NAMES.map((n) => icon(n, `theme="${el.dataset.pick}" data-keep`)).join('');
+});
+// A copy of this page hosted anywhere else has no set pages beside it, so its links go to the real site.
+if (location.protocol === 'https:' && location.hostname !== 'sriverag.github.io') {
+  document.querySelectorAll<HTMLAnchorElement>('#strips a').forEach((a) => {
+    a.href = `https://sriverag.github.io/festicon/${a.getAttribute('href')}`;
+    a.target = '_blank';
+    a.rel = 'noopener';
+  });
+}
 
 const regionSel = $<HTMLSelectElement>('region');
 regionSel.innerHTML =
