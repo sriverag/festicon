@@ -62,5 +62,37 @@ export const thanksgiving: Theme = {
     image:
       FRAME + dot('cf', 16.400, 8.800, 2.100) + '<path stroke-width="1.500" d="M4.200 14.800c2.800-1.800 5.500-1.800 8-.4s5 1.500 7.600 0"/>' + pumpkin(9.400, 16.400, 0.95) +
       shape(LEAF, 'df', 6.600, 8.800, 3.400, -20) + shape(LEAF, 'af', 11.400, 7.200, 2.600, 25),
+    // ── the second ten ──
+    // Three ears of wheat.
+    menu:
+      '<path d="M4 6h16M4 12h16M4 18h16"/>' +
+      [6, 12, 18].map((y) => `<path class="c" stroke-width="1.300" d="${[9, 12.5, 16].map((x) => `M${x} ${y}l-1.700-1.700M${x} ${y}l-1.700 1.700`).join('')}"/>`).join(''),
+    // Knife and fork, crossed.
+    close:
+      '<g transform="rotate(45 12 12)"><path d="M12 20.500v-11M9.500 3.500V7a2.500 2.500 0 0 0 5 0V3.500M12 3.500v6"/><path class="b" d="M12 20.500v-5"/></g>' +
+      '<g transform="rotate(-45 12 12)"><path d="M12 20.500v-9"/><path class="kf" d="M11 12.300V3c2.600 2.100 3.200 5.800 2.100 9.300Z"/><path class="b" d="M12 20.500v-5"/></g>',
+    // A tick and a fallen leaf.
+    check: '<path d="m4.500 12.500 5 5L19.500 7"/>' + shape(LEAF, 'af', 6.8, 6.8, 8.6, -20),
+    // Another slice of pie.
+    plus: '<path d="M12 5v14M5 12h14"/><path class="af" d="M14.300 9.700v-5a5 5 0 0 1 5 5Z"/><path class="b" stroke-width="1.500" d="M14.300 4.700a5 5 0 0 1 5 5"/>',
+    // The arrow has a turkey's tail.
+    arrow: shape(BLADE, 'af', 4.8, 8, 6.6, -50) + shape(BLADE, 'df', 3.6, 12, 6.6, -90) + shape(BLADE, 'cf', 4.8, 16, 6.6, -130) + '<path d="M7 12h13M14.500 6.500 20 12l-5.500 5.500"/>',
+    // Leaves coming down.
+    download:
+      '<path d="M12 4v11M7 10.500l5 5 5-5"/><path class="b" d="M4 20h16"/>' +
+      shape(LEAF, 'af', 5.4, 6, 5.8, -25) + shape(LEAF, 'df', 18.6, 7.6, 5.2, 30) + shape(LEAF, 'cf', 18.6, 15.6, 4.4, -15) + shape(LEAF, 'af', 5, 15.2, 4.2, 20),
+    // Three pumpkins.
+    share: '<path d="m8.200 10.800 7.600-4.100M8.200 13.200l7.600 4.100"/>' + pumpkin(18, 6, 0.95) + pumpkin(6, 12.5, 0.95) + pumpkin(18, 19, 0.95),
+    // An acorn for a keyhole.
+    lock:
+      '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.500a4 4 0 0 1 8 0V11"/>' +
+      '<path class="cf" d="M9.400 15.900c0 2.200 1.100 3.700 2.600 4.200 1.500-.5 2.600-2 2.600-4.200Z"/><path class="bf" d="M8.900 15.900a3.100 2.700 0 0 1 6.200 0Z"/>',
+    // The hands have cut a slice of pie.
+    clock:
+      '<circle cx="12" cy="12" r="9"/><circle class="b" cx="12" cy="12" r="6.500" stroke-width="1.300" stroke-dasharray="1.400 1.700"/>' +
+      '<path class="af" d="M12 12V5.800a6.200 6.200 0 0 1 5.370 3.100Z"/><path d="M12 12V6.500M12 12l4.300-2.500"/>',
+    // Where dinner is.
+    location: '<path d="M12 21.500c4.500-4.300 7-7.800 7-11.200a7 7 0 0 0-14 0c0 3.400 2.500 6.900 7 11.200Z"/>' + pumpkin(12, 10.8, 1.05),
+    // ── end ──
   },
 };

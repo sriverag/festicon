@@ -1,4 +1,4 @@
-import { BELL_SHELL, BUBBLE, CALENDAR, CART_OPEN, DIAMOND, DREIDEL, ENVELOPE, FOLDER, FRAME, HOME_SHELL, LENS, WHEELS, bin, dot, dots, flame, heartPath, shape, spark, starPath } from '../kit.js';
+import { BELL_SHELL, BUBBLE, CALENDAR, CART_OPEN, DIAMOND, DREIDEL, ENVELOPE, FLAME, FOLDER, FRAME, HOME_SHELL, LENS, WHEELS, bin, dot, dots, flame, heartPath, polar, shape, spark, starPath } from '../kit.js';
 import type { Theme } from '../types.js';
 
 const gelt = (x: number, y: number, r: number) => dot('cf', x, y, r) + `<circle cx="${x}" cy="${y}" r="${+(r * 0.52).toFixed(2)}" stroke-width=".8"/>`;
@@ -65,5 +65,36 @@ export const hanukkah: Theme = {
       '<path class="c" stroke-width="1.300" d="M11 10.200V8.800h2v1.400"/><path class="c" stroke-width="1.100" d="M9.200 11.800c-1.100-.2-1.500-1.500-.6-2.200M14.800 11.800c1.100-.2 1.500-1.500.6-2.200"/>' + dot('af', 12, 13.800, 0.9),
     // All nine lights.
     image: FRAME + menorah(12, 10, 1.65, 18.2, 1.3, 1.9),
+    // ── the second ten ──
+    // Three candles, lit.
+    menu:
+      '<path d="M4 6h11.500M4 12h11.500M4 18h11.500"/><path class="a" stroke-linecap="butt" stroke-dasharray="1.600 2.600" d="M5.500 6H15M5.500 12H15M5.500 18H15"/>' +
+      shape(FLAME, 'cf', 18.6, 6, 5.6, 90) + shape(FLAME, 'cf', 18.6, 12, 5.6, 90) + shape(FLAME, 'cf', 18.6, 18, 5.6, 90),
+    // Two candles, crossed.
+    close:
+      '<path d="M7 19 15.500 9.500M17 19 8.500 9.500"/><path class="b" stroke-linecap="butt" stroke-dasharray="1.600 2.600" d="M7.700 18.200 15.500 9.500M16.300 18.200 8.500 9.500"/>' +
+      flame('cf', 16.8, 8.2, 4.8) + flame('cf', 7.2, 8.2, 4.8),
+    // A tick and a spinning dreidel.
+    check: '<path d="m4.500 12.500 5 5L19.500 7"/>' + shape(DREIDEL, 'af', 6.8, 6.6, 8.6, -18),
+    // Another candle tonight.
+    plus: '<path d="M12 8.500V19M5 12.500h14"/><path class="a" stroke-linecap="butt" stroke-dasharray="1.500 2.400" d="M12 14.500V19"/>' + flame('cf', 12, 7.2, 5),
+    // A candle that lights the next one.
+    arrow:
+      '<path d="M3.500 12h14M12 6.500l5.500 5.500-5.500 5.500"/><path class="a" stroke-linecap="butt" stroke-dasharray="1.600 2.600" d="M4.500 12h8"/>' + shape(FLAME, 'cf', 20.6, 12, 5.2, 90),
+    // Jam going into the doughnut.
+    download:
+      '<path d="M12 2.500v8M8.500 7l3.500 3.500 3.500-3.500"/><ellipse cx="12" cy="17.300" rx="8" ry="4.200"/><circle class="df" cx="12" cy="14.800" r="1.700"/>' +
+      dots([[7.4, 17.600, 0.65, 'bf'], [10, 19.300, 0.65, 'bf'], [14.500, 19.200, 0.65, 'bf'], [16.800, 17.300, 0.65, 'bf']]),
+    // Three dreidels, still spinning.
+    share: '<path d="m8.200 10.800 7.600-4.100M8.200 13.200l7.600 4.100"/>' + shape(DREIDEL, 'af', 18, 5.5, 8.2, 15) + shape(DREIDEL, 'bf', 6, 12, 8.2, -15) + shape(DREIDEL, 'df', 18, 18.5, 8.2, 10),
+    // Gelt, kept safe.
+    lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.500a4 4 0 0 1 8 0V11"/>' + gelt(12, 16, 2.9),
+    // Eight lights round the dial.
+    clock:
+      '<circle cx="12" cy="12" r="6.200"/><path d="M12 8.800V12l2.300 1.400"/>' +
+      Array.from({ length: 8 }, (_, i) => { const [x, y] = polar(12, 12, 9.4, 45 * i); return dot('cf', x, y, 1.3); }).join(''),
+    // Where the menorah stands.
+    location: '<path d="M12 21.500c4.500-4.300 7-7.800 7-11.200a7 7 0 0 0-14 0c0 3.400 2.500 6.900 7 11.200Z"/>' + menorah(12, 8.2, 1.15, 14.2, 0.75, 1.5),
+    // ── end ──
   },
 };

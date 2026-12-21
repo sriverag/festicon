@@ -1,7 +1,4 @@
-import {
-  BELL_SHELL, BLADE, BUBBLE, CALENDAR, CART_OPEN, FOLDER, FRAME, LENS, USER_SHELL, WHEELS,
-  dot, dots, flower, heartPath, shape, starPath,
-} from '../kit.js';
+import { BELL_SHELL, BLADE, BUBBLE, CALENDAR, CART_OPEN, FOLDER, FRAME, LENS, USER_SHELL, WHEELS, dot, dots, flower, heartPath, shape, starPath } from '../kit.js';
 import type { Theme } from '../types.js';
 
 /** A dumpling, pleated along the top, sitting on a slider track. */
@@ -78,5 +75,36 @@ export const lunarNewYear: Theme = {
     image:
       FRAME + '<path stroke-width="1.600" d="M4.500 18c3-1 5-3 6.500-5.500s3.500-3.800 6.500-4.300M10.300 13.500c1.600.6 3.200.4 4.600-.5"/>' +
       blossom(7.6, 15.4, 0.62) + blossom(13.2, 8.6, 0.62) + blossom(15.6, 12.4, 0.62) + blossom(18, 7.6, 0.5) + dot('bf', 16.8, 16.2, 1.9),
+    // ── the second ten ──
+    // Three firecrackers.
+    menu: [6, 12, 18].map((y) =>
+      `<path class="a" stroke-width="3.400" stroke-linecap="butt" d="M4.500 ${y}h12"/><path class="b" stroke-width="1.200" stroke-linecap="butt" d="M6.300 ${y - 1.7}v3.400M14.700 ${y - 1.7}v3.400"/>` +
+      `<path stroke-width="1.300" d="M16.500 ${y}q1.500-1.800 3.500-.6"/>`).join(''),
+    // Two plum branches, crossed and in flower.
+    close: '<path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/>' + blossom(6.2, 6.2, 0.8) + blossom(17.8, 6.2, 0.8) + dot('af', 6.2, 17.8, 1.4) + dot('af', 17.8, 17.8, 1.4),
+    // A lucky coin for a tick.
+    check: '<path d="m4.500 12.500 5 5 7.200-7.600"/><circle class="bf" cx="18.600" cy="7.200" r="3.500"/><path class="kf" d="M17.500 6.100h2.200v2.200h-2.200Z"/>',
+    // The plus sits on a lucky red diamond.
+    plus: '<path class="a" d="M12 2.500 21.500 12 12 21.500 2.500 12Z"/><path d="M12 7.500v9M7.500 12h9"/>' + dots([[9, 9, 0.9, 'bf'], [15, 9, 0.9, 'bf'], [9, 15, 0.9, 'bf'], [15, 15, 0.9, 'bf']]),
+    // The arrow moves like a dragon.
+    arrow:
+      '<path d="M3.500 13q2-4 4 0t4 0 4 0H20M14.500 7.500 20 13l-5.500 5.500"/>' + dots([[5.5, 9.2, 1.1, 'af'], [13.5, 9.2, 1.1, 'af'], [9.5, 16.800, 1.1, 'af']]) +
+      '<path class="b" stroke-width="1.300" d="M20 13c1.200-.3 2-1.200 2.200-2.400M20 13c1.200.3 2 1.200 2.200 2.400"/>',
+    // A red envelope, arriving.
+    download:
+      '<rect class="af" x="8.600" y="1.500" width="6.800" height="7.600" rx="1"/><circle class="bf" cx="12" cy="5.300" r="1.500"/><path d="M12 11.500v5M8 13l4 4 4-4"/><path class="b" d="M4 21h16"/>',
+    // Three lanterns on one string.
+    share:
+      '<path d="m8.200 10.800 7.600-4.100M8.200 13.200l7.600 4.100"/>' +
+      ([[18, 5.5], [6, 12], [18, 18.5]] as const).map(([x, y]) =>
+        `<ellipse class="af" cx="${x}" cy="${y}" rx="3" ry="2.600"/><path class="bf" d="M${x - 1.2} ${y - 3.6}h2.400v1.200h-2.400ZM${x - 1.2} ${y + 2.4}h2.400v1.200h-2.400Z"/>`).join(''),
+    // A padlock with a plum blossom on it.
+    lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.500a4 4 0 0 1 8 0V11"/>' + blossom(12, 16, 1),
+    // A lantern that tells the time.
+    clock:
+      '<circle cx="12" cy="11.500" r="7.500"/><path d="M12 7.500v4l2.800 1.600"/><path class="bf" d="M9.500 1.800h5V4h-5ZM10.300 19h3.400v1.600h-3.400Z"/><path class="a" d="M12 20.600v2"/>',
+    // Where the family dinner is.
+    location: '<path d="M12 21.500c4.500-4.300 7-7.800 7-11.200a7 7 0 0 0-14 0c0 3.400 2.500 6.900 7 11.200Z"/>' + dumpling(12, 9.8),
+    // ── end ──
   },
 };

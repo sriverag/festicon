@@ -57,5 +57,32 @@ export const valentines: Theme = {
       FRAME + '<circle cx="9.200" cy="11.800" r="2" stroke-width="1.600"/><circle cx="14.800" cy="11.800" r="2" stroke-width="1.600"/>' +
       '<path stroke-width="1.600" d="M5.600 19c.2-2.300 1.600-3.700 3.600-3.700 1.200 0 2.200.5 2.800 1.400M18.400 19c-.2-2.300-1.600-3.700-3.600-3.700-1.200 0-2.200.5-2.800 1.400"/>' +
       shape(HEART, 'af', 12, 7.600, 3.800),
+    // ── the second ten ──
+    // Three lines, each one opened with a heart.
+    menu: '<path d="M10.500 6H20M10.500 12H20M10.500 18H20"/>' + shape(HEART, 'af', 5.5, 6, 5.4) + shape(HEART, 'bf', 5.5, 12, 5.4) + shape(HEART, 'af', 5.5, 18, 5.4),
+    // Two of Cupid's arrows, crossed.
+    close:
+      '<path d="M6.500 18 16 8.500M17.500 18 8 8.500"/><path class="b" stroke-width="1.500" d="M6.500 18v-3M6.500 18h3M17.500 18v-3M17.500 18h-3"/>' +
+      shape(HEART, 'af', 17.2, 7, 6.4, 45) + shape(HEART, 'af', 6.8, 7, 6.4, -45),
+    // A tick that ends in a heart.
+    check: '<path d="m4.500 12.500 5 5 7.500-8"/>' + shape(HEART, 'af', 18.6, 6.8, 7, 20),
+    // Love, added.
+    plus: '<path d="M12 5v14M5 12h14"/>' + shape(HEART, 'af', 12, 12.3, 8.6) + shape(HEART, 'bf', 18.2, 5.8, 4.6, 15),
+    // Cupid's arrow, through a heart.
+    arrow:
+      `<path class="a" d="${heartPath(9.8, 17.2, 0.6)}"/><path d="M2.800 12H20M14.500 6.500 20 12l-5.500 5.500"/>` +
+      '<path class="b" stroke-width="1.500" d="M2.800 12 1.600 10M2.800 12l-1.200 2M5.200 12 4 10M5.200 12 4 14"/>',
+    // An arrow with a heart for a head, coming down.
+    download:
+      '<path d="M12 3.500v6M4 20.500h16"/><path class="b" stroke-width="1.500" d="M12 3.500 10 2M12 3.500 14 2M12 6 10 4.500M12 6l2-1.500"/>' + shape(HEART, 'af', 12, 12.6, 9.6),
+    // Three hearts, linked.
+    share: '<path d="m8.200 10.800 7.600-4.100M8.200 13.200l7.600 4.100"/>' + shape(HEART, 'af', 18, 5.6, 7.4) + shape(HEART, 'bf', 6, 12.1, 7.4) + shape(HEART, 'af', 18, 18.600, 7.4),
+    // A love lock, like the ones left on bridges.
+    lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.500a4 4 0 0 1 8 0V11"/>' + shape(HEART, 'af', 12, 16.2, 6.8),
+    // Time for the date.
+    clock: `<path d="${heartPath(12, 21.2, 1.05)}"/><path class="a" d="M12 8.800V13l2.800 1.600"/>`,
+    // Meet me here.
+    location: '<path d="M12 21.500c4.500-4.300 7-7.800 7-11.200a7 7 0 0 0-14 0c0 3.400 2.500 6.900 7 11.200Z"/>' + shape(HEART, 'af', 12, 10.3, 7.6),
+    // ── end ──
   },
 };

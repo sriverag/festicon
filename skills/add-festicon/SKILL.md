@@ -5,7 +5,7 @@ description: Add the festicon library to a web project so its UI icons are redra
 
 # Add festicon to a project
 
-festicon redraws 14 common UI icons for 18 celebrations and picks the set from the user's
+festicon redraws 24 common UI icons for 18 celebrations and picks the set from the user's
 country and today's date, in the browser. Your job is to wire it into this project with the
 smallest change that works, then prove it works.
 
@@ -62,10 +62,11 @@ it starts as soon as the DOM is ready, which is before React has compared the se
 
 ## 4. Only these icons change
 
-There are festive drawings for 14 icons. Every other icon stays as it is during a festival. Say
+There are festive drawings for 24 icons. Every other icon stays as it is during a festival. Say
 so in your report; never imply the whole icon set is covered.
 
 `home` `search` `user` `settings` `bell` `heart` `star` `cart` `mail` `calendar` `chat` `trash` `folder` `image`
+`menu` `close` `check` `plus` `arrow` `download` `share` `lock` `clock` `location`
 
 Names from other libraries are understood (`house`, `magnifying-glass`, `shopping-cart`,
 `envelope`, `trash-2`, `message-square`, `notifications`, `favorite`, `delete`, `photo`, `gear`,

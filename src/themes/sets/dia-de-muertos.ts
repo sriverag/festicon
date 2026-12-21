@@ -65,5 +65,33 @@ export const diaDeMuertos: Theme = {
       FRAME + [-72, -48, -24, 0, 24, 48, 72].map((deg, i) => dot(i % 2 ? 'bf' : 'af', ...polar(12, 14.6, 6.5, deg), 1)).join('') +
       '<circle cx="12" cy="12.600" r="1.700" stroke-width="1.500"/><path stroke-width="1.500" d="M8.800 18.600c.3-2 1.500-3.100 3.200-3.100s2.900 1.100 3.200 3.100"/>' +
       '<path class="c" stroke-width="1.600" d="M6.200 18.600v-2.200M17.800 18.600v-2.200"/>' + flame('af', 6.200, 16, 2) + flame('af', 17.800, 16, 2),
+    // ── the second ten ──
+    // Three strings of papel picado.
+    menu:
+      flag('bf', 5, 4.5) + flag('cf', 9.8, 4.5) + flag('df', 14.6, 4.5) + flag('af', 7.4, 11) + flag('bf', 12.2, 11) + flag('cf', 17, 11) + flag('df', 5, 17.5) + flag('af', 9.8, 17.5) + flag('bf', 14.6, 17.5) +
+      '<path d="M3.500 4.500h17M3.500 11h17M3.500 17.500h17"/>',
+    // Pan de muerto, seen from above.
+    close:
+      '<circle class="a" cx="12" cy="12" r="9"/><path d="M7.800 7.800l8.400 8.400M16.200 7.800l-8.400 8.400"/>' +
+      dots([[7.4, 7.4, 1.6, 'kf'], [16.600, 16.600, 1.6, 'kf'], [16.600, 7.4, 1.6, 'kf'], [7.4, 16.600, 1.6, 'kf'], [12, 12, 2.2, 'kf']]),
+    // A tick with a cempasúchil.
+    check: '<path d="m4.500 12.500 5 5L19.500 7"/>' + marigold(6.6, 6.6, 1),
+    // A marigold where the lines cross.
+    plus: '<path d="M12 4.500v15M4.500 12h15"/>' + marigold(12, 12, 1.3),
+    // The path of petals that leads home.
+    arrow: dots([[4, 12, 1.4, 'af'], [7.4, 12, 1.4, 'bf'], [10.800, 12, 1.4, 'af'], [14.200, 12, 1.4, 'bf']]) + '<path d="M17.500 12H20M14.500 6.500 20 12l-5.500 5.500"/>',
+    // An offering for the ofrenda.
+    download: '<path d="M12 2.500v9M8 7.500l4 4 4-4"/><path d="M8 16h8M4 20.500h16"/>' + marigold(5, 16.400, 0.75) + marigold(19, 16.400, 0.75),
+    // Three calaveras.
+    share: '<path d="m8.200 10.800 7.600-4.100M8.200 13.200l7.600 4.100"/>' + shape(SKULL, 'bf', 18, 5.5, 8) + shape(SKULL, 'cf', 6, 12, 8) + shape(SKULL, 'df', 18, 18.5, 8),
+    // A marigold where the key goes.
+    lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.500a4 4 0 0 1 8 0V11"/>' + marigold(12, 16, 1.05),
+    // A clock with a calavera's grin.
+    clock:
+      '<circle cx="12" cy="12" r="9"/>' + dot('bf', 8.4, 9.4, 1.8) + dot('cf', 15.6, 9.4, 1.8) +
+      '<path d="M12 8v4.500l2.600 1.400"/><path stroke-width="1.300" d="M8.200 17.200h7.600M9.800 16.200v2M12 16.200v2M14.200 16.200v2"/>',
+    // Where the calaveras gather.
+    location: '<path d="M12 21.500c4.500-4.300 7-7.800 7-11.200a7 7 0 0 0-14 0c0 3.400 2.500 6.900 7 11.200Z"/>' + shape(SKULL, 'bf', 12, 10.1, 8.8),
+    // ── end ──
   },
 };

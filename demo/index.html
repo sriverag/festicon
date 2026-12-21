@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Festicon</title>
-<meta name="description" content="An icon library whose icons are redrawn by hand for whatever your user is celebrating: 14 icons, 18 celebrations, 136 countries, no server.">
+<meta name="description" content="An icon library whose icons are redrawn by hand for whatever your user is celebrating: 24 icons, 18 celebrations, 136 countries, no server.">
 <meta name="claude:search" content="Landing page for festicon, an icon library whose icons are redrawn for whatever is being celebrated where the user is: a haunted house at Halloween, a sleigh for a cart at Christmas, lamps for Diwali. Pick one of 18 celebrations and the page is re-inked in that celebration's two colours along with every icon, including a row of third-party Lucide icons. Choose a country and a date to see the year's festivals, then copy the install and setup snippets.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,8 +25,11 @@
 </div></header>
 
 <main id="top">
-<section class="hero"><div class="container grid hero-grid">
+<section class="hero">
+<div class="hero-art" aria-hidden="true"><span class="burst"></span><span class="dots"></span></div>
+<div class="container grid hero-grid">
   <div class="hero-text">
+    <span class="sticker s1" aria-hidden="true"><festive-icon name="star"></festive-icon></span>
     <h1>Icons that dress up for <span id="word">the holidays</span></h1>
     <p class="lead">Every icon is redrawn by hand for whatever your user is celebrating.</p>
     <div class="actions">
@@ -36,16 +39,22 @@
   </div>
   <figure class="bill">
     <div class="spec" id="spec"></div>
-    <div class="bill-fig">
-      <p><span class="figure">14</span><span class="label">icons</span></p>
-      <p><span class="figure">18</span><span class="label">sets</span></p>
-    </div>
     <figcaption class="bill-foot">
       <p class="bill-name"><span id="spec-name">Everyday</span> set</p>
       <p id="status" aria-live="polite"></p>
     </figcaption>
+    <div class="bill-fig">
+      <p><span class="figure">24</span><span class="label">icons</span></p>
+      <p><span class="figure">18</span><span class="label">sets</span></p>
+    </div>
+    <span class="tape" aria-hidden="true"></span>
+    <span class="sticker s3" aria-hidden="true"><festive-icon name="bell"></festive-icon></span>
+    <span class="sticker s2" aria-hidden="true"><festive-icon name="heart"></festive-icon></span>
+    <p class="seal"><b>432</b> drawings, all by hand</p>
   </figure>
-</div></section>
+</div>
+<div class="ticker" aria-hidden="true"><div class="ticker-run" id="ticker"></div></div>
+</section>
 
 <div class="dock"><div class="container dock-in" id="dock" role="group" aria-label="Pick a celebration">
   <span class="dock-label">Pick a celebration</span>
@@ -73,7 +82,6 @@
     <p class="lead">Nothing is stamped on. Each icon is redrawn as something from the celebration, and still has to read as itself.</p>
     <span></span>
   </div>
-  <div class="turned-head" aria-hidden="true"><span>Icon</span><span>Everyday</span><span>Redrawn</span><span>What it became</span></div>
   <ul class="turned" id="turned"></ul>
 
   <h3 class="sets-head">All 18 sets</h3>
@@ -126,7 +134,7 @@
     <li class="grid">
       <div>
         <h3>Install</h3>
-        <p>Not on npm yet, so it installs straight from GitHub. No runtime dependencies. About 30 KB gzipped with all 18 sets.</p>
+        <p>Not on npm yet, so it installs straight from GitHub. No runtime dependencies. About 38 KB gzipped with all 18 sets.</p>
       </div>
       <div class="code on-ink"><pre><code>npm install github:sriverag/festicon</code></pre><button class="copy btn btn-secondary" type="button">Copy</button></div>
     </li>

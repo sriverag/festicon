@@ -1,6 +1,6 @@
 # festicon
 
-An icon set that is **redrawn for whatever is being celebrated where your user is**. Around Halloween the home icon becomes a haunted house, the profile icon a ghost and the calendar a tombstone marked 31. In December the cart is a sleigh, the cog a wreath and the search handle a candy cane. There are 18 festive sets, from Diwali to Lunar New Year to Eid, and every icon in every one is drawn by hand: 252 drawings, no templates. The set switches **automatically at local midnight**, with no deploy, no cron job and no server.
+An icon set that is **redrawn for whatever is being celebrated where your user is**. Around Halloween the home icon becomes a haunted house, the profile icon a ghost and the calendar a tombstone marked 31. In December the cart is a sleigh, the cog a wreath and the search handle a candy cane. There are 18 festive sets, from Diwali to Lunar New Year to Eid, and every icon in every one is drawn by hand: 432 drawings, no templates. The set switches **automatically at local midnight**, with no deploy, no cron job and no server.
 
 **[See it live](https://sriverag.github.io/festicon/)**: pick a celebration and watch every icon change.
 
@@ -12,7 +12,7 @@ An icon set that is **redrawn for whatever is being celebrated where your user i
 npm install github:sriverag/festicon
 ```
 
-The package is not on the npm registry yet, so it installs straight from GitHub. It has no runtime dependencies. Everything (calendar, 136 regions, all 18 sets) is about 30 KB gzipped.
+The package is not on the npm registry yet, so it installs straight from GitHub. It has no runtime dependencies. Everything (calendar, 136 regions, all 18 sets) is about 38 KB gzipped.
 
 ### 2. Make your icons festive
 
@@ -96,14 +96,14 @@ The skill itself is [`skills/add-festicon/SKILL.md`](skills/add-festicon/SKILL.m
 
 ```
  date + region ──► calendar engine ──► active festival ──► that festival's icon set
- (local midnight)   21 festivals,        "during" beats      14 icons × 18 sets
+ (local midnight)   21 festivals,        "during" beats      24 icons × 18 sets
                     7 calendar systems   "before"/"after"
 ```
 
 1. **Calendar engine** (`src/calendar`) works out the observed days of each festival for any year. Fixed dates (Halloween), rules (4th Thursday of November), computus (Western and Orthodox Easter), and other calendars (Hebrew, Persian, Islamic Umm al-Qura via `Intl`). Lunar New Year, Diwali and Holi use checked date tables.
 2. **Regions** (`src/calendar/regions.ts`) decide which festivals show by default in 136 countries. The region comes from your user's profile, or failing that from their time zone (and then their language). Users can add their own celebrations (`celebrate`) or opt out (`exclude`).
 3. **Resolver** picks one festival per day. A festival on its actual days beats one that is approaching or winding down. Then priority. True ties (Christmas and Hanukkah overlap in 2027) alternate daily.
-4. **Icon sets** (`src/themes/sets`, one file per festival). Every one of the 14 icons has its own drawing in every one of the 18 sets (252 in total; the type system and a test both enforce it).
+4. **Icon sets** (`src/themes/sets`, one file per festival). Every one of the 24 icons has its own drawing in every one of the 18 sets (432 in total; the type system and a test both enforce it).
 5. **Runtime** re-checks at local midnight, when the tab becomes visible again, and hourly as a safety net (sleeping laptops, travellers changing time zone). It then pushes the change to every mounted icon.
 
 ### How the sets are drawn
@@ -188,7 +188,7 @@ Server-side rendering outputs plain icons. The client upgrades them after hydrat
 
 Whichever option you use, two limits apply:
 
-- Only the 14 icons listed in `src/icons/base.ts` have festive drawings (`home`, `search`, `user`, `settings`, `bell`, `heart`, `star`, `cart`, `mail`, `calendar`, `chat`, `trash`, `folder`, `image`). Any other icon stays plain during a festival. Names from other libraries (`house`, `shopping-cart`, `envelope`, `magnifying-glass`…) are mapped to these. To cover more of your app, add the icon to `BASE_ICONS` and a drawing for it in each set (the type system will list the sets that are missing one).
+- Only the 24 icons listed in `src/icons/base.ts` have festive drawings (`home`, `search`, `user`, `settings`, `bell`, `heart`, `star`, `cart`, `mail`, `calendar`, `chat`, `trash`, `folder`, `image`, `menu`, `close`, `check`, `plus`, `arrow`, `download`, `share`, `lock`, `clock`, `location`). Any other icon stays plain during a festival. Names from other libraries (`house`, `shopping-cart`, `envelope`, `magnifying-glass`…) are mapped to these. To cover more of your app, add the icon to `BASE_ICONS` and a drawing for it in each set (the type system will list the sets that are missing one).
 - The festive drawings are outline icons. They sit well next to Lucide, Feather, Tabler and outline Heroicons, and will look lighter next to filled sets such as Material's default style or Font Awesome solid.
 
 ### Strings: SSR, email, native
@@ -266,4 +266,4 @@ npm run demo         # → demo/dist/index.html, the landing page (single self-c
 npm run icons:static # → dist-static/
 ```
 
-Add a festival: add an entry to `FESTIVALS` (`src/calendar/festivals.ts`), an icon set in `src/themes/sets/` (its colours and a drawing for each of the 14 icons), register it in `src/themes/index.ts`, add it to the relevant regions, and add a test with dates checked against at least two published sources.
+Add a festival: add an entry to `FESTIVALS` (`src/calendar/festivals.ts`), an icon set in `src/themes/sets/` (its colours and a drawing for each of the 24 icons), register it in `src/themes/index.ts`, add it to the relevant regions, and add a test with dates checked against at least two published sources.

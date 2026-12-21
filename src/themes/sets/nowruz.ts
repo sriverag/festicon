@@ -1,4 +1,4 @@
-import { BLADE, CALENDAR, CART, DOOR, FOLDER, FRAME, HANDLE, HEART, HOME_SHELL, LENS, TULIP, USER_LOW, WHEELS, bin, bow, dot, dots, heartPath, rays, shape, starPath } from '../kit.js';
+import { BLADE, CALENDAR, CART, DOOR, EGG, FOLDER, FRAME, HANDLE, HEART, HOME_SHELL, LENS, TULIP, USER_LOW, WHEELS, bin, bow, dot, dots, heartPath, rays, shape, starPath } from '../kit.js';
 import type { Theme } from '../types.js';
 
 const SPROUT = (x: number, y: number, s = 1) =>
@@ -60,5 +60,33 @@ export const nowruz: Theme = {
     image:
       FRAME + '<path stroke-width="1.600" d="M4 16.500 9.500 9l3.500 4.500 2.500-2.500 4.500 5.500"/>' + dot('cf', 16.800, 7.600, 1.700) +
       '<path class="a" stroke-width="1.200" d="M7.500 17.400V19M11.500 17.800V19M15.800 17.400V19"/>' + shape(TULIP, 'bf', 7.500, 16.400, 2.800) + shape(TULIP, 'bf', 11.500, 16.800, 2.800) + shape(TULIP, 'bf', 15.800, 16.400, 2.800),
+    // ── the second ten ──
+    // Sprouts coming up on every line.
+    menu: '<path d="M4 7h16M4 13h16M4 19h16"/>' + SPROUT(8, 6.6, 0.8) + SPROUT(15.5, 12.6, 0.8) + SPROUT(10.5, 18.600, 0.8),
+    // Two blades of sabzeh, tied with a ribbon.
+    close: '<path d="M7 17.500 16 8M17 17.500 8 8"/>' + shape(BLADE, 'af', 17.4, 6.5, 6.4, 45) + shape(BLADE, 'af', 6.6, 6.5, 6.4, -45) + bow('bf', 12, 12.6, 3.6, 'kf'),
+    // The tick has put out its first leaves.
+    check: '<path d="m4.500 12.500 5 5 8.300-8.800"/>' + `<g transform="rotate(44 18 8.500)">${SPROUT(18, 8.5, 1.05)}</g>`,
+    // An apple from the haft-sin table.
+    plus:
+      '<path d="M12 5v14M5 12h14"/><path class="bf" d="M12 9.600c1-.9 2.300-.8 3.100 0 1.200 1.200.9 3.500-.4 4.900-.8.9-1.800 1.100-2.700.5-.9.6-1.900.4-2.700-.5-1.300-1.400-1.600-3.700-.4-4.900.8-.8 2.100-.9 3.100 0Z"/>' +
+      '<path class="af" d="M12.200 8.900c-1.700.3-3-.5-3.300-2.100 1.700-.3 3 .5 3.300 2.100Z"/>',
+    // A goldfish, swimming the right way.
+    arrow: '<path class="cf" d="M8.500 12 2.800 7.800v8.400ZM10 11.500c1.200-2.800 3.200-3.600 5.400-2.900l-2 2.900Z"/><path d="M8 12h12M14.500 6.500 20 12l-5.500 5.500"/>',
+    // A seed going into the ground.
+    download: '<ellipse class="cf" cx="12" cy="3.200" rx="1.500" ry="2"/><path d="M12 7v6.500M8 9.800l4 4 4-4M4 19.500h16"/>' + SPROUT(6.8, 19.1, 0.9) + SPROUT(17.2, 19.1, 0.9),
+    // Three painted eggs.
+    share: '<path d="m8.200 10.800 7.600-4.100M8.200 13.200l7.600 4.100"/>' + shape(EGG, 'bf', 18, 5.5, 7.8) + shape(EGG, 'cf', 6, 12, 7.8) + shape(EGG, 'df', 18, 18.5, 7.8),
+    // The padlock has sprouted.
+    lock:
+      '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.800a4 4 0 0 1 8 0V11"/>' + SPROUT(12, 3.6, 0.85) +
+      '<circle class="bf" cx="12" cy="15.300" r="1.600"/><path class="b" d="M12 16v2.300"/>',
+    // The exact moment the year turns.
+    clock: `<circle cx="12" cy="12" r="6.200"/><path d="M12 8.800V12l2.300 1.400"/><path class="c" stroke-width="1.800" d="${rays(12, 12, 8.6, 10.4, [0, 45, 90, 135, 180, 225, 270, 315])}"/>`,
+    // Where the tulips are out.
+    location:
+      '<path d="M12 21.500c4.500-4.300 7-7.800 7-11.200a7 7 0 0 0-14 0c0 3.400 2.500 6.900 7 11.200Z"/>' + shape(TULIP, 'bf', 12, 8.8, 6.8) +
+      '<path class="a" stroke-width="1.400" d="M12 11.500v3.200M12 14c-1.300 0-2.100-.6-2.400-1.700M12 14c1.300 0 2.100-.6 2.400-1.700"/>',
+    // ── end ──
   },
 };

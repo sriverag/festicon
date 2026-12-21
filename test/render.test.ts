@@ -68,6 +68,17 @@ describe('rendering', () => {
     expect(resolveIconName('MagnifyingGlass'.replace(/([a-z])([A-Z])/g, '$1-$2'))).toBe('search'); // Heroicons
     expect(resolveIconName('envelope')).toBe('mail'); // Font Awesome
     expect(resolveIconName('rocket')).toBeUndefined();
+  });
+
+  it('maps the names libraries use for the second ten icons', () => {
+    const cases: Record<string, string> = {
+      x: 'close', xmark: 'close', 'x-mark': 'close', bars: 'menu', 'bars-3': 'menu', checkmark: 'check', done: 'check', add: 'plus',
+      'arrow-right': 'arrow', arrow_forward: 'arrow', 'arrow-down-tray': 'download', 'share-2': 'share', 'share-nodes': 'share',
+      'lock-closed': 'lock', schedule: 'clock', access_time: 'clock', 'map-pin': 'location', location_on: 'location', 'geo-alt': 'location', place: 'location',
+    };
+    for (const [name, icon] of Object.entries(cases)) expect(resolveIconName(name), name).toBe(icon);
+    // Lookalikes that mean something else stay unmapped.
+    for (const name of ['list', 'arrow-left', 'chevron-right', 'pin', 'unlock', 'upload', 'minus']) expect(resolveIconName(name), name).toBeUndefined();
     for (const target of Object.values(ICON_ALIASES)) expect(BASE_ICONS[target]).toBeDefined();
   });
 });

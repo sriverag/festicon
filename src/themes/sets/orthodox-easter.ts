@@ -56,5 +56,34 @@ export const orthodoxEaster: Theme = {
     image:
       FRAME + '<path class="c" stroke-width="1.500" d="M12 6.800c-.3 1.500-3 2.600-3 4.900 0 1.500 1.300 2.500 3 2.500s3-1 3-2.500c0-2.300-2.700-3.400-3-4.900Z"/>' +
       '<path stroke-width="1.500" d="M9.800 14.500V19M14.200 14.500V19"/>' + dots([[17.400, 8, 1.600, 'cf']]) + flame('af', 6.200, 18.800, 2.400) + flame('af', 17.800, 18.800, 2.400),
+    // ── the second ten ──
+    // Three plaits of Easter bread, with a red egg baked in.
+    menu:
+      '<path d="M4 6h16M4 12h16M4 18h16"/>' +
+      [6, 12, 18].map((y) => `<path class="b" stroke-width="1.300" d="${[6, 9.4, 12.8, 16.2].map((x) => `M${x} ${y - 1.7}l1.800 3.400`).join('')}"/>`).join('') +
+      shape(EGG, 'af', 12, 11.6, 6),
+    // Two red eggs, about to be knocked together.
+    close: '<path d="M7.500 18l8.300-8.800M16.500 18 8.200 9.200"/>' + shape(EGG, 'af', 6.8, 6.6, 6.8, -25) + shape(EGG, 'af', 17.2, 6.6, 6.8, 25) + `<path class="cf" d="${spark(12, 5.2, 2.2)}"/>`,
+    // A tick and a red egg.
+    check: '<path d="m4.500 12.500 5 5L19.500 7"/>' + shape(EGG, 'af', 7, 6.6, 7.6, -15),
+    // One more red egg.
+    plus: '<path d="M12 4.500v15M4.500 12h15"/>' + shape(EGG, 'af', 12, 12, 9) + `<path class="cf" d="${spark(12, 12.6, 1.9)}"/>`,
+    // A willow twig pointing the way.
+    arrow:
+      '<path d="M4 12h16M14.500 6.500 20 12l-5.500 5.500"/>' +
+      ([[5.5, 9.8], [9, 14.200], [11.500, 9.8], [5.5, 14.200]] as const).map(([x, y]) => `<ellipse class="cf" cx="${x}" cy="${y}" rx="1.500" ry="1.100"/>`).join(''),
+    // The light arrives between two candles.
+    download: '<path d="M12 3v9.500M8 8.500l4 4 4-4M4 20h16"/><path class="a" d="M6.500 20v-3.500M17.500 20v-3.500"/>' + flame('cf', 6.5, 15.6, 3.4) + flame('cf', 17.5, 15.6, 3.4),
+    // The flame, passed from candle to candle.
+    share: '<path d="m8.200 10.800 7.600-4.100M8.200 13.200l7.600 4.100"/>' + flame('cf', 18, 8.6, 6) + flame('cf', 6, 15.1, 6) + flame('cf', 18, 21.6, 6),
+    // A red egg, kept safe.
+    lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.500a4 4 0 0 1 8 0V11"/>' + shape(EGG, 'af', 12, 16, 7),
+    // A clock under a twig of willow.
+    clock:
+      '<circle cx="12" cy="13" r="7.800"/><path class="a" d="M12 9v4l2.800 1.600"/><path class="b" stroke-width="1.300" d="M2.800 9.500C4.500 5 8.500 2.500 13 2.500"/>' +
+      ([[3.2, 6.3], [5.6, 3.6], [9, 2]] as const).map(([x, y]) => `<ellipse class="cf" cx="${x}" cy="${y}" rx="1.400" ry="1.050"/>`).join(''),
+    // Where the candles are lit.
+    location: '<path d="M12 21.500c4.500-4.300 7-7.800 7-11.200a7 7 0 0 0-14 0c0 3.400 2.500 6.900 7 11.200Z"/><path class="a" d="M12 11.800v2.800"/>' + flame('cf', 12, 11, 4.8),
+    // ── end ──
   },
 };

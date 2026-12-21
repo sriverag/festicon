@@ -19,10 +19,12 @@
   --font-display: "Anybody", ui-sans-serif, sans-serif; --font-body: "Archivo", ui-sans-serif, sans-serif;
   --font-outlier: "Archivo Narrow", ui-sans-serif, sans-serif;
   --radius-card: 0; --radius-pill: 0; --rule-hair: 1px; --rule-bar: 4px;
-  --shadow-card: none;
+  --shadow-card: 10px 10px 0 var(--color-ink); --shadow-press: 6px 6px 0;
   --tracking-display: -0.01em; --display-weight: 900; --display-stretch: 140%;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --nav-h: 64px; --dock-h: 56px; --control-h: 48px; --row-h: 72px;
+  --ticker-h: 44px; --radius-round: 50%;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .09 0 0 0 0 .08 0 0 0 .8 -.22'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 /* The two pass fields, resolved again wherever a set is scoped to one element. */
 :root, [data-theme] { --color-field: var(--color-accent); --color-field-2: var(--color-accent-2); }

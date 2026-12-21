@@ -78,5 +78,42 @@ export const christmas: Theme = {
     image:
       FRAME + '<path class="b" d="M11 9.300 8.200 12.700h1.400L7 16.400h8l-2.600-3.700h1.400Z"/><path d="M11 16.400v2"/>' +
       `<path class="cf" d="${spark(11, 7.100, 1.800)}"/><path class="af" d="M15.800 14.800h3v3.400h-3Z"/><path class="c" stroke-width="1.100" d="M17.300 14.800v3.400"/>`,
+    // ── the second ten ──
+    // Three sticks of candy cane.
+    menu: '<path d="M4 6h16M4 12h16M4 18h16"/><path class="a" stroke-linecap="butt" stroke-dasharray="1.600 3" d="M5.500 6h14M5.500 12h14M5.500 18h14"/>',
+    // Two candy canes, crossed.
+    close:
+      '<path d="M6 18.500 15.500 9a2.300 2.300 0 0 1 3.300 3.300M18 18.500 8.500 9a2.300 2.300 0 0 0-3.300 3.300"/>' +
+      '<path class="a" stroke-linecap="butt" stroke-dasharray="1.600 2.600" d="M7.200 17.300 15.500 9M16.800 17.300 8.500 9"/>',
+    // A sprig of fir, ticked with two berries.
+    check:
+      '<path d="m4.500 12.500 5 5L19.500 7"/><path class="b" stroke-width="1.400" d="M12.500 14.500l-1.900-1.900M15 12l-1.900-1.900M17.500 9.500l-1.900-1.900M12.500 14.500l1.900 1.900M15 12l1.900 1.900M17.500 9.500l1.900 1.900"/>' +
+      '<circle class="af" cx="7.600" cy="19" r="1.400"/><circle class="af" cx="10.300" cy="20" r="1.400"/>',
+    // A present seen from above: the ribbon makes the plus.
+    plus:
+      '<rect x="4" y="4" width="16" height="16" rx="1.500" stroke-width="1.300"/><path class="a" stroke-width="2.600" stroke-linecap="butt" d="M12 4v16M4 12h16"/>' +
+      '<path class="cf" d="M12 12C10.200 9 7.600 8.200 7 9.700c-.6 1.500 1.800 2.700 5 2.300ZM12 12c1.800-3 4.400-3.800 5-2.300.6 1.500-1.800 2.700-5 2.300Z"/><circle class="kf" cx="12" cy="12" r="1.300"/>',
+    // The arrow has antlers and a red nose.
+    arrow:
+      '<path d="M3.500 13.500h15M13.500 8l5.500 5.500-5.500 5.500"/><path stroke-width="1.500" d="M8 13.500V6.500M8 10 5.500 8.200M8 8.500l2.300-1.700M11.500 13.500v-5M11.500 11l2-1.400"/>' +
+      '<circle class="af" cx="20.300" cy="13.500" r="2"/>',
+    // A present on its way down the chimney.
+    download: G(b, 12, 4.200, 6.600) + '<path d="M12 9.300v5M8.500 11l3.500 3.500 3.500-3.500"/><path class="a" d="M4.500 17.800h15"/><path d="M6.500 19V22M17.500 19V22"/><path stroke-width="1.200" d="M9.500 20.600h5"/>',
+    // Three baubles on one string.
+    share:
+      '<path d="m8.200 10.800 7.600-4.100M8.200 13.200l7.600 4.100"/><circle class="af" cx="18" cy="5.700" r="2.900"/><circle class="cf" cx="6" cy="12.200" r="2.900"/><circle class="bf" cx="18" cy="18.700" r="2.900"/>' +
+      '<path class="kf" d="M17.100 1.600h1.800v1.600h-1.800ZM5.100 8.100h1.800v1.600H5.100ZM17.100 14.600h1.800v1.600h-1.800Z"/>',
+    // A padlock wrapped as a present, with a candy-cane shackle.
+    lock:
+      '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.500a4 4 0 0 1 8 0V11"/><path class="a" stroke-linecap="butt" stroke-dasharray="1.500 2.400" d="M8 10V7.500a4 4 0 0 1 8 0V10"/>' +
+      '<path class="b" d="M12 11v10M5 16h14"/><circle class="cf" cx="12" cy="16" r="1.700"/>',
+    // A clock dressed with holly.
+    clock:
+      '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 1.800"/>' +
+      '<path class="bf" d="M12 4.600C9.800 2.500 7 2.300 5.200 3.900c1.900 2 4.600 2.300 6.800.7ZM12 4.600c2.200-2.100 5-2.300 6.800-.7-1.900 2-4.600 2.300-6.800.7Z"/>' +
+      '<circle class="af" cx="11.100" cy="5" r="1.250"/><circle class="af" cx="12.900" cy="5" r="1.250"/><circle class="af" cx="12" cy="3.600" r="1.250"/>',
+    // Where the tree is.
+    location: '<path d="M12 21.500c4.500-4.300 7-7.800 7-11.200a7 7 0 0 0-14 0c0 3.400 2.500 6.900 7 11.200Z"/>' + G(a, 12, 10, 7.600),
+    // ── end ──
   },
 };

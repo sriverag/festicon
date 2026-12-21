@@ -1,4 +1,4 @@
-import { BELL_CLAPPER, BELL_SHELL, BUBBLE, CALENDAR, FOLDER, FRAME, G, HEART, HOME_SHELL, LENS, HANDLE, USER_LOW, WHEELS, digit, dot, dots, heartPath, shape, spark, starPath } from '../kit.js';
+import { BELL_CLAPPER, BELL_SHELL, BUBBLE, CALENDAR, FOLDER, FRAME, G, HANDLE, HEART, HOME_SHELL, LENS, USER_LOW, WHEELS, digit, dot, dots, heartPath, shape, spark, starPath } from '../kit.js';
 import type { Theme } from '../types.js';
 
 const SHAMROCK =
@@ -60,5 +60,32 @@ export const stPatricks: Theme = {
       FRAME + '<path class="a" stroke-width="1.500" d="M4.600 18a5.500 5.500 0 0 1 11 0"/><path class="b" stroke-width="1.500" d="M6.100 18a4 4 0 0 1 8 0"/>' +
       '<path class="c" stroke-width="1.500" d="M7.600 18a2.500 2.500 0 0 1 5 0"/>' + dots([[16.200, 14.900, 0.7, 'bf'], [17.600, 14.900, 0.7, 'bf']]) +
       '<path stroke-width="1.400" d="M15 16.100h3.800M15.400 16.100c-.3 1.500.2 2.700 1 2.700h1c.8 0 1.300-1.200 1-2.700"/>',
+    // ── the second ten ──
+    // A shamrock has come up on the top line.
+    menu: '<path d="M4 6h9.500M4 12h16M4 18h16"/>' + G(SHAMROCK, 17.8, 5.2, 7.6),
+    // The X has grown into a four-leaf clover.
+    close:
+      '<path d="M7.500 7.500l9 9M16.500 7.500l-9 9"/>' +
+      shape(HEART, 'af', 17.2, 6.8, 6.6, 45) + shape(HEART, 'af', 6.8, 6.8, 6.6, -45) + shape(HEART, 'af', 17.2, 17.2, 6.6, 135) + shape(HEART, 'af', 6.8, 17.2, 6.6, -135),
+    // A lucky tick.
+    check: '<path d="m4.500 12.500 5 5L19.500 7"/>' + G(CLOVER, 6.8, 6.6, 8.4),
+    // One more coin for the pot.
+    plus: '<path d="M12 5v14M5 12h14"/>' + coin(12, 12, 3.6),
+    // A rainbow with a point to make.
+    arrow:
+      '<path class="a" stroke-width="1.800" d="M3.500 9.700H15"/><path class="b" stroke-width="1.800" d="M3.500 12H17"/><path class="c" stroke-width="1.800" d="M3.500 14.300H15"/><path d="M14 6l6 6-6 6"/>',
+    // Coins dropping into the pot.
+    download:
+      '<path d="M12 2.500V10M8.500 6.800l3.500 3.500 3.500-3.500"/><path d="M4.500 14h15M6.300 14c-1.300 4 1 7.500 5.700 7.500s7-3.500 5.700-7.500"/>' + dot('bf', 17.6, 4.6, 1.8) + dot('bf', 18.8, 10, 1.4) + dot('bf', 5.6, 8.6, 1.4),
+    // Three leaves, joined like a shamrock.
+    share: '<path d="m8.200 10.800 7.600-4.100M8.200 13.200l7.600 4.100"/>' + shape(HEART, 'af', 18, 5.5, 7.6, 30) + shape(HEART, 'af', 6, 12, 7.6, -90) + shape(HEART, 'af', 18, 18.5, 7.6, 150),
+    // Luck, locked in.
+    lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.500a4 4 0 0 1 8 0V11"/>' + G(SHAMROCK, 12, 16, 7.4),
+    // A pocket watch on its gold crown.
+    clock:
+      '<circle cx="12" cy="13.500" r="7.500"/><path class="a" d="M12 9.500v4l2.800 1.600"/><path class="bf" d="M10.800 3.700h2.400V6h-2.400Z"/><circle class="b" cx="12" cy="2.600" r="1.200" stroke-width="1.300"/>',
+    // Where the luck is.
+    location: '<path d="M12 21.500c4.500-4.300 7-7.800 7-11.200a7 7 0 0 0-14 0c0 3.400 2.500 6.900 7 11.200Z"/>' + G(SHAMROCK, 12, 10.2, 8.2),
+    // ── end ──
   },
 };

@@ -30,7 +30,11 @@ const state: State = { region: detectRegion() ?? 'US', date: todayStr(), pick: '
 
 // ---------- static markup ----------
 
-$('spec').innerHTML = BASE_ICON_NAMES.map((n) => `<span class="cell">${icon(n, `label="${n}"`)}</span>`).join('');
+$('spec').innerHTML = BASE_ICON_NAMES.map((n, i) => `<span class="cell" style="--i:${i}">${icon(n, `label="${n}"`)}</span>`).join('');
+
+// Every celebration goes past on the strip under the hero, twice over so the loop has no seam.
+const tick = themeIds.map((id) => `<span class="tick">${icon(SIGNS[id], `theme="${id}" data-keep`)}${THEMES[id].name}</span>`).join('');
+$('ticker').innerHTML = tick + tick;
 
 $('dock').insertAdjacentHTML(
   'beforeend',
@@ -99,6 +103,7 @@ function config(): FestiveConfig {
 
 let stopSwap = () => {};
 let swapKey = '';
+let inked: string | undefined;
 
 function paint() {
   configure(config());
@@ -120,6 +125,15 @@ function paint() {
       : `Previewing ${theme ? THEMES[theme].name : 'the everyday icons'}. On ${short.format(utc(today))} in ${place} the calendar picks ${says}.`;
   $('word').textContent = theme ? THEMES[theme].name : state.pick === 'none' ? 'nothing today' : 'the holidays';
   $('spec-name').textContent = theme ? THEMES[theme].name : 'Everyday';
+  // A new set is stamped in: the specimen's icons land one after another and the word is re-inked.
+  if (inked !== undefined && inked !== (theme ?? 'none')) {
+    for (const el of [$('spec'), $('word')]) {
+      el.classList.remove('fresh');
+      void el.offsetWidth;
+      el.classList.add('fresh');
+    }
+  }
+  inked = theme ?? 'none';
 
   document.querySelectorAll<HTMLElement>('[data-cap]').forEach((el) => {
     el.textContent = theme ? CAPTIONS[theme]![el.dataset.cap!]! : 'The everyday icon.';

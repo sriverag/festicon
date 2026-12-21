@@ -28,11 +28,34 @@ describe('detectIconName', () => {
     ['ph-bold ph-envelope-simple', 'mail'],
     ['ri-home-line', 'home'],
     ['mdi mdi-calendar-outline', 'calendar'],
+    ['lucide lucide-x', 'close'],
+    ['lucide lucide-map-pin', 'location'],
+    ['lucide lucide-share-2', 'share'],
+    ['fa-solid fa-xmark fa-2x', 'close'],
+    ['fa-solid fa-bars', 'menu'],
+    ['fa-solid fa-share-alt', 'share'],
+    ['fa-solid fa-location-dot', 'location'],
+    ['bi bi-plus-lg', 'plus'],
+    ['bi bi-geo-alt-fill', 'location'],
+    ['ti ti-arrow-right', 'arrow'],
+    ['ri-time-line', 'clock'],
+    ['ri-add-line', 'plus'],
+    ['mdi mdi-map-marker-outline', 'location'],
+    ['ph ph-map-pin-simple', 'location'],
+    ['ph-bold ph-download-simple', 'download'],
   ])('%s → %s', (cls, name) => {
     expect(detectIconName(el(cls))).toBe(name);
   });
 
+  it.each(['fa-solid fa-lock-open', 'fa-solid fa-spin fa-fw', 'bi bi-clock-history', 'lucide lucide-arrow-left', 'fa-solid fa-check-circle', 'ti ti-pin'])('%s is left alone', (cls) => {
+    expect(detectIconName(el(cls))).toBeUndefined();
+  });
+
   it('reads Material ligatures and MUI test ids', () => {
+    expect(detectIconName(el('material-icons', {}, 'arrow_forward'))).toBe('arrow');
+    expect(detectIconName(el('material-symbols-outlined', {}, 'location_on'))).toBe('location');
+    expect(detectIconName(el('MuiSvgIcon-root', { 'data-testid': 'LockOutlinedIcon' }))).toBe('lock');
+    expect(detectIconName(el('MuiSvgIcon-root', { 'data-testid': 'AccessTimeIcon' }))).toBe('clock');
     expect(detectIconName(el('material-icons', {}, 'shopping_cart'))).toBe('cart');
     expect(detectIconName(el('material-symbols-outlined', {}, ' notifications '))).toBe('bell');
     expect(detectIconName(el('MuiSvgIcon-root', { 'data-testid': 'FavoriteBorderIcon' }))).toBe('heart');

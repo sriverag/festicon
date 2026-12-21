@@ -66,5 +66,31 @@ export const diwali: Theme = {
       FRAME + '<path class="cf" d="M10.600 19l1.400-3 1.400 3Z"/><path class="b" stroke-width="1.300" d="M12 15.500V8.200"/>' +
       '<path class="a" stroke-width="1.300" d="M12 15.500c-.5-3-2-5-4.500-5.800M12 15.500c.5-3 2-5 4.500-5.800"/><path class="c" stroke-width="1.300" d="M12 15.500c-1-2-3-3-5.500-2.800M12 15.500c1-2 3-3 5.500-2.800"/>' +
       dots([[12, 7.300, 0.7, 'bf'], [7.100, 9.400, 0.7, 'bf'], [16.900, 9.400, 0.7, 'bf'], [5.900, 12.600, 0.7, 'bf'], [18.100, 12.600, 0.7, 'bf']]) + diya(6.200, 17.400, 0.42) + diya(17.800, 17.400, 0.42),
+    // ── the second ten ──
+    // A lamp on every step.
+    menu: '<path d="M4 8h16M4 14h16M4 20h16"/>' + diya(7, 4.9, 0.7) + diya(12.5, 10.9, 0.7) + diya(17, 16.900, 0.7),
+    // A rangoli drawn around the X.
+    close:
+      '<path class="b" stroke-width="1.400" d="M6 6Q12 9.500 18 6 14.500 12 18 18 12 14.500 6 18 9.500 12 6 6Z"/><path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/>' +
+      dots([[12, 4.6, 1.2, 'cf'], [19.400, 12, 1.2, 'cf'], [12, 19.400, 1.2, 'cf'], [4.6, 12, 1.2, 'cf']]),
+    // The last lamp, lit.
+    check: '<path d="m4.500 12.500 5 5L19.500 7"/>' + diya(6.6, 6.6, 1),
+    // The plus goes off like an anar.
+    plus: `<path d="M12 5.500v13M5.500 12h13"/><path class="c" stroke-width="1.600" d="${rays(12, 12, 4.2, 7.4, [45, 135, 225, 315])}"/>` + dots([[18.600, 5.4, 1, 'bf'], [18.600, 18.600, 1, 'bf'], [5.4, 18.600, 1, 'bf'], [5.4, 5.4, 1, 'bf']]),
+    // A sparkler, lit at the tip.
+    arrow: `<path d="M3.500 12h13M11.500 6.500 17 12l-5.500 5.500"/><path class="b" stroke-width="1.500" d="${rays(17, 12, 2.6, 5.2, [40, 65, 90, 115, 140])}"/>`,
+    // Oil for the lamp.
+    download: '<path d="M12 2.500V10M8.500 6.800l3.500 3.500 3.500-3.500"/><path class="af" d="M4 14.500h16c-.5 4-3.700 7-8 7s-7.500-3-8-7Z"/><path d="M4 14.500h16"/>' + flame('bf', 19.4, 13.3, 3.6),
+    // A box of laddoos, shared out.
+    share:
+      '<path d="m8.200 10.800 7.600-4.100M8.200 13.200l7.600 4.100"/>' +
+      dots([[18, 5.5, 3, 'bf'], [6, 12, 3, 'bf'], [18, 18.500, 3, 'bf'], [18, 5.5, 0.9, 'cf'], [6, 12, 0.9, 'cf'], [18, 18.500, 0.9, 'cf']]),
+    // A rangoli flower for a keyhole.
+    lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.500a4 4 0 0 1 8 0V11"/>' + flower(12, 16, 2, 8, 1.15, 'cf', 'bf', 1.1),
+    // A lamp that keeps the hour.
+    clock: '<circle cx="12" cy="13.500" r="7.500"/><path d="M12 9.500v4l2.800 1.600"/>' + flame('bf', 12, 5.4, 4.6) + dots([[17.200, 13.500, 0.9, 'cf'], [12, 18.700, 0.9, 'cf'], [6.8, 13.500, 0.9, 'cf']]),
+    // Where the lamps are.
+    location: '<path d="M12 21.500c4.500-4.300 7-7.800 7-11.200a7 7 0 0 0-14 0c0 3.400 2.500 6.900 7 11.200Z"/>' + diya(12, 10.6, 1.05),
+    // ── end ──
   },
 };

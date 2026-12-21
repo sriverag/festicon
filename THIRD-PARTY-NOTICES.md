@@ -7,7 +7,7 @@ The landing page in `demo/` uses the following.
 
 ## Lucide icons
 
-The built page (`demo/dist/index.html`) inlines 14 icons from
+The built page (`demo/dist/index.html`) inlines 24 icons from
 [lucide-static](https://github.com/lucide-icons/lucide), unmodified, to show a
 third-party icon set being swapped. Three of them (calendar, search, trash-2)
 derive from Feather. The full ISC and MIT notices are copied from

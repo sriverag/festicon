@@ -1,4 +1,4 @@
-import { BELL_CLAPPER, BELL_SHELL, CALENDAR, CART_OPEN, CRESCENT, DOTS, ENVELOPE, FOLDER, FRAME, G, HANDLE, HOME_SHELL, LENS, WHEELS, bin, dot, dots, flame, heartPath, rays, shape, starPath } from '../kit.js';
+import { BELL_CLAPPER, BELL_SHELL, CALENDAR, CART_OPEN, CRESCENT, DIAMOND, DOTS, ENVELOPE, FOLDER, FRAME, G, HANDLE, HOME_SHELL, LENS, WHEELS, bin, dot, dots, flame, heartPath, rays, shape, starPath } from '../kit.js';
 import type { Theme } from '../types.js';
 
 /** Fanous: the Ramadan lantern. */
@@ -57,5 +57,34 @@ export const ramadan: Theme = {
     image:
       FRAME + '<path stroke-width="1.600" d="M9.500 19v-3c0-2.200 1.800-3.200 3.500-5 1.700 1.800 3.500 2.800 3.500 5v3M13 11V9.400M5.500 19v-8.800l1-1.800 1 1.800V19"/>' +
       dot('bf', 13, 16.200, 1) + shape(CRESCENT, 'af', 17.600, 7.600, 3.800),
+    // ── the second ten ──
+    // Lanterns strung along every line.
+    menu:
+      '<path d="M4 5h16M4 11.500h16M4 18h16"/>' +
+      shape(DIAMOND, 'af', 7.5, 7.7, 3.8) + shape(DIAMOND, 'bf', 16, 7.7, 3.8) + shape(DIAMOND, 'bf', 11.5, 14.2, 3.8) + shape(DIAMOND, 'af', 18, 14.2, 3.8) + shape(DIAMOND, 'af', 6, 20.7, 3.8) + shape(DIAMOND, 'bf', 14, 20.7, 3.8),
+    // A piece of window lattice.
+    close: '<path d="M6 6l12 12M18 6 6 18"/>' + shape(DIAMOND, 'af', 12, 5.2, 4.4) + shape(DIAMOND, 'af', 12, 18.8, 4.4) + shape(DIAMOND, 'bf', 5.2, 12, 4.4) + shape(DIAMOND, 'bf', 18.8, 12, 4.4),
+    // Another day of fasting, done.
+    check: '<path d="m4.500 13 5 5L19.500 7.500"/>' + shape(CRESCENT, 'af', 7, 6.5, 8.4),
+    // Another date for the plate.
+    plus:
+      '<path d="M12 5v14M5 12h14"/><ellipse class="cf" cx="17.300" cy="6.700" rx="1.800" ry="2.800" transform="rotate(35 17.300 6.700)"/><ellipse class="cf" cx="6.700" cy="17.300" rx="1.800" ry="2.800" transform="rotate(35 6.700 17.300)"/>',
+    // From the new moon onwards.
+    arrow: shape(CRESCENT, 'af', 5.8, 12, 8.8) + '<path d="M10 12h10M14.500 6.500 20 12l-5.500 5.500"/>',
+    // A bowl of dates for iftar.
+    download:
+      '<path d="M12 2.500V10M8.500 6.800l3.500 3.500 3.500-3.500"/><path d="M4 14.500h16c0 4-3.200 7-8 7s-8-3-8-7Z"/>' +
+      '<ellipse class="cf" cx="9.300" cy="17.200" rx="1.900" ry="1.200"/><ellipse class="cf" cx="14.200" cy="16.900" rx="1.900" ry="1.200"/><ellipse class="cf" cx="11.800" cy="19.200" rx="1.900" ry="1.200"/>',
+    // Dates, passed round.
+    share:
+      '<path d="m8.200 10.800 7.600-4.100M8.200 13.200l7.600 4.100"/>' +
+      ([[18, 5.5], [6, 12], [18, 18.5]] as const).map(([x, y]) => `<ellipse class="cf" cx="${x}" cy="${y}" rx="2.200" ry="3.300" transform="rotate(30 ${x} ${y})"/>`).join(''),
+    // A padlock lit like a lantern.
+    lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.500a4 4 0 0 1 8 0V11"/><path class="b" stroke-width="1.100" d="M8.500 11v10M15.500 11v10"/>' + flame('af', 12, 19.4, 5.8),
+    // The clock everyone watches at sunset.
+    clock: '<circle cx="12" cy="12" r="9"/><path class="af" d="M8.800 16.200a3.200 3.200 0 0 1 6.400 0Z"/><path stroke-width="1.300" d="M5.800 16.200h12.400"/><path d="M12 11.500V6.500M12 11.500l3.300-1.600"/>',
+    // Where the lanterns are lit.
+    location: '<path d="M12 21.500c4.500-4.300 7-7.800 7-11.200a7 7 0 0 0-14 0c0 3.400 2.500 6.900 7 11.200Z"/>' + G(FANOUS, 12, 9.900, 8.600),
+    // ── end ──
   },
 };

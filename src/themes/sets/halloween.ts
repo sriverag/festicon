@@ -68,5 +68,39 @@ export const halloween: Theme = {
     // A graveyard at night.
     image: FRAME + '<path d="M4 17.500h16M13.200 17.500v-3a1.800 1.800 0 0 1 3.600 0v3"/>' +
       G(`<path d="${CRESCENT}"/>`, 15.6, 8.4, 5.4) + G(b, 8.4, 9.2, 6),
+    // ── the second ten ──
+    // Three bones.
+    menu:
+      '<path d="M6 5.500h12M6 12h12M6 18.500h12"/>' +
+      [5.5, 12, 18.5].map((y) => [5.2, 18.8].map((x) => `<circle class="af" cx="${x}" cy="${y - 1}" r="1.250"/><circle class="af" cx="${x}" cy="${y + 1}" r="1.250"/>`).join('')).join(''),
+    // Crossed bones.
+    close:
+      '<path d="M7 7l10 10M17 7 7 17"/>' +
+      ([[5.9, 7.3], [7.3, 5.9], [18.1, 16.7], [16.7, 18.1], [16.7, 5.9], [18.1, 7.3], [5.9, 16.7], [7.3, 18.1]] as const).map(([x, y]) => `<circle class="af" cx="${x}" cy="${y}" r="1.350"/>`).join(''),
+    // A tick dripping slime.
+    check: '<path class="c" d="M9.500 16v2.800M13 12.500v6M16.500 9v3.200"/><path d="m4.500 11 5 5L19.500 5.500"/>',
+    // A spider has moved in on the plus.
+    plus:
+      '<path d="M12 5v14M5 12h14"/><path class="b" stroke-width="1.100" d="M12 12 6.500 6.500M12 8.500Q9.500 9.500 8.500 12M12 5.500Q7.500 7.500 5.500 12"/>' +
+      '<path stroke-width="1.100" d="M16.500 12v3.500M15.300 16.300l-1.500-.8M15.200 17.600l-1.600.7M17.700 16.300l1.500-.8M17.800 17.600l1.600.7"/><circle class="kf" cx="16.500" cy="17" r="1.700"/>',
+    // A broomstick, pointed the way it flies.
+    arrow: '<path d="M8 12h12M14.500 6.500 20 12l-5.500 5.500"/><path class="af" d="M8.500 10.200 2.500 8v8l6-2.200Z"/><path class="b" stroke-width="1.600" d="M8.500 9.600v4.800"/>',
+    // Something for the cauldron.
+    download:
+      '<path d="M12 2.500V11M8.500 7.800l3.500 3.500 3.500-3.500"/><path d="M4.500 15h15M6.300 15c-.9 3.600 1.500 6.500 5.700 6.500s6.600-2.900 5.700-6.500"/>' +
+      '<circle class="cf" cx="7" cy="12" r="1.200"/><circle class="cf" cx="16.800" cy="11.600" r="1.500"/><circle class="cf" cx="19.200" cy="8.600" r=".9"/>',
+    // Three eyes keeping watch.
+    share:
+      '<path d="m8.200 10.800 7.600-4.100M8.200 13.200l7.600 4.100"/><circle class="af" cx="18" cy="5.500" r="3"/><circle class="af" cx="6" cy="12" r="3"/><circle class="af" cx="18" cy="18.500" r="3"/>' +
+      '<circle class="kf" cx="17.300" cy="6" r="1.300"/><circle class="kf" cx="6.900" cy="12" r="1.300"/><circle class="kf" cx="17.300" cy="18" r="1.300"/>',
+    // A padlock carved like a lantern.
+    lock:
+      '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.500a4 4 0 0 1 8 0V11"/>' +
+      '<path class="af" d="M7.800 15l1.700-2 1.200 2.300ZM16.200 15l-1.700-2-1.200 2.300ZM8 16.700c2.300 2.400 5.700 2.400 8 0l-1.600 1-1.200-.9-1.200.9-1.200-.9-1.200.9Z"/>',
+    // Two minutes to midnight, and a bat.
+    clock: '<circle cx="12" cy="12.500" r="8"/><path d="M12 12.500V8M12 12.500 9.800 9.300"/>' + G(b, 18, 4.800, 8.400),
+    // The pumpkin patch.
+    location: '<path d="M12 21.500c4.500-4.300 7-7.800 7-11.200a7 7 0 0 0-14 0c0 3.400 2.500 6.900 7 11.200Z"/>' + G(a, 12, 9.800, 8.200),
+    // ── end ──
   },
 };

@@ -20,6 +20,16 @@ export const BASE_ICONS = {
   trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
   folder: '<path d="M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/>',
   image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>',
+  menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+  close: '<path d="M6 6l12 12M18 6 6 18"/>',
+  check: '<path d="m4.5 12.5 5 5L19.5 7"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  arrow: '<path d="M4 12h16M14 6l6 6-6 6"/>',
+  download: '<path d="M12 4v11M7 10.5l5 5 5-5M4 20h16"/>',
+  share: '<circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+  location: '<path d="M12 21.5c4.5-4.3 7-7.8 7-11.2a7 7 0 0 0-14 0c0 3.400 2.5 6.900 7 11.200Z"/><circle cx="12" cy="10.200" r="2.500"/>',
 } as const;
 
 export type BaseIconName = keyof typeof BASE_ICONS;
@@ -45,4 +55,14 @@ export const ICON_ALIASES: Record<string, BaseIconName> = {
   delete: 'trash', 'trash-2': 'trash', 'trash-can': 'trash', trash3: 'trash', bin: 'trash',
   'folder-open': 'folder', folder2: 'folder',
   photo: 'image', picture: 'image',
+  bars: 'menu', 'bars-3': 'menu', 'menu-2': 'menu', navicon: 'menu', 'hamburger-menu': 'menu',
+  x: 'close', xmark: 'close', 'x-mark': 'close', 'x-lg': 'close', times: 'close', clear: 'close',
+  checkmark: 'check', done: 'check', tick: 'check', 'check-lg': 'check', check2: 'check',
+  add: 'plus', 'plus-lg': 'plus',
+  'arrow-right': 'arrow', 'arrow-forward': 'arrow', 'arrow-narrow-right': 'arrow', 'arrow-right-long': 'arrow', 'arrow-long-right': 'arrow', 'arrow-small-right': 'arrow', east: 'arrow',
+  'arrow-down-tray': 'download', 'file-download': 'download', 'download-simple': 'download', 'download-2': 'download',
+  'share-2': 'share', 'share-nodes': 'share', 'share-network': 'share',
+  'lock-closed': 'lock', 'lock-keyhole': 'lock', padlock: 'lock', 'lock-simple': 'lock',
+  time: 'clock', schedule: 'clock', 'access-time': 'clock', 'clock-3': 'clock', 'clock-4': 'clock',
+  'map-pin': 'location', 'location-dot': 'location', 'location-on': 'location', 'location-pin': 'location', 'location-marker': 'location', 'geo-alt': 'location', 'map-marker': 'location', place: 'location',
 };

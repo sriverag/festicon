@@ -73,5 +73,37 @@ export const carnival: Theme = {
       FRAME +
       [-60, -30, 0, 30, 60].map((deg, i) => shape(BLADE, ['cf', 'bf', 'af', 'bf', 'cf'][i]!, ...polar(12, 13.6, 5.3, deg), 6.4, deg)).join('') +
       '<circle class="kf" cx="12" cy="14.600" r="2.100"/><path stroke-width="1.600" d="M8.400 19c.3-1.500 1.700-2.300 3.600-2.300s3.300.8 3.600 2.300"/>',
+    // ── the second ten ──
+    // Three paper streamers, curling at the ends.
+    menu:
+      '<path d="M4 5.500h11.500a2 2 0 1 1-2 2M4 12h9a2 2 0 1 1-2 2M4 18.500h13a2 2 0 1 0-2-2"/>' +
+      dots([[20, 4.2, 1, 'cf'], [19, 10, 1, 'af'], [16.5, 13.5, 1, 'bf'], [20.5, 14.5, 0.8, 'cf'], [7, 15.300, 1, 'af']]),
+    // Two plumes, crossed.
+    close: '<path d="M7 18.500 15 9M17 18.500 9 9"/>' + shape(BLADE, 'af', 17, 6.6, 8.4, 40) + shape(BLADE, 'cf', 7, 6.6, 8.4, -40) + dots([[12, 12.6, 1.5, 'bf']]),
+    // Yes, with confetti.
+    check:
+      '<path d="m4.500 12.500 5 5L19.500 7"/>' +
+      dots([[5, 5.5, 1.2, 'af'], [9.5, 8, 1, 'bf'], [13, 4, 1.1, 'cf'], [17.5, 14.5, 1.2, 'bf'], [20, 18.500, 1, 'af'], [14, 19.500, 1, 'cf']]),
+    // A harlequin's diamond, with a bell on every point.
+    plus: '<path d="M12 5.500v13M5.500 12h13"/>' + shape(DIAMOND, 'af', 12, 12, 7.6) + dots([[12, 4.2, 1.8, 'bf'], [12, 19.800, 1.8, 'bf'], [4.2, 12, 1.8, 'bf'], [19.800, 12, 1.8, 'bf']]),
+    // An arrow trailing ribbons.
+    arrow:
+      '<path class="a" stroke-width="1.600" d="M9 12c-2-2.500-3.500-1-5.500-3.500"/><path class="b" stroke-width="1.600" d="M9 12c-2 .8-3.500-.8-6 0"/><path class="c" stroke-width="1.600" d="M9 12c-2 2.500-3.500 1-5.500 3.500"/>' +
+      '<path d="M9 12h11M14.500 6.500 20 12l-5.500 5.500"/>',
+    // Confetti coming down.
+    download:
+      '<path d="M12 4v11M7 10.500l5 5 5-5"/><path class="b" d="M4 20h16"/>' +
+      dots([[5, 5, 1.1, 'af'], [7.5, 8, 0.9, 'cf'], [18.500, 4.5, 1.1, 'cf'], [16.500, 7.5, 0.9, 'af'], [19.500, 12, 1, 'af'], [4.5, 13, 1, 'cf'], [6.5, 16.800, 0.9, 'af'], [17.500, 16.600, 0.9, 'cf']]),
+    // Three harlequin diamonds.
+    share: '<path d="m8.200 10.800 7.600-4.100M8.200 13.200l7.600 4.100"/>' + shape(DIAMOND, 'af', 18, 5.5, 7.8) + shape(DIAMOND, 'bf', 6, 12, 7.8) + shape(DIAMOND, 'cf', 18, 18.5, 7.8),
+    // The padlock is in disguise.
+    lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.500a4 4 0 0 1 8 0V11"/>' + shape(MASK, 'af', 12, 15.8, 10.6),
+    // A tambourine keeping time.
+    clock:
+      '<circle cx="12" cy="12" r="8.200"/><path d="M12 7.500V12l3 1.800"/>' +
+      [30, 90, 150, 210, 270, 330].map((deg) => { const [x, y] = polar(12, 12, 8.2, deg); return `<circle class="bf" cx="${x}" cy="${y}" r="1.700"/>`; }).join(''),
+    // Where the masquerade is.
+    location: '<path d="M12 21.500c4.500-4.300 7-7.800 7-11.200a7 7 0 0 0-14 0c0 3.400 2.500 6.900 7 11.200Z"/>' + shape(MASK, 'af', 12, 10.2, 9.8),
+    // ── end ──
   },
 };
