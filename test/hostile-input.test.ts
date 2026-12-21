@@ -92,7 +92,7 @@ describe('the ?festive= override', () => {
 
   it('ignores a crafted value that is already in storage', () => {
     const calendar = computeState({ region: 'US', allowUrlOverride: false }).theme;
-    localStorage.setItem('festive-icons:override', 'constructor');
+    localStorage.setItem('festicon:override', 'constructor');
     expect(computeState({ region: 'US' }).theme).toBe(calendar);
     expect(() => renderIcon('home', computeState({ region: 'US' }).theme)).not.toThrow();
   });

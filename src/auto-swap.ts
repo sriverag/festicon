@@ -97,7 +97,7 @@ const ON = 'data-festive-on';
 const LAYER = 'data-festive-layer';
 const REL = 'data-festive-rel';
 const SVG_NS = 'http://www.w3.org/2000/svg';
-const STYLE_ID = 'festive-icons-auto';
+const STYLE_ID = 'festicon-auto';
 const CSS =
   // An icon that is an <svg>: hide what the library drew, show our <g>.
   `svg[${ON}]>:not([${LAYER}]):not(title):not(desc){display:none!important}` +
@@ -167,7 +167,7 @@ function mount(el: Element, art: string, key: string) {
  * stops and puts every icon back.
  *
  * Call it after your framework has hydrated (server-rendered React compares the
- * DOM with what it rendered). In a client-only app, `import 'festive-icons/auto'`
+ * DOM with what it rendered). In a client-only app, `import 'festicon/auto'`
  * does this for you.
  */
 export function startAutoSwap(opts: AutoSwapOptions = {}): () => void {

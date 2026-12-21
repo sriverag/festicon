@@ -29,7 +29,7 @@ export interface FestiveState {
   region?: string;
 }
 
-const STORAGE_KEY = 'festive-icons:override';
+const STORAGE_KEY = 'festicon:override';
 
 let config: FestiveConfig = {};
 let state: FestiveState = { theme: null };

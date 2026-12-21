@@ -1,5 +1,5 @@
 /**
- * import 'festive-icons/auto';
+ * import 'festicon/auto';
  *
  * One line: finds the icons your app already renders (Lucide, Tabler, Feather,
  * Font Awesome, Bootstrap Icons, Phosphor, Material, MUI…) and draws the festive

@@ -1,11 +1,11 @@
 ---
-name: add-festive-icons
-description: Add the festive-icons library to a web project so its UI icons are redrawn for whatever is being celebrated where the user is (Halloween, Christmas, Diwali, Lunar New Year, Eid and more) and switch back by themselves afterwards. Use when asked to add festive, seasonal or holiday icons, to make an app's icons change for Halloween or Christmas, or to set up, configure or debug festive-icons.
+name: add-festicon
+description: Add the festicon library to a web project so its UI icons are redrawn for whatever is being celebrated where the user is (Halloween, Christmas, Diwali, Lunar New Year, Eid and more) and switch back by themselves afterwards. Use when asked to add festive, seasonal or holiday icons, to make an app's icons change for Halloween or Christmas, or to set up, configure or debug festicon.
 ---
 
-# Add festive-icons to a project
+# Add festicon to a project
 
-festive-icons redraws 14 common UI icons for 18 celebrations and picks the set from the user's
+festicon redraws 14 common UI icons for 18 celebrations and picks the set from the user's
 country and today's date, in the browser. Your job is to wire it into this project with the
 smallest change that works, then prove it works.
 
@@ -22,23 +22,22 @@ Find out, from the project's files rather than by asking:
 ## 2. Install
 
 ```bash
-npm install github:sriverag/festive-icons
+npm install github:sriverag/festicon
 ```
 
 Use the project's package manager (`pnpm add`, `yarn add`, `bun add` take the same `github:` spec).
-The package is not on the npm registry and the repository is private, so the install needs git
-access to it. If it fails with a 404 or an authentication error, stop and tell the user; do not
-try another package name. If `festive-icons` is already a dependency, skip this step.
+The package is not on the npm registry, so it installs from GitHub. If it fails with a 404 or an
+authentication error, stop and tell the user; do not try another package name. If `festicon` is already a dependency, skip this step.
 
 ## 3. Pick one way to make the icons festive
 
 | The project… | Do this |
 |---|---|
-| renders in the browser and uses Lucide, Tabler, Feather, Font Awesome, Bootstrap Icons, Phosphor's web font, Remix Icon, MDI, Material Icons/Symbols or MUI icons | **Auto-swap.** Add `import 'festive-icons/auto';` to the client entry point. Nothing else changes. |
+| renders in the browser and uses Lucide, Tabler, Feather, Font Awesome, Bootstrap Icons, Phosphor's web font, Remix Icon, MDI, Material Icons/Symbols or MUI icons | **Auto-swap.** Add `import 'festicon/auto';` to the client entry point. Nothing else changes. |
 | is server-rendered React (Next.js, Remix) with one of those libraries | **Auto-swap after hydration**, with the component below. |
 | uses a library that leaves no icon name in the DOM (Heroicons, react-icons, Phosphor's React components, an SVG sprite, hand-written SVGs) | **Mark the icons.** Either add `data-festive-icon="home"` to the icon's element and use auto-swap, or wrap it: `<Festive name="home">…</Festive>` in React, `<festive-swap name="home">…</festive-swap>` elsewhere. |
-| has no icon library, or the user wants the built-in icons | **Use the elements**: `<festive-icon name="bell" label="Notifications">` after `import 'festive-icons/web-component';`, or `<FestiveIcon name="bell" label="Notifications" />` from `festive-icons/react`. |
-| has no bundler | Copy `node_modules/festive-icons/dist/festive-icons.js` into the served folder and add `<script type="module" src="/festive-icons.js"></script>`. That one file registers the elements and starts auto-swap. |
+| has no icon library, or the user wants the built-in icons | **Use the elements**: `<festive-icon name="bell" label="Notifications">` after `import 'festicon/web-component';`, or `<FestiveIcon name="bell" label="Notifications" />` from `festicon/react`. |
+| has no bundler | Copy `node_modules/festicon/dist/festicon.js` into the served folder and add `<script type="module" src="/festicon.js"></script>`. That one file registers the elements and starts auto-swap. |
 
 Prefer auto-swap when it applies: it is one line and leaves the project's markup alone.
 
@@ -47,7 +46,7 @@ Server-rendered React, as a client component mounted once in the root layout:
 ```tsx
 'use client';
 import { useEffect } from 'react';
-import { configure, startAutoSwap } from 'festive-icons';
+import { configure, startAutoSwap } from 'festicon';
 
 export function FestiveIcons({ region }: { region?: string }) {
   useEffect(() => {
@@ -58,7 +57,7 @@ export function FestiveIcons({ region }: { region?: string }) {
 }
 ```
 
-Do not import `festive-icons/auto` from server code or a shared module in a server-rendered app:
+Do not import `festicon/auto` from server code or a shared module in a server-rendered app:
 it starts as soon as the DOM is ready, which is before React has compared the server's HTML.
 
 ## 4. Only these icons change
@@ -70,7 +69,7 @@ so in your report; never imply the whole icon set is covered.
 
 Names from other libraries are understood (`house`, `magnifying-glass`, `shopping-cart`,
 `envelope`, `trash-2`, `message-square`, `notifications`, `favorite`, `delete`, `photo`, `gear`,
-`person`…). To check a name, call `resolveIconName('shopping_cart')` from `festive-icons`; it
+`person`…). To check a name, call `resolveIconName('shopping_cart')` from `festicon`; it
 returns the built-in name or `undefined`.
 
 ## 5. Configure it (only what the project can supply)
@@ -79,7 +78,7 @@ With no configuration the country is detected from the device's time zone. Add t
 user is known, and only the lines the project has data for:
 
 ```ts
-import { configure } from 'festive-icons';
+import { configure } from 'festicon';
 
 configure({
   region: user.country,            // ISO code such as 'IN'; omit to detect from the time zone
@@ -135,11 +134,11 @@ from the time zone) versus what they could pass in.
   festival. Show the user the screenshot and let them decide; `startAutoSwap({ mono: true })`
   draws them in the text colour only, which sits closer to a single-colour set.
 - **TypeScript and JSX.** `<festive-icon>` in TSX may need the element declared in
-  `JSX.IntrinsicElements`; in React prefer `FestiveIcon` and `Festive` from `festive-icons/react`.
+  `JSX.IntrinsicElements`; in React prefer `FestiveIcon` and `Festive` from `festicon/react`.
 
 ## Reference
 
-Entry points: `festive-icons` (calendar, `configure`, `renderIcon`, `startAutoSwap`),
-`festive-icons/auto`, `festive-icons/web-component`, `festive-icons/react`,
-`festive-icons/browser` (the single-file build). The README in `node_modules/festive-icons` has
+Entry points: `festicon` (calendar, `configure`, `renderIcon`, `startAutoSwap`),
+`festicon/auto`, `festicon/web-component`, `festicon/react`,
+`festicon/browser` (the single-file build). The README in `node_modules/festicon` has
 the full options table and the list of festivals with how each date is calculated.

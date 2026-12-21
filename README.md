@@ -1,4 +1,4 @@
-# festive-icons
+# festicon
 
 An icon set that is **redrawn for whatever is being celebrated where your user is**. Around Halloween the home icon becomes a haunted house, the profile icon a ghost and the calendar a tombstone marked 31. In December the cart is a sleigh, the cog a wreath and the search handle a candy cane. There are 18 festive sets, from Diwali to Lunar New Year to Eid, and every icon in every one is drawn by hand: 252 drawings, no templates. The set switches **automatically at local midnight**, with no deploy, no cron job and no server.
 
@@ -7,10 +7,10 @@ An icon set that is **redrawn for whatever is being celebrated where your user i
 ### 1. Install
 
 ```bash
-npm install github:sriverag/festive-icons
+npm install github:sriverag/festicon
 ```
 
-The package is not on the npm registry yet, and this repository is private, so the install needs git access to it. It has no runtime dependencies. Everything (calendar, 136 regions, all 18 sets) is about 30 KB gzipped.
+The package is not on the npm registry yet, so it installs straight from GitHub. It has no runtime dependencies. Everything (calendar, 136 regions, all 18 sets) is about 30 KB gzipped.
 
 ### 2. Make your icons festive
 
@@ -19,7 +19,7 @@ Pick one. They can be mixed.
 **One line, keeping the icon library you already use.** Add this to your client entry point:
 
 ```js
-import 'festive-icons/auto';
+import 'festicon/auto';
 ```
 
 It finds the icons already on the page (Lucide, Tabler, Feather, Font Awesome, Bootstrap Icons, Phosphor, Material Icons, MUI and more) and draws the festive version in their place for as long as a festival lasts. Your markup does not change. [Details and limits](#auto-swap).
@@ -28,7 +28,7 @@ It finds the icons already on the page (Lucide, Tabler, Feather, Font Awesome, B
 
 ```html
 <script type="module">
-  import 'festive-icons/web-component';
+  import 'festicon/web-component';
 </script>
 
 <festive-icon name="bell" label="Notifications"></festive-icon>
@@ -37,7 +37,7 @@ It finds the icons already on the page (Lucide, Tabler, Feather, Font Awesome, B
 **React**, including server rendering.
 
 ```tsx
-import { FestiveIcon, Festive } from 'festive-icons/react';
+import { FestiveIcon, Festive } from 'festicon/react';
 import { House } from 'lucide-react';
 
 <FestiveIcon name="bell" label="Notifications" />
@@ -49,7 +49,7 @@ import { House } from 'lucide-react';
 With no configuration, the country is detected from the device's time zone. If you know more, pass it:
 
 ```js
-import { configure } from 'festive-icons';
+import { configure } from 'festicon';
 
 configure({
   region: currentUser.country,        // best signal; omit to auto-detect
@@ -64,31 +64,31 @@ Add `?festive=halloween` to any URL of your app to see a set without waiting for
 
 ### No bundler?
 
-`npm run build` also produces one self-contained file, `dist/festive-icons.js`. Copy it next to your pages:
+`npm run build` also produces one self-contained file, `dist/festicon.js`. Copy it next to your pages:
 
 ```html
-<script type="module" src="/festive-icons.js"></script>
+<script type="module" src="/festicon.js"></script>
 ```
 
-That registers `<festive-icon>` and `<festive-swap>` and starts auto-swap. To configure it, import from the same file in an inline module: `import { configure } from '/festive-icons.js'`.
+That registers `<festive-icon>` and `<festive-swap>` and starts auto-swap. To configure it, import from the same file in an inline module: `import { configure } from '/festicon.js'`.
 
 ## Set it up with Claude Code
 
-The repository doubles as a Claude Code plugin with one skill, `add-festive-icons`. It inspects the project (framework, icon library, server rendering, where the user's country lives), installs the package, wires up the right option from step 2, and checks the result with a preview.
+The repository doubles as a Claude Code plugin with one skill, `add-festicon`. It inspects the project (framework, icon library, server rendering, where the user's country lives), installs the package, wires up the right option from step 2, and checks the result with a preview.
 
 ```
-/plugin install festive-icons --marketplace sriverag/festive-icons
+/plugin install festicon --marketplace sriverag/festicon
 ```
 
-Then ask Claude to "add festive icons to this app", or run `/festive-icons:add-festive-icons`. The one-step install line needs Claude Code 2.1.275 or later; on older versions run `/plugin marketplace add sriverag/festive-icons` and then `/plugin install festive-icons@festive-icons`. Because the repository is private, Claude Code uses your own git credentials to fetch it.
+Then ask Claude to "add festive icons to this app", or run `/festicon:add-festicon`. The one-step install line needs Claude Code 2.1.275 or later; on older versions run `/plugin marketplace add sriverag/festicon` and then `/plugin install festicon@festicon`. Because the repository is private, Claude Code uses your own git credentials to fetch it.
 
 Prefer not to install a plugin? The skill ships in the package. Copy it into your project:
 
 ```bash
-mkdir -p .claude/skills && cp -r node_modules/festive-icons/skills/add-festive-icons .claude/skills/
+mkdir -p .claude/skills && cp -r node_modules/festicon/skills/add-festicon .claude/skills/
 ```
 
-The skill itself is [`skills/add-festive-icons/SKILL.md`](skills/add-festive-icons/SKILL.md). It is plain Markdown, so it also works as instructions for other coding agents.
+The skill itself is [`skills/add-festicon/SKILL.md`](skills/add-festicon/SKILL.md). It is plain Markdown, so it also works as instructions for other coding agents.
 
 ## How it works
 
@@ -126,9 +126,9 @@ All drawings use the same 24-unit grid and 2-unit round stroke as Lucide, Feathe
 ### Auto-swap
 
 ```js
-import 'festive-icons/auto';                 // starts when the DOM is ready
+import 'festicon/auto';                 // starts when the DOM is ready
 
-import { startAutoSwap } from 'festive-icons'; // or start it yourself
+import { startAutoSwap } from 'festicon'; // or start it yourself
 const stop = startAutoSwap({ root: document.querySelector('#app'), mono: false });
 ```
 
@@ -151,7 +151,7 @@ How it swaps: nothing is removed. The festive drawing is added as one extra chil
 
 Limits:
 
-- **Server-rendered React.** Don't import `festive-icons/auto` there: it would change the DOM before React has compared it with the server's HTML. Call `startAutoSwap()` in a `useEffect` in a client component in your root layout, or use `<Festive>`.
+- **Server-rendered React.** Don't import `festicon/auto` there: it would change the DOM before React has compared it with the server's HTML. Call `startAutoSwap()` in a `useEffect` in a client component in your root layout, or use `<Festive>`.
 - **Libraries that leave no name in the DOM** (Heroicons, react-icons, Phosphor's React components, SVG sprites) are not recognised. Mark those icons with `data-festive-icon`, or wrap them.
 - **Shadow DOM** is not scanned. Pass an element inside the shadow root as `root`.
 - It adds one `<style>` element to the page, which a strict Content-Security-Policy may block.
@@ -172,7 +172,7 @@ Both elements accept `theme="halloween"` or `theme="none"` to pin a set, and `mo
 ### React
 
 ```tsx
-import { FestiveIcon, Festive, useFestiveTheme } from 'festive-icons/react';
+import { FestiveIcon, Festive, useFestiveTheme } from 'festicon/react';
 import { House } from 'lucide-react';
 
 <FestiveIcon name="bell" label="Notifications" />
@@ -192,7 +192,7 @@ Whichever option you use, two limits apply:
 ### Strings: SSR, email, native
 
 ```ts
-import { renderIcon, getActiveFestival } from 'festive-icons';
+import { renderIcon, getActiveFestival } from 'festicon';
 
 const theme = getActiveFestival(new Date(), { region: 'IN' })?.theme;
 renderIcon('mail', theme);   // → SVG string
@@ -259,7 +259,7 @@ Some regions have local tweaks. Philippine Christmas starts in September (the "-
 npm install
 npm test             # vitest: dates, festivals, resolver, rendering, React SSR, auto-swap
 npm run typecheck
-npm run build        # → dist/ (modules) and dist/festive-icons.js (single-file browser build)
+npm run build        # → dist/ (modules) and dist/festicon.js (single-file browser build)
 npm run demo         # → demo/dist/index.html, the landing page (single self-contained file)
 npm run icons:static # → dist-static/
 ```
