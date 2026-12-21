@@ -1,6 +1,6 @@
 // Bundles the landing page into a single self-contained HTML file: demo/dist/index.html
 import { build } from 'esbuild';
-import { readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync, mkdirSync, cpSync } from 'node:fs';
 
 // Lucide's own SVGs, inlined, to show a third-party library being auto-swapped.
 const names = [
@@ -41,4 +41,6 @@ const html = readFileSync('demo/index.html', 'utf8')
   .replace('<!--APP-->', () => `<script type="module">${js}</script>`);
 mkdirSync('demo/dist', { recursive: true });
 writeFileSync('demo/dist/index.html', html);
+// What search engines and link previews fetch alongside the page: the favicon and the social card.
+cpSync('demo/static', 'demo/dist', { recursive: true });
 console.log(`demo/dist/index.html (${(html.length / 1024).toFixed(1)} KB)`);
