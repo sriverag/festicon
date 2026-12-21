@@ -67,6 +67,7 @@
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   },
+  "homepage": "https://sriverag.github.io/festicon/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/sriverag/festicon.git"
