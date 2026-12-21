@@ -54,6 +54,26 @@ describe('resolving the active festival', () => {
     expect(a.slice(0, 2).sort()).toEqual(['christmas', 'hanukkah']);
   });
 
+  it('counts down to the day the festival is named for', () => {
+    const until = (y: number, m: number, d: number, id: string, region = 'US') =>
+      getActiveFestivals(day(y, m, d), { region, celebrate: [id] }).find((a) => a.festival.id === id)?.daysUntil;
+    expect(until(2026, 12, 21, 'christmas')).toBe(4);
+    expect(until(2026, 12, 25, 'christmas')).toBe(0);
+    expect(until(2027, 1, 6, 'orthodox-christmas', 'RU')).toBe(1);
+    expect(until(2026, 12, 31, 'new-year')).toBe(1);
+    expect(until(2026, 4, 3, 'easter')).toBe(2); // Good Friday, Easter Sunday is Apr 5
+    expect(until(2026, 2, 16, 'lunar-new-year', 'CN')).toBe(1);
+    expect(until(2026, 11, 6, 'diwali', 'IN')).toBe(2);
+    expect(until(2026, 3, 3, 'holi', 'IN')).toBe(1);
+    // Festivals without a later named day still count to their first day.
+    expect(until(2026, 10, 28, 'halloween')).toBe(3);
+  });
+
+  it('still treats Christmas Eve as part of Christmas', () => {
+    const eve = getActiveFestival(day(2026, 12, 24), { region: 'DE' })!;
+    expect([eve.festival.id, eve.phase, eve.daysUntil]).toEqual(['christmas', 'during', 1]);
+  });
+
   it('works across the year boundary', () => {
     expect(at(2027, 1, 1, 'US')).toBe('new-year');
     expect(at(2027, 1, 2, 'US')).toBe('new-year'); // trailing day

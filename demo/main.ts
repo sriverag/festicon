@@ -112,7 +112,7 @@ function paint() {
   const today = day(y!, m!, d!);
   const real = getActiveFestival(today, opts);
   const place = state.region ? regionNames.of(state.region) ?? state.region : 'an unlisted country';
-  const phase = !real ? '' : real.phase === 'during' ? 'today' : real.phase === 'before' ? `in ${real.daysUntil} day${real.daysUntil === 1 ? '' : 's'}` : 'just ended';
+  const phase = !real ? '' : real.daysUntil > 0 ? `in ${real.daysUntil} day${real.daysUntil === 1 ? '' : 's'}` : real.phase === 'during' ? 'today' : 'just ended';
   const says = real ? `${real.festival.name}, ${phase}` : 'nothing being celebrated, so the everyday icons';
   $('status').textContent =
     state.pick === 'auto'

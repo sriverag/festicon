@@ -15,6 +15,12 @@ import type { ThemeId } from '../themes/types.js';
 export interface Occurrence {
   start: CalendarDay;
   end: CalendarDay;
+  /**
+   * The day the festival is named for, when that is not the first observed
+   * day: Christmas Day after Christmas Eve, Easter Sunday after Good Friday.
+   * Countdowns run to this day. Defaults to `start`.
+   */
+  main?: CalendarDay;
 }
 
 export interface Festival {
@@ -44,6 +50,10 @@ export interface Festival {
 const fixed = (m: number, d: number, days = 1) => (y: number): Occurrence[] => [
   { start: day(y, m, d), end: addDays(day(y, m, d), days - 1) },
 ];
+
+/** Marks the day the festival is named for, counted in days from the first observed day. */
+const named = (offset: number, occurrences: (y: number) => Occurrence[]) => (y: number): Occurrence[] =>
+  occurrences(y).map((o) => ({ ...o, main: addDays(o.start, offset) }));
 
 const span = (startOffset: number, endOffset: number, f: (y: number) => CalendarDay) => (y: number): Occurrence[] => {
   const d = f(y);
@@ -134,7 +144,7 @@ export const FESTIVALS: Festival[] = [
     id: 'new-year',
     name: "New Year's",
     theme: 'new-year',
-    occurrences: (y) => [{ start: day(y, 12, 31), end: day(y + 1, 1, 1) }],
+    occurrences: (y) => [{ start: day(y, 12, 31), end: day(y + 1, 1, 1), main: day(y + 1, 1, 1) }],
     lead: 1,
     trail: 1,
     priority: 60,
@@ -145,7 +155,7 @@ export const FESTIVALS: Festival[] = [
     name: 'Lunar New Year',
     theme: 'lunar-new-year',
     // Spring Festival: New Year's Eve through the Lantern Festival (day 15).
-    occurrences: table(LUNAR_NEW_YEAR, (s) => ({ start: addDays(s, -1), end: addDays(s, 14) })),
+    occurrences: table(LUNAR_NEW_YEAR, (s) => ({ start: addDays(s, -1), end: addDays(s, 14), main: s })),
     lead: 5,
     trail: 0,
     priority: 70,
@@ -187,7 +197,7 @@ export const FESTIVALS: Festival[] = [
     name: 'Holi',
     theme: 'holi',
     // Holika Dahan (the eve) is part of the festival.
-    occurrences: table(HOLI, (s, e) => ({ start: addDays(s, -1), end: e })),
+    occurrences: table(HOLI, (s, e) => ({ start: addDays(s, -1), end: e, main: s })),
     lead: 2,
     trail: 0,
     priority: 60,
@@ -245,7 +255,7 @@ export const FESTIVALS: Festival[] = [
     name: 'Easter',
     theme: 'easter',
     // Good Friday through Easter Monday.
-    occurrences: span(-2, 1, westernEaster),
+    occurrences: named(2, span(-2, 1, westernEaster)),
     lead: 3,
     trail: 0,
     priority: 60,
@@ -255,7 +265,7 @@ export const FESTIVALS: Festival[] = [
     id: 'orthodox-easter',
     name: 'Orthodox Easter (Pascha)',
     theme: 'orthodox-easter',
-    occurrences: span(-2, 1, orthodoxEaster),
+    occurrences: named(2, span(-2, 1, orthodoxEaster)),
     lead: 3,
     trail: 0,
     priority: 60,
@@ -296,7 +306,7 @@ export const FESTIVALS: Festival[] = [
     name: 'Diwali',
     theme: 'diwali',
     // Five days: Dhanteras … Bhai Dooj, centred on Lakshmi Puja.
-    occurrences: table(DIWALI, (s, e) => ({ start: addDays(s, -2), end: addDays(e, 2) })),
+    occurrences: table(DIWALI, (s, e) => ({ start: addDays(s, -2), end: addDays(e, 2), main: s })),
     lead: 3,
     trail: 0,
     priority: 70,
@@ -337,7 +347,7 @@ export const FESTIVALS: Festival[] = [
     id: 'christmas',
     name: 'Christmas',
     theme: 'christmas',
-    occurrences: fixed(12, 24, 2),
+    occurrences: named(1, fixed(12, 24, 2)),
     lead: 23,
     trail: 1,
     priority: 50,
@@ -347,7 +357,7 @@ export const FESTIVALS: Festival[] = [
     id: 'orthodox-christmas',
     name: 'Orthodox Christmas',
     theme: 'christmas',
-    occurrences: fixed(1, 6, 2),
+    occurrences: named(1, fixed(1, 6, 2)),
     lead: 4,
     trail: 1,
     priority: 55,

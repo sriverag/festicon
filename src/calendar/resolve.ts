@@ -23,7 +23,11 @@ export interface ActiveFestival {
   theme: ThemeId;
   phase: Phase;
   occurrence: Occurrence;
-  /** Days until the first observed day (negative once started). */
+  /**
+   * Days until the day the festival is named for (negative once it has passed).
+   * That is the first observed day unless the occurrence names a later one, so
+   * on Christmas Eve this is 1 while `phase` is already `during`.
+   */
   daysUntil: number;
 }
 
@@ -45,6 +49,8 @@ export function getActiveFestivals(date: Date | CalendarDay = new Date(), opts: 
   const today = date instanceof Date ? toCalendarDay(date, opts.timeZone) : date;
   const t = ordinal(today);
   const out: ActiveFestival[] = [];
+  // Ranking measures distance to the first observed day, not to the named day.
+  const startsIn = new Map<ActiveFestival, number>();
 
   for (const id of enabledFestivals(opts)) {
     const f = FESTIVALS_BY_ID[id]!;
@@ -57,7 +63,9 @@ export function getActiveFestivals(date: Date | CalendarDay = new Date(), opts: 
         const e = ordinal(occ.end);
         if (t < s - lead || t > e + trail) continue;
         const phase: Phase = t < s ? 'before' : t > e ? 'after' : 'during';
-        out.push({ festival: f, theme: f.theme, phase, occurrence: occ, daysUntil: s - t });
+        const active: ActiveFestival = { festival: f, theme: f.theme, phase, occurrence: occ, daysUntil: ordinal(occ.main ?? occ.start) - t };
+        startsIn.set(active, s - t);
+        out.push(active);
       }
     }
   }
@@ -68,7 +76,7 @@ export function getActiveFestivals(date: Date | CalendarDay = new Date(), opts: 
       rank(a) - rank(b) ||
       b.festival.priority - a.festival.priority ||
       // Nearest first: an upcoming festival beats one that's winding down.
-      Math.abs(a.daysUntil) - Math.abs(b.daysUntil),
+      Math.abs(startsIn.get(a)!) - Math.abs(startsIn.get(b)!),
   );
 
   // Genuine ties between festivals that are both underway (e.g. Christmas and
