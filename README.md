@@ -80,7 +80,7 @@ The repository doubles as a Claude Code plugin with one skill, `add-festicon`. I
 /plugin install festicon --marketplace sriverag/festicon
 ```
 
-Then ask Claude to "add festive icons to this app", or run `/festicon:add-festicon`. The one-step install line needs Claude Code 2.1.275 or later; on older versions run `/plugin marketplace add sriverag/festicon` and then `/plugin install festicon@festicon`. Because the repository is private, Claude Code uses your own git credentials to fetch it.
+Then ask Claude to "add festive icons to this app", or run `/festicon:add-festicon`. The one-step install line needs Claude Code 2.1.275 or later; on older versions run `/plugin marketplace add sriverag/festicon` and then `/plugin install festicon@festicon`.
 
 Prefer not to install a plugin? The skill ships in the package. Copy it into your project:
 
