@@ -39,12 +39,14 @@ export function buildSets({ lib, css, captions, signs, fonts, notice }) {
   const ids = Object.keys(THEMES);
   const label = (id) => SEARCH_NAME[id] ?? THEMES[id].name;
   const mark = renderIcon('star', null, { size: '1em' });
+  // Roughly how many ems a title's longest word takes in the display face, so the title can be sized to keep it on one line.
+  const widest = (title) => Math.max(...title.split(' ').map((word) => [...word].reduce((n, c) => n + (/[i’.]/i.test(c) ? 0.5 : 1.08), 0.24)));
 
   for (const id of ids) {
     const name = THEMES[id].name;
     const url = `${SITE}${id}/`;
-    const title = `${label(id)} icons: 24 free hand-drawn SVGs | Festicon`;
-    const desc = `24 free ${label(id)} icons, redrawn by hand as SVG and MIT licensed. Copy one, or let Festicon swap the whole set into your app when ${name} comes round.`;
+    const title = `${label(id)} icons: 24 free SVGs to copy | Festicon`;
+    const desc = `24 free ${label(id)} icons as SVG, drawn one by one and MIT licensed. Copy one, or let Festicon swap the whole set into your app when ${name} comes round.`;
     const festivals = FESTIVALS.filter((f) => f.theme === id);
     const countries = Object.values(REGIONS).filter((r) => r.festivals.some((f) => festivals.some((x) => x.id === f))).length;
     const card = existsSync(`demo/static/og/${id}.jpg`) ? `${SITE}og/${id}.jpg` : `${SITE}og.jpg`;
@@ -99,8 +101,8 @@ ${notice}
 <div class="hero-art" aria-hidden="true"><span class="burst"></span><span class="dots"></span></div>
 <div class="container grid hero-grid">
   <div class="hero-text">
-    <h1><span id="word">${esc(name)}</span> icons</h1>
-    <p class="lead">24 free SVG icons, redrawn by hand for ${esc(name)}.</p>
+    <h1 style="--widest: ${widest(name).toFixed(2)}"><span id="word">${esc(name)}</span> icons</h1>
+    <p class="lead">24 free SVG icons, redrawn one by one for ${esc(name)}.</p>
     <div class="actions">
       <a class="btn btn-secondary" href="#icons">Get the icons</a>
       <a class="btn btn-secondary" href="../">See them swap in live</a>

@@ -23,7 +23,7 @@ export type ThemeId =
 /** Inner SVG markup for a 24×24 icon. Colour classes are explained in themes/kit.ts. */
 export type Art = string;
 
-/** A complete icon set for one festival: every icon is drawn for it by hand. */
+/** A complete icon set for one festival: every icon has a drawing of its own. */
 export interface Theme {
   id: ThemeId;
   name: string;

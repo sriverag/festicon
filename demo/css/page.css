@@ -251,6 +251,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: var(--z-tooltip);
   .s2 { --d: 60px; bottom: -56px; }
   .s3 { --d: 60px; left: -10px; top: -34px; }
   .seal { right: -10px; bottom: -64px; width: 100px; padding: 0 var(--space-md); }
+  .seal b { font-size: calc(var(--text-2xl) * .83); }
   .own-row { --own-pad: var(--space-sm); grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .own-row > svg:nth-child(8n) { border-right: var(--rule-hair) solid var(--color-rule); }
   .own-row > svg:nth-child(6n) { border-right: 0; }

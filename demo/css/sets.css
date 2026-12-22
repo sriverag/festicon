@@ -2,7 +2,7 @@
 .mark svg { width: 1em; height: 1em; font-size: var(--text-xl); }
 .set-hero .hero-grid { min-height: 0; padding-block: var(--space-3xl); }
 .set-hero .hero-text { grid-column: 1 / span 8; }
-.set-hero h1 { font-size: clamp(2rem, 11cqi, var(--text-display)); }
+.set-hero h1 { font-size: min(11cqi, 100cqi / var(--widest), var(--text-display)); }
 .set-hero .actions > .btn-secondary:first-child { background: var(--color-ink); color: var(--color-paper); box-shadow: var(--shadow-press) var(--color-field-2); }
 .set-hero .actions > .btn-secondary:first-child:hover { background: var(--color-ink); color: var(--color-paper); box-shadow: 4px 4px 0 var(--color-field-2); }
 

@@ -1,6 +1,6 @@
 # festicon
 
-An icon set that is **redrawn for whatever is being celebrated where your user is**. Around Halloween the home icon becomes a haunted house, the profile icon a ghost and the calendar a tombstone marked 31. In December the cart is a sleigh, the cog a wreath and the search handle a candy cane. There are 18 festive sets, from Diwali to Lunar New Year to Eid, and every icon in every one is drawn by hand: 432 drawings, no templates. The set switches **automatically at local midnight**, with no deploy, no cron job and no server.
+An icon set that is **redrawn for whatever is being celebrated where your user is**. Around Halloween the home icon becomes a haunted house, the profile icon a ghost and the calendar a tombstone marked 31. In December the cart is a sleigh, the cog a wreath and the search handle a candy cane. There are 18 festive sets, from Diwali to Lunar New Year to Eid, and every icon in every one has its own drawing: 432 in all, no templates. The set switches **automatically at local midnight**, with no deploy, no cron job and no server.
 
 **[See it live](https://sriverag.github.io/festicon/)**: pick a celebration and watch every icon change. Each set also has its own page with every drawing as an SVG to copy or download, for example [Halloween](https://sriverag.github.io/festicon/halloween/), [Diwali](https://sriverag.github.io/festicon/diwali/) and [Christmas](https://sriverag.github.io/festicon/christmas/).
 

@@ -21,8 +21,8 @@ import { valentines } from './sets/valentines.js';
 export type { Art, Theme, ThemeId } from './types.js';
 
 /*
- * One complete icon set per festival. Every icon in every set is drawn by hand
- * as something from that festival: there are no templates and no shared
+ * One complete icon set per festival. Every icon in every set is its own drawing
+ * of something from that festival: there are no templates and no shared
  * decorations. The sets live in ./sets, the drawing kit in ./kit.ts.
  *
  * Design rules:

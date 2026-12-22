@@ -34,7 +34,7 @@ describe('rendering', () => {
     }
   });
 
-  it('draws every icon in every set by hand', () => {
+  it('has a drawing of every icon in every set', () => {
     for (const t of themeIds) expect(Object.keys(THEMES[t].icons).sort(), t).toEqual([...BASE_ICON_NAMES].sort());
   });
 
