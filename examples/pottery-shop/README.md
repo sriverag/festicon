@@ -22,6 +22,6 @@ The strip at the top is for trying other days. It is the shop's own, in [`src/Pr
 uses the library's preview options, `configure({ now, region })`. Add `?day=halloween` to the address to start on
 Halloween, or `?bare` to hide the strip.
 
-To add Festicon to an app of your own, install it from GitHub instead: `npm install github:sriverag/festicon`.
+To add Festicon to an app of your own, install it from npm instead: `npm install festicon`.
 
 The pottery is modelled and rendered for this example, so there are no stock photos to credit.

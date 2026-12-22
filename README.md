@@ -9,10 +9,10 @@ An icon set that is **redrawn for whatever is being celebrated where your user i
 ### 1. Install
 
 ```bash
-npm install github:sriverag/festicon
+npm install festicon
 ```
 
-The package is not on the npm registry yet, so it installs straight from GitHub. It has no runtime dependencies. Everything (calendar, 136 regions, all 18 sets) is about 38 KB gzipped.
+It has no runtime dependencies. Everything (calendar, 136 regions, all 18 sets) is about 38 KB gzipped. To install straight from GitHub instead, use `npm install github:sriverag/festicon`.
 
 ### 2. Make your icons festive
 

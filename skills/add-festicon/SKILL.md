@@ -22,11 +22,10 @@ Find out, from the project's files rather than by asking:
 ## 2. Install
 
 ```bash
-npm install github:sriverag/festicon
+npm install festicon
 ```
 
-Use the project's package manager (`pnpm add`, `yarn add`, `bun add` take the same `github:` spec).
-The package is not on the npm registry, so it installs from GitHub. If it fails with a 404 or an
+Use the project's package manager (`pnpm add`, `yarn add`, `bun add`). If it fails with a 404 or an
 authentication error, stop and tell the user; do not try another package name. If `festicon` is already a dependency, skip this step.
 
 ## 3. Pick one way to make the icons festive

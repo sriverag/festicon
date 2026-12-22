@@ -146,7 +146,7 @@ ${festivals.map((f) => `      <tr><th scope="row">${esc(f.name)}</th><td>${nextD
     <li class="grid">
       <div><h3>Install</h3><p>One import redraws the icon library you already use.</p></div>
       <div>
-        <div class="code on-ink"><pre><code>npm install github:sriverag/festicon</code></pre><button class="copy btn btn-secondary" type="button">Copy</button></div>
+        <div class="code on-ink"><pre><code>npm install festicon</code></pre><button class="copy btn btn-secondary" type="button">Copy</button></div>
         <div class="code on-ink"><pre><code>import 'festicon/auto';</code></pre><button class="copy btn btn-secondary" type="button">Copy</button></div>
       </div>
     </li>
