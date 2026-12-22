@@ -1,9 +1,11 @@
+export const KINDS = ['Mugs', 'Bowls', 'Vases', 'Table'] as const;
+
 export interface Product {
   id: string;
   name: string;
   price: number;
   rating: string;
-  kind: 'Mugs' | 'Bowls' | 'Vases' | 'Table';
+  kind: (typeof KINDS)[number];
 }
 
 export const PRODUCTS: Product[] = [

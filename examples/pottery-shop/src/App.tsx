@@ -1,8 +1,8 @@
 import 'festicon/auto';
 import { ArrowRight, Bell, Calendar, Heart, House, Mail, MapPin, Menu, MessageSquare, Plus, Search, Settings, ShoppingCart, Star, User } from 'lucide-react';
-import { useState } from 'react';
+import { useRef, useState, type MouseEvent } from 'react';
 import { PreviewBar } from './PreviewBar';
-import { PRODUCTS } from './products';
+import { KINDS, PRODUCTS, type Product } from './products';
 
 const NAV = [
   { icon: House, label: 'Home' },
@@ -21,20 +21,39 @@ const TABS = [
   { icon: User, label: 'Account' },
 ];
 
+type View = 'All' | 'Saved' | Product['kind'];
+
 export function App() {
   const [saved, setSaved] = useState<string[]>(['moon']);
   const [cart, setCart] = useState(2);
+  const [view, setView] = useState<View>('All');
+  const [words, setWords] = useState('');
+  const search = useRef<HTMLInputElement>(null);
   const toggle = (id: string) => setSaved((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
 
+  const sought = words.trim().toLowerCase();
+  const shown = PRODUCTS.filter((p) => (view === 'Saved' ? saved.includes(p.id) : view === 'All' || p.kind === view) && p.name.toLowerCase().includes(sought));
+  const page = view === 'Saved' ? 'Saved' : 'Home';
+  // This is a demo, so the other links have no page behind them.
+  const open = (label: string, event: MouseEvent) => {
+    if (label === 'Search') {
+      event.preventDefault(); // following the link would take the focus away again
+      search.current?.focus();
+    }
+    if (label !== 'Home' && label !== 'Saved') return;
+    setView(label === 'Saved' ? 'Saved' : 'All');
+    setWords('');
+  };
+
   return (
-    <div className="shop">
+    <div className="shop" id="top">
       <PreviewBar />
 
       <aside className="rail">
-        <a className="brand" href="#top"><img src="/mark.svg" alt="" />Wheel &amp; Kiln</a>
+        <a className="brand" href="#top"><img src={`${import.meta.env.BASE_URL}mark.svg`} alt="" />Wheel &amp; Kiln</a>
         <nav>
-          {NAV.map(({ icon: Icon, label }, i) => (
-            <a key={label} href="#top" className={i === 0 ? 'on' : ''} data-nav={label}>
+          {NAV.map(({ icon: Icon, label }) => (
+            <a key={label} href="#top" className={label === page ? 'on' : ''} data-nav={label} onClick={(event) => open(label, event)}>
               <Icon size={33} />
               {label}
               {label === 'Saved' && <b key={saved.length}>{saved.length}</b>}
@@ -48,7 +67,7 @@ export function App() {
       <header className="top">
         <button className="menu" aria-label="Menu"><Menu size={30} /></button>
         <a className="brand small" href="#top">Wheel &amp; Kiln</a>
-        <label className="search"><Search size={27} /><input placeholder="Search mugs, bowls, vases" /></label>
+        <label className="search"><Search size={27} /><input ref={search} type="search" aria-label="Search the shop" placeholder="Search mugs, bowls, vases" value={words} onChange={(e) => setWords(e.target.value)} /></label>
         <button className="round" aria-label="Chat with the studio"><MessageSquare size={30} /></button>
         <button className="round dot" aria-label="Notifications"><Bell size={30} /></button>
         <button className="cart" aria-label={`Cart, ${cart} items`}>
@@ -56,23 +75,29 @@ export function App() {
         </button>
       </header>
 
-      <main id="top">
-        <section className="hero">
-          <h1>New from the kiln</h1>
-          <p>Forty pieces, thrown by hand this week.</p>
-          <a className="button" href="#made">See the drop <ArrowRight size={24} /></a>
-        </section>
+      <main>
+        {page === 'Home' && !sought && (
+          <section className="hero">
+            <h1>New from the kiln</h1>
+            <p>Forty pieces, thrown by hand this week.</p>
+            <a className="button" href="#made">See the drop <ArrowRight size={24} /></a>
+          </section>
+        )}
 
         <div className="head" id="made">
-          <h2>Made this week</h2>
-          <div className="filters"><span className="on">All</span><span>Mugs</span><span>Bowls</span><span>Vases</span><span>Table</span></div>
+          <h2>{page === 'Saved' ? 'Saved for later' : 'Made this week'}</h2>
+          <div className="filters">
+            {(['All', ...KINDS] as const).map((kind) => (
+              <button key={kind} className={kind === view ? 'on' : ''} aria-pressed={kind === view} onClick={() => setView(kind)}>{kind}</button>
+            ))}
+          </div>
         </div>
 
         <div className="grid">
-          {PRODUCTS.map((p) => (
+          {shown.map((p) => (
             <article key={p.id} data-product={p.id}>
               <div className="photo">
-                <img src={`/pots/${p.id}.jpg`} alt={p.name} />
+                <img src={`${import.meta.env.BASE_URL}pots/${p.id}.jpg`} alt={p.name} />
                 <button className={saved.includes(p.id) ? 'heart on' : 'heart'} aria-label={`Save ${p.name}`} aria-pressed={saved.includes(p.id)} onClick={() => toggle(p.id)}>
                   <Heart size={34} />
                 </button>
@@ -82,12 +107,13 @@ export function App() {
               <button className="add" aria-label={`Add ${p.name} to cart`} onClick={() => setCart((n) => n + 1)}><Plus size={29} /></button>
             </article>
           ))}
+          {shown.length === 0 && <p className="none">{page === 'Saved' && !saved.length ? 'Nothing saved yet.' : `Nothing here called “${words.trim()}”.`}</p>}
         </div>
       </main>
 
       <nav className="tabs">
-        {TABS.map(({ icon: Icon, label }, i) => (
-          <a key={label} href="#top" className={i === 0 ? 'on' : ''} data-tab={label}><Icon size={33} />{label}</a>
+        {TABS.map(({ icon: Icon, label }) => (
+          <a key={label} href="#top" className={label === page ? 'on' : ''} data-tab={label} onClick={(event) => open(label, event)}><Icon size={33} />{label}</a>
         ))}
       </nav>
     </div>

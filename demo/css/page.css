@@ -142,7 +142,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: var(--z-tooltip);
 .intro { margin-top: var(--space-lg); row-gap: var(--space-lg); align-items: end; }
 .intro > :first-child { grid-column: 1 / span 6; }
 .intro > :last-child { grid-column: 8 / span 5; }
-.intro .lead + p { margin-top: var(--space-md); }
+.intro .lead ~ p { margin-top: var(--space-md); }
 
 /* 1 · their icon library, swapped */
 .own-tools { display: grid; gap: var(--space-sm); justify-items: start; }

@@ -165,6 +165,9 @@ function paint() {
   dock.querySelector<HTMLElement>('[data-pick="auto"] span')!.textContent = real ? `Today: ${real.festival.name}` : 'Today';
   document.querySelectorAll('festive-icon:not([data-keep])').forEach((el) => el.toggleAttribute('mono', state.mono));
 
+  // The demo shop opens on the celebration picked here, or on today.
+  $<HTMLAnchorElement>('shop').href = theme && state.pick !== 'auto' ? `shop/?day=${theme}` : 'shop/';
+
   // Country, date and switches.
   regionSel.value = state.region;
   $<HTMLInputElement>('date').value = state.date;

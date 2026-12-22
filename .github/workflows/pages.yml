@@ -23,6 +23,9 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm run demo # → demo/dist: the landing page, a page and 24 SVGs per set, sitemap.xml
+      # The example shop, at /shop/. It uses the library, which npm ci has built.
+      - run: npm ci && npm run build && cp -r dist ../../demo/dist/shop
+        working-directory: examples/pottery-shop
       - uses: actions/upload-pages-artifact@v3
         with: { path: demo/dist }
   deploy:

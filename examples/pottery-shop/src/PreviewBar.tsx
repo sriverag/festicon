@@ -1,46 +1,81 @@
-import { configure } from 'festicon';
-import { useState } from 'react';
+import { configure, FESTIVALS_BY_ID, getState } from 'festicon';
+import { useEffect, useRef, useState } from 'react';
 
 /**
- * A strip for trying other days. It only appears with ?date=2026-10-31 in the
- * address, and it uses the library's own preview options: a clock and a region.
+ * A strip for looking at the shop on other days, using the library's own preview options: a clock and a region.
+ * It starts on the visitor's real day and country. `?day=halloween` in the address starts on that day instead,
+ * and `?bare` hides the strip.
  */
-const DAYS = [
-  { label: 'A Tuesday in March', date: '2027-03-09', region: 'US' },
-  { label: 'Halloween', date: '2026-10-31', region: 'US' },
-  { label: 'Christmas', date: '2026-12-25', region: 'US' },
-  { label: 'Diwali', date: '2027-10-29', region: 'IN' },
+interface Day {
+  id: string;
+  label: string;
+  date?: Date;
+  region?: string;
+}
+
+const today = new Date();
+today.setHours(0, 0, 0, 0);
+const year = today.getFullYear();
+
+/** When a festival comes round next, from the library's calendar. */
+function next(festival: string): Date | undefined {
+  return [year, year + 1]
+    .flatMap((y) => FESTIVALS_BY_ID[festival].occurrences(y))
+    .map(({ start, main = start }) => new Date(main.y, main.m - 1, main.d, 12))
+    .find((date) => date >= today);
+}
+
+/** The first Tuesday of the next March, when nothing is being celebrated in the US. */
+function ordinary(): Date {
+  const date = new Date(today.getMonth() < 2 ? year : year + 1, 2, 1, 12);
+  date.setDate(1 + ((9 - date.getDay()) % 7));
+  return date;
+}
+
+const DAYS: Day[] = [
+  { id: 'today', label: 'Today' },
+  ...[
+    { id: 'halloween', label: 'Halloween', date: next('halloween'), region: 'US' },
+    { id: 'christmas', label: 'Christmas', date: next('christmas'), region: 'US' },
+    { id: 'diwali', label: 'Diwali', date: next('diwali'), region: 'IN' },
+    { id: 'lunar-new-year', label: 'Lunar New Year', date: next('lunar-new-year'), region: 'SG' },
+    { id: 'eid', label: 'Eid', date: next('eid-al-fitr'), region: 'EG' },
+    { id: 'march', label: 'A Tuesday in March', date: ordinary(), region: 'US' },
+  ].filter((day) => day.date), // some festivals come from published tables, which end
 ];
 
-const PLACES: Record<string, string> = { US: 'United States', IN: 'India' };
-
+const places = new Intl.DisplayNames(['en'], { type: 'region' });
 const query = new URLSearchParams(window.location.search);
-const first = query.get('date');
+const first = DAYS.find((day) => day.id === query.get('day')) ?? DAYS[0];
 
-function preview(date: string, region: string) {
-  configure({ now: () => new Date(`${date}T12:00:00`), region });
+function preview({ date, region }: Day) {
+  // Without a date and a region, the library goes back to the real ones.
+  configure({ now: date && (() => date), region, allowUrlOverride: false });
 }
-if (first) preview(first, query.get('region') ?? 'US');
+preview(first);
 
 export function PreviewBar() {
-  const [day, setDay] = useState({ date: first ?? '', region: query.get('region') ?? 'US' });
-  if (!first || query.has('bare')) return null;
+  const [day, setDay] = useState(first);
+  const row = useRef<HTMLDivElement>(null);
+  // On a phone the row of days scrolls sideways: keep the chosen one in view.
+  useEffect(() => {
+    row.current?.querySelector('[aria-pressed="true"]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }, [day]);
+  if (query.has('bare')) return null;
 
-  const pick = (date: string, region: string) => {
-    preview(date, region);
-    setDay({ date, region });
-  };
-  const long = new Date(`${day.date}T12:00:00`).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+  const { region } = getState();
+  const date = (day.date ?? new Date()).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
 
   return (
     <div className="preview">
-      <span>Preview the shop on</span>
-      <div>
+      <p><b>Demo shop</b> Pick a day</p>
+      <div ref={row} role="group" aria-label="Pick a day">
         {DAYS.map((d) => (
-          <button key={d.label} data-day={d.label} aria-pressed={d.date === day.date} onClick={() => pick(d.date, d.region)}>{d.label}</button>
+          <button key={d.id} data-day={d.id} aria-pressed={d === day} onClick={() => { preview(d); setDay(d); }}>{d.label}</button>
         ))}
       </div>
-      <strong>{long}, {PLACES[day.region] ?? day.region}</strong>
+      <strong>{date}{region && `, ${places.of(region)}`}</strong>
+      <a href="https://sriverag.github.io/festicon/">Get Festicon</a>
     </div>
   );
 }
