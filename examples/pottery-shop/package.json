@@ -1,0 +1,26 @@
+{
+  "name": "festicon-example-pottery-shop",
+  "private": true,
+  "type": "module",
+  "description": "A small shop built with React and Lucide. One import dresses its icons for the holidays.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/hanken-grotesk": "^5.2.8",
+    "@fontsource/young-serif": "^5.2.8",
+    "festicon": "file:../..",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^5.9.0",
+    "vite": "^8.4.5"
+  }
+}

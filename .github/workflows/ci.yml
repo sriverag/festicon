@@ -20,3 +20,6 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      # The example app uses the library just built, so a change that breaks it fails here.
+      - run: npm ci && npm run typecheck && npm run build
+        working-directory: examples/pottery-shop
