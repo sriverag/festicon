@@ -1,0 +1,36 @@
+name: An icon doesn't change, or looks wrong
+description: Festicon misses an icon in your app, draws the wrong one, or gets in the way
+title: "Icon: "
+body:
+  - type: input
+    id: library
+    attributes:
+      label: Which icon library, and which version?
+      placeholder: lucide-react 1.96.0
+    validations:
+      required: true
+  - type: input
+    id: icon
+    attributes:
+      label: Which icon?
+      placeholder: ShoppingCart
+    validations:
+      required: true
+  - type: textarea
+    id: html
+    attributes:
+      label: The icon's HTML in the browser
+      description: Right-click the icon, choose Inspect, and copy the element. That is what festicon looks at.
+      render: html
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happens, and what should happen?
+      description: Add `?festive=christmas` to your page's address to see the icons change on any day.
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Festicon version, framework and browser
+      placeholder: festicon 0.1.2, Next.js 16, Safari 26

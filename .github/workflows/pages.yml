@@ -18,15 +18,15 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm run demo # → demo/dist: the landing page, a page and 24 SVGs per set, sitemap.xml
       # The example shop, at /shop/. It uses the library, which npm ci has built.
       - run: npm ci && npm run build && cp -r dist ../../demo/dist/shop
         working-directory: examples/pottery-shop
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with: { path: demo/dist }
   deploy:
     needs: build
@@ -36,4 +36,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
