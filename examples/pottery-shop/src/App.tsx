@@ -70,8 +70,8 @@ export function App() {
         <label className="search"><Search size={27} /><input ref={search} type="search" aria-label="Search the shop" placeholder="Search mugs, bowls, vases" value={words} onChange={(e) => setWords(e.target.value)} /></label>
         <button className="round" aria-label="Chat with the studio"><MessageSquare size={30} /></button>
         <button className="round dot" aria-label="Notifications"><Bell size={30} /></button>
-        <button className="cart" aria-label={`Cart, ${cart} items`}>
-          <ShoppingCart size={35} /><span>Cart</span><b key={cart}>{cart}</b>
+        <button className="cart">
+          <ShoppingCart size={35} /><span>Cart</span> <b key={cart}>{cart}</b> <i>items</i>
         </button>
       </header>
 

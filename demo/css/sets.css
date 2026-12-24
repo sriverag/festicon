@@ -38,6 +38,9 @@
 .others img { flex: none; width: var(--space-xl); height: var(--space-xl); padding: var(--space-2xs); border-radius: var(--radius-round); background: var(--color-paper); }
 .foot-statement a { text-decoration: none; }
 
+/* The page for an address with nothing behind it is a hero and no more, so it fills the window. */
+.set-hero.alone .hero-grid { min-height: calc(100svh - var(--nav-h) - var(--rule-bar)); align-content: center; }
+
 @media (max-width: 60rem) {
   .set-hero .hero-grid { padding-block: var(--space-2xl); }
   .set-hero .hero-text { grid-column: 1 / -1; }

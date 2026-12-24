@@ -3,23 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Festicon: festive icons that swap in for every holiday</title>
-<meta name="description" content="Open-source icon library that redraws your app's icons for Christmas, Halloween, Diwali, Eid, Lunar New Year and 13 more celebrations. Automatic, 38 KB.">
+<title>Festicon: festive icons that change with the holidays</title>
+<meta name="description" content="Open-source icon library that redraws your app's icons for Christmas, Halloween, Diwali, Eid, Lunar New Year and 13 more celebrations. Automatic, {{KB}} KB.">
 <link rel="canonical" href="https://sriverag.github.io/festicon/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Festicon">
 <meta property="og:url" content="https://sriverag.github.io/festicon/">
-<meta property="og:title" content="Festicon: festive icons that swap in for every holiday">
-<meta property="og:description" content="Open-source icon library that redraws your app's icons for Christmas, Halloween, Diwali, Eid, Lunar New Year and 13 more celebrations. Automatic, 38 KB.">
+<meta property="og:title" content="Festicon: festive icons that change with the holidays">
+<meta property="og:description" content="Open-source icon library that redraws your app's icons for Christmas, Halloween, Diwali, Eid, Lunar New Year and 13 more celebrations. Automatic, {{KB}} KB.">
 <meta property="og:image" content="https://sriverag.github.io/festicon/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Festicon: icons that dress up for the holidays. A sheet of 24 icons redrawn for New Year's.">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Festicon", "description": "Open-source icon library that redraws your app's icons for Christmas, Halloween, Diwali, Eid, Lunar New Year and 13 more celebrations. Automatic, 38 KB.", "url": "https://sriverag.github.io/festicon/", "codeRepository": "https://github.com/sriverag/festicon", "programmingLanguage": "TypeScript", "license": "https://opensource.org/licenses/MIT", "keywords": "festive icons, holiday icons, seasonal icons, Christmas icons, Halloween icons, Diwali icons, Eid icons, Lunar New Year icons, SVG icon library, React icons, web components"}</script>
-<meta name="claude:search" content="Landing page for festicon, an icon library whose icons are redrawn for whatever is being celebrated where the user is: a haunted house at Halloween, a sleigh for a cart at Christmas, lamps for Diwali. Pick one of 18 celebrations and the page is re-inked in that celebration's two colours along with every icon, including a row of third-party Lucide icons. Choose a country and a date to see the year's festivals, then copy the install and setup snippets.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Festicon", "description": "Open-source icon library that redraws your app's icons for Christmas, Halloween, Diwali, Eid, Lunar New Year and 13 more celebrations. Automatic, {{KB}} KB.", "url": "https://sriverag.github.io/festicon/", "codeRepository": "https://github.com/sriverag/festicon", "programmingLanguage": "TypeScript", "license": "https://opensource.org/licenses/MIT", "keywords": "festive icons, holiday icons, seasonal icons, Christmas icons, Halloween icons, Diwali icons, Eid icons, Lunar New Year icons, SVG icon library, React icons, web components"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..150,900&family=Archivo:wght@400;600&family=Archivo+Narrow:wght@600&display=swap" rel="stylesheet">
@@ -34,6 +33,7 @@
     <a href="#examples">With your icons</a>
     <a href="#sets">All 18 sets</a>
     <a href="#how">How it decides</a>
+    <a class="gh" href="https://github.com/sriverag/festicon">GitHub</a>
     <a class="btn btn-secondary" href="#setup">Add it</a>
   </nav>
 </div></header>
@@ -111,12 +111,12 @@
     <ol class="panels">
       <li>
         <h3>Where is the user?</h3>
-        <p>From your user profile, or the device&rsquo;s time zone. 136 countries have defaults.</p>
+        <p>From your user profile, or the device&rsquo;s time zone. {{COUNTRIES}} countries have defaults. Is yours wrong or missing? <a href="https://github.com/sriverag/festicon/issues/new/choose">Tell us</a>.</p>
         <div class="controls"><label class="field field-select" for="region">Country<select id="region"></select></label></div>
       </li>
       <li>
         <h3>What falls on today?</h3>
-        <p>21 festivals across seven calendar systems, including both Easters and the Hebrew, Persian and Islamic calendars.</p>
+        <p>{{FESTIVALS}} festivals across seven calendar systems, including both Easters and the Hebrew, Persian and Islamic calendars.</p>
         <div class="controls">
           <label class="field" for="date">Date<input type="date" id="date"></label>
           <button class="btn btn-secondary" id="today" type="button">Back to today</button>
@@ -138,7 +138,7 @@
     <div class="year">
       <h3 id="year-title">The year in icons</h3>
       <div class="months" aria-hidden="true"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
-      <div class="track" id="track"></div>
+      <div class="track" id="track" aria-hidden="true"></div>
       <ul class="runs" id="runs"></ul>
       <label class="switch" for="mono"><input type="checkbox" id="mono">Single colour</label>
     </div>
@@ -151,7 +151,7 @@
     <li class="grid">
       <div>
         <h3>Install</h3>
-        <p>Free, MIT licensed, no dependencies, about 38 KB gzipped. On GitHub until it reaches npm.</p>
+        <p>Free, MIT licensed, no dependencies, about {{KB}} KB gzipped.</p>
       </div>
       <div class="code on-ink"><pre><code>npm install festicon</code></pre><button class="copy btn btn-secondary" type="button">Copy</button></div>
     </li>
@@ -194,9 +194,12 @@
       <div class="code on-ink"><pre><code>import { configure } from 'festicon';
 
 configure({
-  region: user.country,        <span class="c">// else: time zone</span>
-  celebrate: user.holidays,    <span class="c">// ['diwali']</span>
-  enabled: user.prefs.seasonal <span class="c">// a settings switch</span>
+  <span class="c">// or it goes by the time zone</span>
+  region: user.country,
+  <span class="c">// for example ['diwali']</span>
+  celebrate: user.holidays,
+  <span class="c">// a switch in your settings</span>
+  enabled: user.prefs.seasonal,
 });</code></pre><button class="copy btn btn-secondary" type="button">Copy</button></div>
     </li>
     <li class="grid">
@@ -221,7 +224,7 @@ configure({
     <div class="grid"><dt>Drawing rules</dt><dd>No national or political emblems, and nothing sacred on the bin.</dd></div>
     <div class="grid"><dt>Dates</dt><dd>Lunar New Year, Diwali and Holi use checked tables to 2035 and 2030. Islamic dates can differ by a day from a local moon sighting.</dd></div>
     <div class="grid"><dt>Source</dt><dd><a href="https://github.com/sriverag/festicon">github.com/sriverag/festicon</a></dd></div>
-    <div class="grid"><dt>Not reviewed yet</dt><dd>Nobody who celebrates each festival has reviewed its drawings yet. Show a set to someone who does before shipping.</dd></div>
+    <div class="grid"><dt>Not reviewed yet</dt><dd>Nobody who celebrates each festival has reviewed its drawings yet. Show a set to someone who does before shipping, and <a href="https://github.com/sriverag/festicon/issues/new/choose">tell us</a> what to fix.</dd></div>
   </dl>
 </div></footer>
 <!--APP-->

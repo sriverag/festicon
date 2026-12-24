@@ -3,8 +3,8 @@ import { useEffect, useRef, useState } from 'react';
 
 /**
  * A strip for looking at the shop on other days, using the library's own preview options: a clock and a region.
- * It starts on the visitor's real day and country. `?day=halloween` in the address starts on that day instead,
- * and `?bare` hides the strip.
+ * It starts on the visitor's real day and country. `?day=halloween` in the address starts on that day instead, and so
+ * does the library's own `?festive=halloween`. `?bare` hides the strip.
  */
 interface Day {
   id: string;
@@ -46,7 +46,8 @@ const DAYS: Day[] = [
 
 const places = new Intl.DisplayNames(['en'], { type: 'region' });
 const query = new URLSearchParams(window.location.search);
-const first = DAYS.find((day) => day.id === query.get('day')) ?? DAYS[0];
+const asked = query.get('day') ?? query.get('festive');
+const first = DAYS.find((day) => day.id === asked) ?? DAYS[0];
 
 function preview({ date, region }: Day) {
   // Without a date and a region, the library goes back to the real ones.
@@ -67,7 +68,7 @@ export function PreviewBar() {
   const date = (day.date ?? new Date()).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
 
   return (
-    <div className="preview">
+    <aside className="preview" aria-label="Look at the shop on other days">
       <p><b>Demo shop</b> Pick a day</p>
       <div ref={row} role="group" aria-label="Pick a day">
         {DAYS.map((d) => (
@@ -76,6 +77,6 @@ export function PreviewBar() {
       </div>
       <strong>{date}{region && `, ${places.of(region)}`}</strong>
       <a href="https://sriverag.github.io/festicon/">Get Festicon</a>
-    </div>
+    </aside>
   );
 }

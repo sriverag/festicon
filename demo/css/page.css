@@ -103,7 +103,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: var(--z-tooltip);
 .sticker { --d: 88px; --r: -10deg; position: absolute; z-index: var(--z-raised); display: grid; place-items: center; width: var(--d); aspect-ratio: 1; border-radius: var(--radius-round); background: var(--color-paper); color: var(--color-ink); box-shadow: inset 0 0 0 3px var(--color-ink), var(--shadow-press) var(--color-ink); font-size: calc(var(--d) * 0.5); rotate: var(--r); animation: bob 5s var(--ease-in-out) infinite alternate; }
 .s1 { --r: -12deg; right: 8%; top: -44px; }
 .s2 { --d: 76px; --r: 9deg; left: 14%; bottom: -70px; animation-delay: -1.7s; }
-.s3 { --d: 80px; --r: 12deg; left: -36px; top: -40px; animation-delay: -3.1s; }
+.s3 { --d: 80px; --r: 12deg; left: -56px; top: -52px; animation-delay: -3.1s; }
 .seal { --r: 12deg; position: absolute; right: -40px; bottom: -76px; z-index: var(--z-raised); isolation: isolate; display: grid; place-content: center; width: 120px; aspect-ratio: 1; margin: 0; padding: 0 var(--space-md); color: var(--color-paper); font: 600 var(--text-xs)/1.15 var(--font-outlier); text-align: center; rotate: var(--r); filter: drop-shadow(4px 4px 0 var(--color-paper)); animation: bob 6s var(--ease-in-out) infinite alternate; animation-delay: -2.4s; }
 .seal::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color-ink); clip-path: polygon(50.0% 0.0%, 58.4% 7.8%, 69.1% 3.8%, 73.9% 14.2%, 85.4% 14.6%, 85.8% 26.1%, 96.2% 30.9%, 92.2% 41.6%, 100.0% 50.0%, 92.2% 58.4%, 96.2% 69.1%, 85.8% 73.9%, 85.4% 85.4%, 73.9% 85.8%, 69.1% 96.2%, 58.4% 92.2%, 50.0% 100.0%, 41.6% 92.2%, 30.9% 96.2%, 26.1% 85.8%, 14.6% 85.4%, 14.2% 73.9%, 3.8% 69.1%, 7.8% 58.4%, 0.0% 50.0%, 7.8% 41.6%, 3.8% 30.9%, 14.2% 26.1%, 14.6% 14.6%, 26.1% 14.2%, 30.9% 3.8%, 41.6% 7.8%); }
 .seal b { display: block; margin-bottom: var(--space-3xs); font: var(--display-weight) var(--text-2xl)/1 var(--font-display); font-stretch: 150%; letter-spacing: var(--tracking-display); }
@@ -231,6 +231,10 @@ body::after { content: ""; position: fixed; inset: 0; z-index: var(--z-tooltip);
 .notes dt { grid-column: 1 / span 3; font: 600 var(--text-sm)/1.5 var(--font-outlier); }
 .notes dd { grid-column: 4 / span 9; margin: 0; max-width: 80ch; font-size: var(--text-sm); }
 
+@media (max-width: 75rem) {
+  .s1 { --d: 62px; right: 10%; top: -64px; }
+  .s3 { --d: 58px; left: -40px; top: -42px; }
+}
 @media (max-width: 60rem) {
   .hero-grid { min-height: 0; }
   .hero-text, .bill, .intro > :first-child, .intro > :last-child, .panels, .year, .rows > li > :first-child, .rows > li > :last-child, .close h2, .close .code { grid-column: 1 / -1; }
@@ -242,14 +246,14 @@ body::after { content: ""; position: fixed; inset: 0; z-index: var(--z-tooltip);
   .notes dt, .notes dd { grid-column: 1 / -1; }
 }
 @media (max-width: 40rem) {
-  .nav nav a:not(.btn) { display: none; }
+  .nav nav a:not(.btn, .gh) { display: none; }
   .actions > .code, .actions > .btn { width: 100%; }
   .code { flex-direction: column; align-items: stretch; }
-  .code pre { padding-inline: var(--space-md); font-size: var(--text-xs); }
+  .code pre { padding-inline: var(--space-md); font-size: var(--text-xs); white-space: pre-wrap; overflow-wrap: anywhere; }
   .bill { margin-inline: var(--space-xs); rotate: -1deg; box-shadow: var(--shadow-press) var(--color-ink); }
   .sticker { --d: 64px; }
   .s2 { --d: 60px; bottom: -56px; }
-  .s3 { --d: 60px; left: -10px; top: -34px; }
+  .s3 { --d: 56px; left: -17px; top: -50px; }
   .seal { right: -10px; bottom: -64px; width: 100px; padding: 0 var(--space-md); }
   .seal b { font-size: calc(var(--text-2xl) * .83); }
   .own-row { --own-pad: var(--space-sm); grid-template-columns: repeat(6, minmax(0, 1fr)); }

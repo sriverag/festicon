@@ -2,7 +2,9 @@
 // and, through build-sets.mjs, a static page per celebration with its drawings as SVG files, and sitemap.xml.
 import { build } from 'esbuild';
 import { readFileSync, readdirSync, writeFileSync, mkdirSync, cpSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
 import { buildSets } from './build-sets.mjs';
+import { readmeImage } from './readme-image.mjs';
 
 // Lucide's own SVGs, inlined, to show a third-party library being auto-swapped.
 const names = [
@@ -45,16 +47,26 @@ mkdirSync('demo/dist', { recursive: true });
 const bundled = await build({ stdin: { contents: "export * from './src/index.ts'; export { SIGNS } from './demo/palettes.ts';", resolveDir: '.', loader: 'ts' }, bundle: true, format: 'esm', write: false, target: 'es2022' });
 const lib = await import(`data:text/javascript;base64,${Buffer.from(bundled.outputFiles[0].text).toString('base64')}`);
 const strips = buildSets({
-  lib, captions, signs: lib.SIGNS, notice: '',
+  lib, captions, signs: lib.SIGNS,
   css: `${css.trim()}\n${readFileSync('demo/css/sets.css', 'utf8').trim()}`,
   fonts: page.match(/<link rel="preconnect"[\s\S]*?rel="stylesheet">/)[0],
 });
 
+// The numbers on the page are counted here, so they are always today's.
+const whole = await build({ entryPoints: ['src/browser.ts'], bundle: true, format: 'esm', minify: true, target: 'es2020', write: false });
+const numbers = {
+  KB: Math.round(gzipSync(whole.outputFiles[0].contents).length / 1024),
+  FESTIVALS: lib.FESTIVALS.length,
+  COUNTRIES: Object.keys(lib.REGIONS).length,
+};
+
 const html = page
+  .replace(/\{\{(\w+)\}\}/g, (_, name) => numbers[name] ?? name)
   .replace('<!--STRIPS-->', () => strips)
   .replace('/*CSS*/', () => `${css.trim()}\n${notice}`)
   .replace('<!--APP-->', () => `<script type="module">${js}</script>`);
 writeFileSync('demo/dist/index.html', html);
+writeFileSync('demo/dist/readme.svg', readmeImage(lib));
 // What search engines and link previews fetch alongside the page: the favicon and the social card.
 cpSync('demo/static', 'demo/dist', { recursive: true });
 console.log(`demo/dist/index.html (${(html.length / 1024).toFixed(1)} KB), ${Object.keys(lib.THEMES).length} set pages, sitemap.xml`);

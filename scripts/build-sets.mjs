@@ -3,6 +3,7 @@
 import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
 
 export const SITE = 'https://sriverag.github.io/festicon/';
+const REPO = 'https://github.com/sriverag/festicon';
 
 // How people search for a set, where that differs from the set's own name.
 const SEARCH_NAME = {
@@ -33,7 +34,7 @@ function nextDates(festival, lib, today) {
   return out;
 }
 
-export function buildSets({ lib, css, captions, signs, fonts, notice }) {
+export function buildSets({ lib, css, captions, signs, fonts }) {
   const { THEMES, FESTIVALS, REGIONS, BASE_ICON_NAMES, renderIcon, toCalendarDay } = lib;
   const today = toCalendarDay(new Date());
   const ids = Object.keys(THEMES);
@@ -82,7 +83,6 @@ export function buildSets({ lib, css, captions, signs, fonts, notice }) {
 ${fonts}
 <style>
 ${css}
-${notice}
 </style>
 </head>
 <body>
@@ -91,7 +91,8 @@ ${notice}
   <nav aria-label="Sections">
     <a href="#icons">The icons</a>
     <a href="#when">Dates</a>
-    <a href="../#sets">All 18 sets</a>
+    <a href="../#sets">All ${ids.length} sets</a>
+    <a class="gh" href="${REPO}">GitHub</a>
     <a class="btn btn-secondary" href="#use">Add it</a>
   </nav>
 </div></header>
@@ -172,8 +173,8 @@ ${ids.filter((o) => o !== id).map((o) => `    <li><a href="../${o}/" data-theme=
 <footer class="foot"><div class="container">
   <p class="foot-statement"><a href="../">Festicon</a></p>
   <dl class="notes">
-    <div class="grid"><dt>Not reviewed yet</dt><dd>Nobody who celebrates ${esc(name)} has reviewed these drawings yet. Show them to someone who does before shipping.</dd></div>
-    <div class="grid"><dt>Source</dt><dd><a href="https://github.com/sriverag/festicon">github.com/sriverag/festicon</a></dd></div>
+    <div class="grid"><dt>Not reviewed yet</dt><dd>Nobody who celebrates ${esc(name)} has reviewed these drawings yet. Show them to someone who does before shipping, and <a href="${REPO}/issues/new/choose">tell us</a> what to fix.</dd></div>
+    <div class="grid"><dt>Source</dt><dd><a href="${REPO}">${REPO.slice(8)}</a></dd></div>
   </dl>
 </div></footer>
 <script>
@@ -196,6 +197,52 @@ document.addEventListener('click', async (e) => {
     writeFileSync(`demo/dist/${id}/index.html`, html);
     for (const n of BASE_ICON_NAMES) writeFileSync(`demo/dist/${id}/${n}.svg`, renderIcon(n, id) + '\n');
   }
+
+  // What GitHub Pages serves for an address with nothing behind it, at any depth, so every link in it is absolute.
+  const home = new URL(SITE).pathname;
+  writeFileSync('demo/dist/404.html', `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No such holiday | Festicon</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="${home}favicon.svg" type="image/svg+xml">
+<script>
+// Every address here is in lower case, so /Diwali/ gets where it meant to go.
+if (/[A-Z]/.test(location.pathname)) location.replace(location.pathname.toLowerCase() + location.search + location.hash);
+</script>
+${fonts}
+<style>
+${css}
+</style>
+</head>
+<body>
+<header class="nav"><div class="container nav-in">
+  <a class="mark" href="${home}">${mark}Festicon</a>
+  <nav aria-label="Sections"><a class="gh" href="${REPO}">GitHub</a></nav>
+</div></header>
+<main>
+<section class="hero set-hero alone">
+<div class="hero-art" aria-hidden="true"><span class="burst"></span><span class="dots"></span></div>
+<div class="container grid hero-grid">
+  <div class="hero-text">
+    <h1 style="--widest: 8.8">No such <span id="word">holiday</span></h1>
+    <p class="lead">There is no page at this address.</p>
+    <div class="actions">
+      <a class="btn btn-secondary" href="${home}">Go to the front page</a>
+      <a class="btn btn-secondary" href="${home}#sets">See all ${ids.length} sets</a>
+    </div>
+  </div>
+  <div class="set-art" aria-hidden="true">
+${['calendar', 'search', 'location'].map((n, i) => `    <span class="sticker t${i + 1}">${renderIcon(n, null, { size: '1em' })}</span>`).join('\n')}
+  </div>
+</div>
+</section>
+</main>
+</body>
+</html>
+`);
 
   // The list of pages, for search engines. A project site cannot have its own robots.txt, so this is submitted by hand.
   const lastmod = new Date().toISOString().slice(0, 10);
