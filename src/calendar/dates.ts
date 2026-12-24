@@ -23,15 +23,16 @@ export function day(y: number, m: number, d: number): CalendarDay {
 
 /** The local calendar day of a Date (in the runtime's time zone, or `timeZone` if given). */
 export function toCalendarDay(date: Date, timeZone?: string): CalendarDay {
-  if (!timeZone) return { y: date.getFullYear(), m: date.getMonth() + 1, d: date.getDate() };
-  const parts = new Intl.DateTimeFormat('en-US', {
-    timeZone,
-    year: 'numeric',
-    month: 'numeric',
-    day: 'numeric',
-  }).formatToParts(date);
-  const get = (t: string) => Number(parts.find((p) => p.type === t)?.value);
-  return { y: get('year'), m: get('month'), d: get('day') };
+  if (timeZone) {
+    try {
+      const parts = new Intl.DateTimeFormat('en-US', { timeZone, year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(date);
+      const get = (t: string) => Number(parts.find((p) => p.type === t)?.value);
+      return { y: get('year'), m: get('month'), d: get('day') };
+    } catch {
+      /* not an IANA zone, such as Windows' "Pacific Standard Time": go by the runtime's */
+    }
+  }
+  return { y: date.getFullYear(), m: date.getMonth() + 1, d: date.getDate() };
 }
 
 /** Days since 1970-01-01 — a total order over calendar days. */
@@ -101,12 +102,8 @@ export function westernEaster(y: number): CalendarDay {
   return day(y, month, dd);
 }
 
-/**
- * Eastern Orthodox Easter Sunday (Julian computus), returned as a Gregorian date.
- * The Julian→Gregorian offset is 13 days for 1900-2099.
- */
+/** Eastern Orthodox Easter Sunday (Julian computus), returned as a Gregorian date. */
 export function orthodoxEaster(y: number): CalendarDay {
-  if (y < 1900 || y > 2099) throw new RangeError('orthodoxEaster supports 1900-2099');
   const a = y % 4;
   const b = y % 7;
   const c = y % 19;
@@ -114,7 +111,8 @@ export function orthodoxEaster(y: number): CalendarDay {
   const e = (2 * a + 4 * b - d + 34) % 7;
   const month = Math.floor((d + e + 114) / 31);
   const dd = ((d + e + 114) % 31) + 1;
-  return addDays(day(y, month, dd), 13);
+  // How far the Julian calendar is behind: 13 days from 1900 to 2099.
+  return addDays(day(y, month, dd), Math.floor(y / 100) - Math.floor(y / 400) - 2);
 }
 
 /**
@@ -141,6 +139,25 @@ export function findIntlCalendarDate(
   return findAllIntlCalendarDates(calendar, month, dayOfMonth, from, to)[0];
 }
 
+/** The Coptic and Ethiopic calendars close the year with a month of five or six days. */
+const shortestMonth = (calendar: string) => (/^(?:coptic|ethio)/.test(calendar) ? 5 : 29);
+
+const readers = new Map<string, Intl.DateTimeFormat | undefined>();
+/** Reads a day in another calendar, or undefined where the runtime's ICU data lacks that calendar. */
+function reader(calendar: string): Intl.DateTimeFormat | undefined {
+  if (!readers.has(calendar)) {
+    let fmt: Intl.DateTimeFormat | undefined;
+    try {
+      fmt = new Intl.DateTimeFormat(`en-u-ca-${calendar}`, { timeZone: 'UTC', month: 'numeric', day: 'numeric' });
+      if (fmt.resolvedOptions().calendar !== calendar) fmt = undefined;
+    } catch {
+      /* not supported */
+    }
+    readers.set(calendar, fmt);
+  }
+  return readers.get(calendar);
+}
+
 /** Like findIntlCalendarDate, but returns every match in the window (lunar dates can recur within one Gregorian year). */
 export function findAllIntlCalendarDates(
   calendar: string,
@@ -149,23 +166,18 @@ export function findAllIntlCalendarDates(
   from: CalendarDay,
   to: CalendarDay,
 ): CalendarDay[] {
-  let fmt: Intl.DateTimeFormat;
-  try {
-    fmt = new Intl.DateTimeFormat(`en-u-ca-${calendar}`, {
-      timeZone: 'UTC',
-      month: 'numeric',
-      day: 'numeric',
-    });
-    if (fmt.resolvedOptions().calendar !== calendar) return [];
-  } catch {
-    return [];
-  }
+  const fmt = reader(calendar);
+  if (!fmt) return [];
   const out: CalendarDay[] = [];
-  for (let n = ordinal(from); n <= ordinal(to); n++) {
+  const shortest = shortestMonth(calendar);
+  const last = ordinal(to);
+  for (let n = ordinal(from); n <= last; ) {
     const parts = fmt.formatToParts(new Date(n * DAY_MS));
-    const mo = parts.find((p) => p.type === 'month')?.value;
     const dd = Number(parts.find((p) => p.type === 'day')?.value);
-    if (mo === String(month) && dd === dayOfMonth) out.push(fromOrdinal(n));
+    if (!(dd > 0)) return out;
+    if (dd === dayOfMonth && parts.find((p) => p.type === 'month')?.value === String(month)) out.push(fromOrdinal(n));
+    // Reading a day is slow, so go straight to the first day that could be `dayOfMonth` again.
+    n += dd < dayOfMonth ? dayOfMonth - dd : Math.max(1, shortest - dd + dayOfMonth);
   }
   return out;
 }

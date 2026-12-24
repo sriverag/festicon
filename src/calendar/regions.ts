@@ -1,3 +1,7 @@
+import { TIME_ZONE_REGIONS } from './time-zones.js';
+
+export { TIME_ZONE_REGIONS };
+
 /**
  * Which festivals decorate by default in each country (ISO 3166-1 alpha-2).
  *
@@ -7,11 +11,24 @@
  * per user with the `celebrate` option, so a Diwali-celebrating user in Ohio
  * or a Christmas-celebrating user in Dubai still gets their decorations.
  *
- * This table is a starting point. Have people from each market review it.
+ * Checked in December 2026 against three public lists: the `holidays` package
+ * for Python, `date-holidays` for JavaScript, and officeholidays.com. A
+ * holiday that at least two of them give as nationwide is in the table, except
+ * where a comment says why not. Three groups are left out on purpose:
+ *  - Good Friday on its own (India, Sri Lanka, Singapore). It is a solemn day
+ *    off, and the Easter set is eggs and chicks.
+ *  - All Souls' Day outside Mexico and Guatemala. The set is Día de Muertos.
+ *  - Ramadan where Muslims are a minority (Kenya, Ghana, Ethiopia…). Both Eids
+ *    are public holidays there; the month of fasting is not a public season.
+ *
+ * It is still a starting point. If your country looks wrong, please say so:
+ * https://github.com/sriverag/festicon/issues/new/choose
  */
 
 export interface RegionWindowOverride {
+  /** Days before the first observed day. Negative starts after it. */
   lead?: number;
+  /** Days after the last observed day. Negative stops before the last one. */
   trail?: number;
 }
 
@@ -24,70 +41,78 @@ export interface RegionConfig {
 /** Used when the region is unknown or not in the table. */
 export const FALLBACK_FESTIVALS = ['new-year'];
 
+const CHRISTIAN = ['new-year', 'easter', 'christmas'];
 const WESTERN = ['new-year', 'valentines', 'easter', 'christmas'];
 const ORTHODOX_JAN = ['new-year', 'orthodox-christmas', 'orthodox-easter'];
 const ORTHODOX_DEC = ['new-year', 'christmas', 'orthodox-easter'];
-const ISLAMIC = ['ramadan', 'eid-al-fitr', 'eid-al-adha'];
-const LATAM = ['new-year', 'easter', 'christmas'];
+const EIDS = ['eid-al-fitr', 'eid-al-adha'];
+const ISLAMIC = ['ramadan', ...EIDS];
 const NOWRUZ_ISLAMIC = ['nowruz', ...ISLAMIC];
-const AFRICA_MIXED = ['new-year', 'easter', 'christmas', ...ISLAMIC];
 
-const r = (festivals: string[], windows?: RegionConfig['windows']): RegionConfig => ({ festivals, windows });
+type Windows = Record<string, RegionWindowOverride>;
+/** Epiphany (Three Kings, Reyes) is a holiday too, so the season runs to January 6. */
+const TO_EPIPHANY: Windows = { christmas: { trail: 12 } };
+/** Christmas is a day off rather than a month of decorations. */
+const CHRISTMAS_WEEK: Windows = { christmas: { lead: 7, trail: 1 } };
+/** Nowruz is up to five days off, not Iran's thirteen. */
+const SHORT_NOWRUZ: Windows = { nowruz: { trail: -8 } };
+
+const r = (festivals: string[], windows?: Windows): RegionConfig => ({ festivals, windows });
 
 export const REGIONS: Record<string, RegionConfig> = {
   // North America
-  US: r(['new-year', 'valentines', 'st-patricks', 'easter', 'halloween', 'thanksgiving-us', 'hanukkah', 'christmas']),
-  CA: r(['new-year', 'valentines', 'st-patricks', 'easter', 'thanksgiving-ca', 'halloween', 'hanukkah', 'christmas']),
-  MX: r(['new-year', 'valentines', 'easter', 'dia-de-muertos', 'christmas'], { christmas: { lead: 13 } }),
+  US: r([...WESTERN, 'st-patricks', 'halloween', 'thanksgiving-us', 'hanukkah']),
+  CA: r([...WESTERN, 'st-patricks', 'thanksgiving-ca', 'halloween', 'hanukkah']),
+  MX: r([...WESTERN, 'dia-de-muertos'], { christmas: { lead: 13, trail: 12 } }), // Guadalupe to Reyes
 
   // Central & South America, Caribbean
-  BR: r([...LATAM, 'carnival']),
-  AR: r(LATAM),
-  BO: r([...LATAM, 'carnival']),
-  CL: r(LATAM),
-  CO: r([...LATAM, 'carnival']),
-  CR: r(LATAM),
-  CU: r(['new-year']),
-  DO: r([...LATAM, 'carnival']),
-  EC: r([...LATAM, 'carnival']),
-  GT: r([...LATAM, 'dia-de-muertos']),
-  HN: r(LATAM),
-  JM: r(LATAM),
-  NI: r(LATAM),
-  PA: r([...LATAM, 'carnival']),
-  PE: r(LATAM),
-  PR: r([...LATAM, 'halloween', 'thanksgiving-us']),
-  PY: r(LATAM),
-  SV: r(LATAM),
-  TT: r(['new-year', 'carnival', 'easter', 'diwali', 'eid-al-fitr', 'christmas']),
-  UY: r([...LATAM, 'carnival']),
-  VE: r([...LATAM, 'carnival']),
+  AR: r([...WESTERN, 'carnival']),
+  BO: r([...CHRISTIAN, 'carnival']), // Valentine's is September 21; not modelled yet
+  BR: r([...CHRISTIAN, 'carnival', 'dia-dos-namorados']), // Valentine's is June 12
+  CL: r(WESTERN),
+  CO: r([...CHRISTIAN, 'carnival', 'amor-y-amistad'], TO_EPIPHANY), // Valentine's is in September
+  CR: r(WESTERN),
+  CU: r(WESTERN),
+  DO: r([...WESTERN, 'carnival'], TO_EPIPHANY),
+  EC: r([...WESTERN, 'carnival']),
+  GT: r([...WESTERN, 'dia-de-muertos']),
   GY: r(['new-year', 'holi', 'easter', 'diwali', 'eid-al-adha', 'christmas']),
-  SR: r(['new-year', 'holi', 'diwali', 'eid-al-fitr', 'christmas']),
+  HN: r(WESTERN),
+  JM: r(CHRISTIAN),
+  NI: r(WESTERN),
+  PA: r([...WESTERN, 'carnival']),
+  PE: r(WESTERN),
+  PR: r([...WESTERN, 'halloween', 'thanksgiving-us'], TO_EPIPHANY),
+  PY: r(WESTERN),
+  SR: r([...CHRISTIAN, 'lunar-new-year', 'holi', 'diwali', ...EIDS]),
+  SV: r(WESTERN),
+  TT: r([...CHRISTIAN, 'carnival', 'diwali', 'eid-al-fitr']),
+  UY: r([...CHRISTIAN, 'carnival']),
+  VE: r([...WESTERN, 'carnival']),
 
   // Europe — western/central
   GB: r([...WESTERN, 'halloween']),
   IE: r([...WESTERN, 'st-patricks', 'halloween']),
   FR: r(WESTERN),
   DE: r([...WESTERN, 'carnival']),
-  AT: r([...WESTERN, 'carnival']),
+  AT: r([...WESTERN, 'carnival'], TO_EPIPHANY),
   CH: r([...WESTERN, 'carnival']),
   NL: r([...WESTERN, 'carnival']),
   BE: r([...WESTERN, 'carnival']),
   LU: r([...WESTERN, 'carnival']),
-  IT: r([...WESTERN, 'carnival']),
-  ES: r([...WESTERN, 'carnival']),
+  IT: r([...WESTERN, 'carnival'], TO_EPIPHANY),
+  ES: r([...WESTERN, 'carnival'], TO_EPIPHANY),
   PT: r([...WESTERN, 'carnival']),
-  PL: r(WESTERN),
+  PL: r(WESTERN, TO_EPIPHANY),
   CZ: r(WESTERN),
-  SK: r(WESTERN),
+  SK: r(WESTERN, TO_EPIPHANY),
   HU: r(WESTERN),
   SI: r(WESTERN),
-  HR: r([...WESTERN, 'carnival']),
+  HR: r([...WESTERN, 'carnival'], TO_EPIPHANY),
   DK: r(WESTERN),
-  SE: r(WESTERN),
+  SE: r(WESTERN, TO_EPIPHANY),
   NO: r(WESTERN),
-  FI: r(WESTERN),
+  FI: r(WESTERN, TO_EPIPHANY),
   IS: r(WESTERN),
   EE: r(WESTERN),
   LV: r(WESTERN),
@@ -95,181 +120,154 @@ export const REGIONS: Record<string, RegionConfig> = {
   MT: r([...WESTERN, 'carnival']),
 
   // Europe — Orthodox
-  GR: r([...ORTHODOX_DEC, 'carnival']),
-  CY: r(ORTHODOX_DEC),
-  RO: r(ORTHODOX_DEC),
+  GR: r([...ORTHODOX_DEC, 'orthodox-carnival'], TO_EPIPHANY),
+  CY: r([...ORTHODOX_DEC, 'orthodox-carnival'], TO_EPIPHANY),
+  RO: r(ORTHODOX_DEC, TO_EPIPHANY),
   BG: r(ORTHODOX_DEC),
   UA: r(ORTHODOX_DEC), // moved Christmas to Dec 25 in 2023
   RU: r(ORTHODOX_JAN, { 'new-year': { lead: 7, trail: 7 } }), // New Year is the main winter holiday
-  BY: r(ORTHODOX_JAN, { 'new-year': { lead: 7, trail: 7 } }),
+  BY: r([...ORTHODOX_JAN, 'christmas'], { 'new-year': { lead: 7, trail: 7 } }), // both Christmases are public holidays
   RS: r(ORTHODOX_JAN),
   ME: r(ORTHODOX_JAN),
-  MK: r(ORTHODOX_JAN),
+  MK: r([...ORTHODOX_JAN, 'eid-al-fitr']),
   GE: r(ORTHODOX_JAN),
   MD: r([...ORTHODOX_JAN, 'christmas']), // both Dec 25 and Jan 7 are public holidays
-  AM: r(['new-year', 'easter']), // Armenian Christmas is Jan 6; not modelled yet
+  AM: r(['new-year', 'armenian-christmas', 'easter']),
 
   // Middle East & North Africa
-  SA: r([...ISLAMIC]),
+  SA: r(ISLAMIC),
   AE: r(['new-year', ...ISLAMIC]),
   QA: r(ISLAMIC),
-  KW: r(ISLAMIC),
-  BH: r(ISLAMIC),
+  KW: r(['new-year', ...ISLAMIC]),
+  BH: r(['new-year', ...ISLAMIC]),
   OM: r(ISLAMIC),
   YE: r(ISLAMIC),
-  JO: r(['new-year', ...ISLAMIC, 'christmas']),
-  LB: r(['new-year', ...ISLAMIC, 'easter', 'christmas']),
-  SY: r([...ISLAMIC, 'christmas']),
-  IQ: r([...ISLAMIC, 'nowruz', 'christmas']),
-  EG: r(['new-year', ...ISLAMIC, 'orthodox-christmas']),
+  JO: r(['new-year', ...ISLAMIC, 'christmas'], CHRISTMAS_WEEK),
+  LB: r([...CHRISTIAN, ...ISLAMIC, 'orthodox-easter']), // both Good Fridays are public holidays
+  SY: r([...CHRISTIAN, ...ISLAMIC, 'orthodox-easter'], CHRISTMAS_WEEK), // both Easters are public holidays
+  IQ: r(['new-year', ...NOWRUZ_ISLAMIC, 'christmas'], { ...SHORT_NOWRUZ, ...CHRISTMAS_WEEK }),
+  // Sham el-Nessim, the Monday after Coptic Easter, is a national holiday with dyed eggs, for Egyptians of every faith.
+  // So Easter Sunday and Monday, without Good Friday and the days before.
+  EG: r(['new-year', ...ISLAMIC, 'orthodox-christmas', 'orthodox-easter'], { 'orthodox-easter': { lead: -2 } }),
   LY: r(ISLAMIC),
   TN: r(['new-year', ...ISLAMIC]),
   DZ: r(['new-year', ...ISLAMIC]),
   MA: r(['new-year', ...ISLAMIC]),
-  PS: r([...ISLAMIC, 'christmas']),
+  PS: r(['new-year', ...ISLAMIC, 'christmas'], CHRISTMAS_WEEK),
   IL: r(['hanukkah']), // Rosh Hashanah, Passover, Purim: not modelled yet
   TR: r(['new-year', ...ISLAMIC]),
   IR: r(NOWRUZ_ISLAMIC),
 
   // Central & South Asia
-  AF: r(NOWRUZ_ISLAMIC),
-  AZ: r(['new-year', ...NOWRUZ_ISLAMIC]),
-  KZ: r(['new-year', 'nowruz', 'eid-al-adha', 'orthodox-christmas']),
-  UZ: r(['new-year', ...NOWRUZ_ISLAMIC]),
-  TJ: r(['new-year', ...NOWRUZ_ISLAMIC]),
-  KG: r(['new-year', ...NOWRUZ_ISLAMIC, 'orthodox-christmas']),
-  TM: r(['new-year', 'nowruz']),
+  AF: r(NOWRUZ_ISLAMIC, SHORT_NOWRUZ),
+  AZ: r(['new-year', ...NOWRUZ_ISLAMIC], SHORT_NOWRUZ),
+  KZ: r(['new-year', 'nowruz', 'eid-al-adha', 'orthodox-christmas'], SHORT_NOWRUZ),
+  UZ: r(['new-year', ...NOWRUZ_ISLAMIC], SHORT_NOWRUZ),
+  TJ: r(['new-year', ...NOWRUZ_ISLAMIC], SHORT_NOWRUZ),
+  KG: r(['new-year', ...NOWRUZ_ISLAMIC, 'orthodox-christmas'], SHORT_NOWRUZ),
+  TM: r(['new-year', 'nowruz', ...EIDS], SHORT_NOWRUZ),
   PK: r(['new-year', ...ISLAMIC]),
-  IN: r(['new-year', 'holi', 'diwali', 'eid-al-fitr', 'eid-al-adha', 'christmas']),
-  NP: r(['holi', 'diwali']),
-  BD: r(['new-year', ...ISLAMIC, 'christmas']),
-  LK: r(['new-year', 'diwali', 'eid-al-fitr', 'christmas']),
-  MV: r(ISLAMIC),
+  IN: r(['new-year', 'holi', 'diwali', ...EIDS, 'christmas'], CHRISTMAS_WEEK),
+  NP: r(['holi', 'diwali', 'christmas'], CHRISTMAS_WEEK),
+  BD: r(['new-year', ...ISLAMIC, 'christmas'], CHRISTMAS_WEEK),
+  LK: r(['new-year', 'diwali', ...EIDS, 'christmas'], CHRISTMAS_WEEK),
+  MV: r(['new-year', ...ISLAMIC]),
 
   // East Asia
   CN: r(['new-year', 'lunar-new-year']),
-  HK: r(['new-year', 'lunar-new-year', 'easter', 'christmas']),
+  HK: r([...CHRISTIAN, 'lunar-new-year']),
   MO: r(['new-year', 'lunar-new-year', 'christmas']),
   TW: r(['new-year', 'lunar-new-year']),
   KR: r(['new-year', 'lunar-new-year', 'valentines', 'christmas']),
-  JP: r(['new-year', 'valentines', 'halloween', 'christmas'], { 'new-year': { trail: 3 } }), // Shōgatsu
-  MN: r(['new-year']),
+  // Christmas comes down on the 25th, and New Year's decorations are up by the 28th.
+  JP: r(['new-year', 'valentines', 'halloween', 'christmas'], { christmas: { trail: 0 }, 'new-year': { lead: 3, trail: 3 } }),
+  MN: r(['new-year']), // Tsagaan Sar follows its own lunar calendar, up to a month from the Chinese one
 
   // Southeast Asia
-  SG: r(['new-year', 'lunar-new-year', 'eid-al-fitr', 'eid-al-adha', 'diwali', 'christmas']),
+  SG: r(['new-year', 'lunar-new-year', ...EIDS, 'diwali', 'christmas']),
   MY: r(['new-year', 'lunar-new-year', ...ISLAMIC, 'diwali', 'christmas']),
-  ID: r(['new-year', 'lunar-new-year', ...ISLAMIC, 'christmas']),
-  BN: r(ISLAMIC),
+  ID: r([...CHRISTIAN, 'lunar-new-year', ...ISLAMIC]),
+  BN: r(['new-year', 'lunar-new-year', ...ISLAMIC]), // Christmas is a public holiday, but public displays of it are restricted
   TH: r(['new-year', 'songkran']),
-  LA: r(['new-year', 'songkran']),
-  KH: r(['new-year', 'songkran']),
-  MM: r(['songkran']),
+  LA: r(['new-year', 'songkran'], { songkran: { trail: 1 } }), // April 14–16
+  KH: r(['new-year', 'songkran'], { songkran: { trail: 1 } }), // April 14–16
+  MM: r(['new-year', 'lunar-new-year', 'songkran', 'eid-al-adha', 'diwali', 'christmas'], { songkran: { trail: 2 }, ...CHRISTMAS_WEEK }), // Thingyan, then New Year's Day on April 17
   VN: r(['new-year', 'lunar-new-year']),
-  PH: r(['new-year', 'valentines', 'easter', 'christmas', 'eid-al-fitr'], { christmas: { lead: 100 } }), // the "-ber months"
+  PH: r([...WESTERN, 'lunar-new-year', ...EIDS], { christmas: { lead: 114, trail: 12 } }), // the "-ber months", from September 1
 
   // Oceania
   AU: r([...WESTERN, 'halloween']),
   NZ: r(WESTERN),
-  FJ: r(['new-year', 'easter', 'diwali', 'christmas']),
-  PG: r(LATAM),
+  FJ: r([...CHRISTIAN, 'diwali']),
+  PG: r(CHRISTIAN),
 
   // Sub-Saharan Africa
-  ZA: r(['new-year', 'easter', 'christmas']),
-  NG: r(AFRICA_MIXED),
-  KE: r(AFRICA_MIXED),
-  TZ: r(AFRICA_MIXED),
-  UG: r(AFRICA_MIXED),
-  GH: r(AFRICA_MIXED),
-  SN: r(['new-year', ...ISLAMIC, 'christmas']),
-  CI: r(AFRICA_MIXED),
-  CM: r(AFRICA_MIXED),
-  ET: r(['orthodox-christmas', 'orthodox-easter', ...ISLAMIC]),
-  RW: r(['new-year', 'easter', 'christmas', 'eid-al-fitr']),
-  ZW: r(['new-year', 'easter', 'christmas']),
-  ZM: r(['new-year', 'easter', 'christmas']),
+  ZA: r(CHRISTIAN),
+  NG: r([...CHRISTIAN, ...ISLAMIC]),
+  KE: r([...CHRISTIAN, ...EIDS]),
+  TZ: r([...CHRISTIAN, ...EIDS]),
+  UG: r([...CHRISTIAN, ...EIDS]),
+  GH: r([...CHRISTIAN, ...EIDS]),
+  SN: r([...CHRISTIAN, ...ISLAMIC], CHRISTMAS_WEEK),
+  CI: r([...CHRISTIAN, ...ISLAMIC]),
+  CM: r([...CHRISTIAN, ...EIDS]),
+  ET: r(['orthodox-christmas', 'orthodox-easter', ...EIDS]),
+  RW: r([...CHRISTIAN, ...EIDS]),
+  ZW: r(CHRISTIAN),
+  ZM: r(CHRISTIAN),
   MU: r(['new-year', 'lunar-new-year', 'diwali', 'eid-al-fitr', 'christmas']),
-  SO: r(ISLAMIC),
-  SD: r([...ISLAMIC, 'christmas']),
+  SO: r(['new-year', ...ISLAMIC]),
+  SD: r([...ISLAMIC, 'christmas', 'orthodox-christmas', 'orthodox-easter'], CHRISTMAS_WEEK),
 };
 
 /**
- * IANA time zone → country, for regions we have defaults for. Time zone is a
- * better signal of where someone *is* than browser language (lots of people
- * worldwide run en-US). Zones shared across countries are omitted.
+ * Codes that use another country's row: the spellings people type for the
+ * United Kingdom and Greece, and territories that geo-IP services give a code
+ * of their own but that keep their country's public holidays.
  */
-export const TIME_ZONE_REGIONS: Record<string, string> = {
-  'America/New_York': 'US', 'America/Chicago': 'US', 'America/Denver': 'US', 'America/Phoenix': 'US',
-  'America/Los_Angeles': 'US', 'America/Anchorage': 'US', 'Pacific/Honolulu': 'US', 'America/Detroit': 'US',
-  'America/Indiana/Indianapolis': 'US', 'America/Boise': 'US',
-  'America/Toronto': 'CA', 'America/Vancouver': 'CA', 'America/Edmonton': 'CA', 'America/Winnipeg': 'CA',
-  'America/Halifax': 'CA', 'America/St_Johns': 'CA', 'America/Regina': 'CA',
-  'America/Mexico_City': 'MX', 'America/Monterrey': 'MX', 'America/Tijuana': 'MX', 'America/Cancun': 'MX',
-  'America/Guadalajara': 'MX', 'America/Merida': 'MX', 'America/Chihuahua': 'MX',
-  'America/Sao_Paulo': 'BR', 'America/Manaus': 'BR', 'America/Fortaleza': 'BR', 'America/Recife': 'BR',
-  'America/Bahia': 'BR', 'America/Belem': 'BR',
-  'America/Argentina/Buenos_Aires': 'AR', 'America/Buenos_Aires': 'AR', 'America/La_Paz': 'BO',
-  'America/Santiago': 'CL', 'America/Bogota': 'CO', 'America/Costa_Rica': 'CR', 'America/Havana': 'CU',
-  'America/Santo_Domingo': 'DO', 'America/Guayaquil': 'EC', 'America/Guatemala': 'GT',
-  'America/Tegucigalpa': 'HN', 'America/Jamaica': 'JM', 'America/Managua': 'NI', 'America/Panama': 'PA',
-  'America/Lima': 'PE', 'America/Puerto_Rico': 'PR', 'America/Asuncion': 'PY', 'America/El_Salvador': 'SV',
-  'America/Port_of_Spain': 'TT', 'America/Montevideo': 'UY', 'America/Caracas': 'VE',
-  'America/Guyana': 'GY', 'America/Paramaribo': 'SR',
-  'Europe/London': 'GB', 'Europe/Dublin': 'IE', 'Europe/Paris': 'FR', 'Europe/Berlin': 'DE',
-  'Europe/Vienna': 'AT', 'Europe/Zurich': 'CH', 'Europe/Amsterdam': 'NL', 'Europe/Brussels': 'BE',
-  'Europe/Luxembourg': 'LU', 'Europe/Rome': 'IT', 'Europe/Madrid': 'ES', 'Atlantic/Canary': 'ES',
-  'Europe/Lisbon': 'PT', 'Europe/Warsaw': 'PL', 'Europe/Prague': 'CZ', 'Europe/Bratislava': 'SK',
-  'Europe/Budapest': 'HU', 'Europe/Ljubljana': 'SI', 'Europe/Zagreb': 'HR', 'Europe/Copenhagen': 'DK',
-  'Europe/Stockholm': 'SE', 'Europe/Oslo': 'NO', 'Europe/Helsinki': 'FI', 'Atlantic/Reykjavik': 'IS',
-  'Europe/Tallinn': 'EE', 'Europe/Riga': 'LV', 'Europe/Vilnius': 'LT', 'Europe/Malta': 'MT',
-  'Europe/Athens': 'GR', 'Asia/Nicosia': 'CY', 'Europe/Nicosia': 'CY', 'Europe/Bucharest': 'RO',
-  'Europe/Sofia': 'BG', 'Europe/Kyiv': 'UA', 'Europe/Kiev': 'UA', 'Europe/Moscow': 'RU',
-  'Asia/Yekaterinburg': 'RU', 'Asia/Novosibirsk': 'RU', 'Asia/Vladivostok': 'RU', 'Europe/Samara': 'RU',
-  'Asia/Krasnoyarsk': 'RU', 'Asia/Irkutsk': 'RU', 'Europe/Kaliningrad': 'RU',
-  'Europe/Minsk': 'BY', 'Europe/Belgrade': 'RS', 'Europe/Podgorica': 'ME', 'Europe/Skopje': 'MK',
-  'Asia/Tbilisi': 'GE', 'Europe/Chisinau': 'MD', 'Asia/Yerevan': 'AM', 'Europe/Istanbul': 'TR',
-  'Asia/Riyadh': 'SA', 'Asia/Dubai': 'AE', 'Asia/Qatar': 'QA', 'Asia/Kuwait': 'KW', 'Asia/Bahrain': 'BH',
-  'Asia/Muscat': 'OM', 'Asia/Aden': 'YE', 'Asia/Amman': 'JO', 'Asia/Beirut': 'LB', 'Asia/Damascus': 'SY',
-  'Asia/Baghdad': 'IQ', 'Africa/Cairo': 'EG', 'Africa/Tripoli': 'LY', 'Africa/Tunis': 'TN',
-  'Africa/Algiers': 'DZ', 'Africa/Casablanca': 'MA', 'Asia/Gaza': 'PS', 'Asia/Hebron': 'PS',
-  'Asia/Jerusalem': 'IL', 'Asia/Tel_Aviv': 'IL', 'Asia/Tehran': 'IR',
-  'Asia/Kabul': 'AF', 'Asia/Baku': 'AZ', 'Asia/Almaty': 'KZ', 'Asia/Qyzylorda': 'KZ', 'Asia/Tashkent': 'UZ',
-  'Asia/Samarkand': 'UZ', 'Asia/Dushanbe': 'TJ', 'Asia/Bishkek': 'KG', 'Asia/Ashgabat': 'TM',
-  'Asia/Karachi': 'PK', 'Asia/Kolkata': 'IN', 'Asia/Calcutta': 'IN', 'Asia/Kathmandu': 'NP',
-  'Asia/Katmandu': 'NP', 'Asia/Dhaka': 'BD', 'Asia/Colombo': 'LK', 'Indian/Maldives': 'MV',
-  'Asia/Shanghai': 'CN', 'Asia/Urumqi': 'CN', 'Asia/Hong_Kong': 'HK', 'Asia/Macau': 'MO', 'Asia/Taipei': 'TW',
-  'Asia/Seoul': 'KR', 'Asia/Tokyo': 'JP', 'Asia/Ulaanbaatar': 'MN',
-  'Asia/Singapore': 'SG', 'Asia/Kuala_Lumpur': 'MY', 'Asia/Kuching': 'MY', 'Asia/Jakarta': 'ID',
-  'Asia/Makassar': 'ID', 'Asia/Jayapura': 'ID', 'Asia/Pontianak': 'ID', 'Asia/Brunei': 'BN',
-  'Asia/Bangkok': 'TH', 'Asia/Vientiane': 'LA', 'Asia/Phnom_Penh': 'KH', 'Asia/Yangon': 'MM',
-  'Asia/Rangoon': 'MM', 'Asia/Ho_Chi_Minh': 'VN', 'Asia/Saigon': 'VN', 'Asia/Manila': 'PH',
-  'Australia/Sydney': 'AU', 'Australia/Melbourne': 'AU', 'Australia/Brisbane': 'AU', 'Australia/Perth': 'AU',
-  'Australia/Adelaide': 'AU', 'Australia/Hobart': 'AU', 'Australia/Darwin': 'AU',
-  'Pacific/Auckland': 'NZ', 'Pacific/Fiji': 'FJ', 'Pacific/Port_Moresby': 'PG',
-  'Africa/Johannesburg': 'ZA', 'Africa/Lagos': 'NG', 'Africa/Nairobi': 'KE', 'Africa/Dar_es_Salaam': 'TZ',
-  'Africa/Kampala': 'UG', 'Africa/Accra': 'GH', 'Africa/Dakar': 'SN', 'Africa/Abidjan': 'CI',
-  'Africa/Douala': 'CM', 'Africa/Addis_Ababa': 'ET', 'Africa/Kigali': 'RW', 'Africa/Harare': 'ZW',
-  'Africa/Lusaka': 'ZM', 'Indian/Mauritius': 'MU', 'Africa/Mogadishu': 'SO', 'Africa/Khartoum': 'SD',
+const SAME_AS: Record<string, string> = {
+  UK: 'GB', EL: 'GR',
+  JE: 'GB', GG: 'GB', IM: 'GB', GI: 'GB',
+  GU: 'US', VI: 'US', AS: 'US', MP: 'US',
+  AX: 'FI', FO: 'DK', GL: 'DK', SJ: 'NO',
+  GP: 'FR', MQ: 'FR', GF: 'FR', RE: 'FR', BL: 'FR', MF: 'FR', PM: 'FR', NC: 'FR', PF: 'FR', WF: 'FR',
+  AW: 'NL', CW: 'NL', SX: 'NL', BQ: 'NL',
 };
+
+/**
+ * The code to look a country up by: "uk" → "GB", "GP" (Guadeloupe) → "FR".
+ * A code with no row of its own comes back in capitals.
+ */
+export function regionCode(region: string | undefined): string | undefined {
+  const code = region?.trim().toUpperCase();
+  return code ? SAME_AS[code] ?? code : undefined;
+}
 
 export interface RegionDetectionInput {
   timeZone?: string;
   languages?: readonly string[];
 }
 
+/** "Europe/Tirane" is a place. "UTC", "GMT" and "Etc/GMT+3" say nothing about where someone is. */
+const A_PLACE = /^(?:Africa|America|Antarctica|Arctic|Asia|Atlantic|Australia|Europe|Indian|Pacific)\//;
+
 /**
  * Best-effort region detection. Prefer passing the region from your user's
  * profile or a server-side geo lookup; this is the fallback.
  *
  * Order: time zone (where the user is), then the region subtag of their
- * preferred languages (e.g. "es-MX" → MX). Returns undefined if unknown.
+ * preferred languages (e.g. "es-MX" → MX). Returns undefined if unknown, or if
+ * the user is somewhere that has no defaults yet. That stops the search: many
+ * people worldwide run en-US, and it does not put them in the United States.
  */
 export function detectRegion(input: RegionDetectionInput = runtimeSignals()): string | undefined {
-  if (input.timeZone && TIME_ZONE_REGIONS[input.timeZone]) return TIME_ZONE_REGIONS[input.timeZone];
+  const zone = input.timeZone;
+  if (zone && A_PLACE.test(zone)) return TIME_ZONE_REGIONS[zone];
   for (const lang of input.languages ?? []) {
     try {
-      // Only an explicit subtag counts: a bare "en" says nothing about location.
-      const region = new Intl.Locale(lang).region;
-      if (region && REGIONS[region]) return region;
+      // Only an explicit country counts: "en" and "es-419" (Latin America) name none.
+      const code = regionCode(new Intl.Locale(lang).region);
+      if (code && /^[A-Z]{2}$/.test(code)) return REGIONS[code] ? code : undefined;
     } catch {
       /* malformed tag */
     }

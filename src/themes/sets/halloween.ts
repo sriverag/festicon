@@ -1,13 +1,13 @@
 import { BAT, BELL_CLAPPER, CRESCENT, DOTS, FOLDER, FRAME, G, LENS, WHEELS, dateNumber, heartPath, mirror, starPath } from '../kit.js';
 import type { Theme } from '../types.js';
 
-const STEM = 'M5.4 3.2C5.4 2 5.9 1 7 .4l.8 1C7 1.8 6.700 2.400 6.700 3.200Z';
+const STEM = 'M5.4 3.2C5.4 2 5.9 1 7 .4l.8 1C7 1.8 6.7 2.4 6.7 3.2Z';
 // Jack-o'-lantern.
 const a =
     `<path class="cf" d="${STEM}"/>` +
-    '<path fill-rule="evenodd" d="M6 2.9c3 0 5.5 1.9 5.5 4.3S9 11.600 6 11.600.5 9.600.5 7.200 3 2.900 6 2.900ZM3.400 6.700 4.600 5.300l.9 1.600ZM8.600 6.700 7.400 5.300l-.9 1.600ZM3.400 8.200c1.500 1.500 3.700 1.500 5.200 0L7.600 9.500 6 8.900l-1.600.6Z"/>';
+    '<path fill-rule="evenodd" d="M6 2.9c3 0 5.5 1.9 5.5 4.3S9 11.6 6 11.6.5 9.6.5 7.2 3 2.9 6 2.9ZM3.4 6.7 4.6 5.3l.9 1.6ZM8.6 6.7 7.4 5.3l-.9 1.6ZM3.4 8.2c1.5 1.5 3.7 1.5 5.2 0L7.6 9.5 6 8.9l-1.6.6Z"/>';
 // Bat.
-const b = '<path class="bf" d="M6 5 5.200 3.400 4.800 5.200C3.400 4 1.800 4.200.4 5.400c1.400.2 2.200 1 2.400 2.600 1-.6 2-.4 3.200 1.200C7.200 7.600 8.200 7.400 9.200 8c.2-1.600 1-2.400 2.400-2.600C10.200 4.200 8.600 4 7.200 5.200L6.800 3.400Z"/>';
+const b = '<path class="bf" d="M6 5 5.2 3.4 4.8 5.2C3.4 4 1.8 4.2.4 5.4c1.4.2 2.2 1 2.4 2.6 1-.6 2-.4 3.2 1.2C7.2 7.6 8.2 7.4 9.2 8c.2-1.6 1-2.4 2.4-2.6C10.2 4.2 8.6 4 7.2 5.2L6.8 3.4Z"/>';
 
 export const halloween: Theme = {
   id: 'halloween',
@@ -15,92 +15,92 @@ export const halloween: Theme = {
   colors: ['#f77f00', '#8e44ec', '#4f9d2d'],
   icons: {
     // Haunted house: a crooked roof, lit windows and a bat overhead.
-    home: '<path d="M2.500 11 10.500 3l11 8"/><path d="M5 9.500V20h14V9.500"/>' +
-      '<path class="af" d="M8 12.400h2.400v2.400H8ZM13.600 12.400H16v2.400h-2.400Z"/><path class="a" d="M10.500 20v-1.500a1.500 1.500 0 0 1 3 0V20"/>' +
+    home: '<path d="M2.5 11 10.5 3l11 8"/><path d="M5 9.5V20h14V9.5"/>' +
+      '<path class="af" d="M8 12.4h2.4v2.4H8ZM13.6 12.4H16v2.4h-2.4Z"/><path class="a" d="M10.5 20v-1.5a1.5 1.5 0 0 1 3 0V20"/>' +
       G(b, 18.6, 3.6, 6),
     // A watching eye for a lens, and a broomstick for a handle.
     search:
-      LENS + '<circle class="af" cx="11" cy="11" r="3.500"/><circle class="kf" cx="11" cy="11" r="1.500"/>' +
-      '<path d="m16 16 2.800 2.800"/><path class="af" d="M17.500 20.100 20.100 17.500 23 21.200 21.200 23Z"/><path class="b" stroke-width="1.400" d="M17.300 19.900 19.900 17.300"/>',
+      LENS + '<circle class="af" cx="11" cy="11" r="3.5"/><circle class="kf" cx="11" cy="11" r="1.5"/>' +
+      '<path d="m16 16 2.8 2.8"/><path class="af" d="M17.5 20.1 20.1 17.5 23 21.2 21.2 23Z"/><path class="b" stroke-width="1.4" d="M17.3 19.9 19.9 17.3"/>',
     // Ghost.
-    user: '<path d="M6 21V10a6 6 0 0 1 12 0v11l-2-1.500-2 1.500-2-1.500-2 1.500-2-1.500Z"/><path class="a" stroke-width="2.400" d="M10 10h.010M14 10h.010"/>',
+    user: '<path d="M6 21V10a6 6 0 0 1 12 0v11l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5Z"/><path class="a" stroke-width="2.4" d="M10 10h.01M14 10h.01"/>',
     // Two bones for sliders, with a pumpkin and a bat for knobs.
-    settings: '<path d="M5.500 7.500h13M5.500 16.500h13"/>' +
-      [7.5, 16.5].map((y) => [4.6, 19.4].map((x) => `<circle class="kf" cx="${x}" cy="${y - 1}" r="1.300"/><circle class="kf" cx="${x}" cy="${y + 1}" r="1.300"/>`).join('')).join('') +
+    settings: '<path d="M5.5 7.5h13M5.5 16.5h13"/>' +
+      [7.5, 16.5].map((y) => [4.6, 19.4].map((x) => `<circle class="kf" cx="${x}" cy="${y - 1}" r="1.3"/><circle class="kf" cx="${x}" cy="${y + 1}" r="1.3"/>`).join('')).join('') +
       G(a, 14.5, 7.2, 7.6) + G(b, 9.5, 16.5, 8.6),
     // The bell wears a witch's hat.
     bell:
-      '<path d="M6.500 17v-3.500a5.500 5.500 0 0 1 11 0V17l2 2h-15Z"/>' + BELL_CLAPPER.replace('M10 21', 'M10 22') +
-      '<path class="bf" d="M8.800 7.400 12.600.8l2.600 6.600Z"/><path class="b" d="M6.600 7.800h10.800"/>',
+      '<path d="M6.5 17v-3.5a5.5 5.5 0 0 1 11 0V17l2 2h-15Z"/>' + BELL_CLAPPER.replace('M10 21', 'M10 22') +
+      '<path class="bf" d="M8.8 7.4 12.6.8l2.6 6.6Z"/><path class="b" d="M6.6 7.8h10.8"/>',
     // A heart carved like a jack-o'-lantern.
     heart:
-      `<path d="${heartPath(12, 20)}"/><path class="c" d="M12 6.800V5.400c0-1.100.6-1.900 1.700-2.300"/>` +
-      '<path class="af" d="M8 11.400l1.700-2.100 1.100 2.400ZM16 11.400l-1.700-2.100-1.100 2.400ZM8.400 13.400c2 2.500 5.200 2.500 7.200 0-2.300 1-4.900 1-7.200 0Z"/>',
+      `<path d="${heartPath(12, 20)}"/><path class="c" d="M12 6.8V5.4c0-1.1.6-1.9 1.7-2.3"/>` +
+      '<path class="af" d="M8 11.4l1.7-2.1 1.1 2.4ZM16 11.4l-1.7-2.1-1.1 2.4ZM8.4 13.4c2 2.5 5.2 2.5 7.2 0-2.3 1-4.9 1-7.2 0Z"/>',
     // A star with bat wings.
     star: (() => {
-      const wing = '<path class="bf" d="M6.400 11.600C5.200 9.200 3 8.600 1 9.800c1.200.5 1.800 1.400 1.800 2.600.8-.5 1.600-.4 2.200.3.2-.5.7-.9 1.400-1.100Z"/>';
+      const wing = '<path class="bf" d="M6.4 11.6C5.2 9.2 3 8.6 1 9.8c1.2.5 1.8 1.4 1.8 2.6.8-.5 1.6-.4 2.2.3.2-.5.7-.9 1.4-1.1Z"/>';
       return `<path d="${starPath(12, 12.5, 7)}"/>` + wing + mirror(wing);
     })(),
     // A trick-or-treat bucket on wheels, with sweets in it.
     cart:
-      '<path d="M3 4h2l.9 3.500"/><path d="M5.400 7.500h15c.3 4-1.500 7.500-4 7.500H9.200c-2.400 0-4.100-3.500-3.800-7.500Z"/>' +
-      '<path class="af" d="M9.200 10.700l1.300-1.600.9 1.800ZM16.400 10.700l-1.300-1.600-.9 1.800ZM10.300 12.200c1.500 1.400 3.500 1.400 5 0-1.600.5-3.400.5-5 0Z"/>' +
-      '<path class="b" stroke-width="1.400" d="M15.500 7.200 16.600 4.600"/><circle class="bf" cx="17.100" cy="3.300" r="1.700"/><path class="c" stroke-width="1.600" d="M11 7.200 10.200 3.800"/>' +
+      '<path d="M3 4h2l.9 3.5"/><path d="M5.4 7.5h15c.3 4-1.5 7.5-4 7.5H9.2c-2.4 0-4.1-3.5-3.8-7.5Z"/>' +
+      '<path class="af" d="M9.2 10.7l1.3-1.6.9 1.8ZM16.4 10.7l-1.3-1.6-.9 1.8ZM10.3 12.2c1.5 1.4 3.5 1.4 5 0-1.6.5-3.4.5-5 0Z"/>' +
+      '<path class="b" stroke-width="1.4" d="M15.5 7.2 16.6 4.6"/><circle class="bf" cx="17.1" cy="3.3" r="1.7"/><path class="c" stroke-width="1.6" d="M11 7.2 10.2 3.8"/>' +
       WHEELS,
     // A letter that flies in on bat wings.
     mail: (() => {
-      const wing = '<path class="bf" d="M6.300 12.800C5.400 9.800 3.200 8 .8 8.200c1 .9 1.300 1.900 1.100 3.100 1-.3 1.800 0 2.200.9.6-.3 1.400 0 2.200.6Z"/>';
-      return '<rect x="6.500" y="8" width="11" height="9" rx="1.500"/><path d="m7.200 9.200 4.800 3.800 4.800-3.800"/>' + wing + mirror(wing);
+      const wing = '<path class="bf" d="M6.3 12.8C5.4 9.8 3.2 8 .8 8.2c1 .9 1.3 1.9 1.1 3.1 1-.3 1.8 0 2.2.9.6-.3 1.4 0 2.2.6Z"/>';
+      return '<rect x="6.5" y="8" width="11" height="9" rx="1.5"/><path d="m7.2 9.2 4.8 3.8 4.8-3.8"/>' + wing + mirror(wing);
     })(),
     // The date is carved on a tombstone.
-    calendar: '<path d="M5.500 21V10.500a6.500 6.500 0 0 1 13 0V21"/><path d="M3 21h18"/>' + dateNumber('31', 13.2, 1),
+    calendar: '<path d="M5.5 21V10.5a6.5 6.5 0 0 1 13 0V21"/><path d="M3 21h18"/>' + dateNumber('31', 13.2, 1),
     // A speech bubble dripping with slime.
-    chat: '<path d="M4 4h16v11.500a1.500 1.500 0 0 1-3 0V14h-2.500v3.500a1.500 1.500 0 0 1-3 0V14H9l-5 4Z"/>' + DOTS('a', 9),
+    chat: '<path d="M4 4h16v11.5a1.5 1.5 0 0 1-3 0V14h-2.5v3.5a1.5 1.5 0 0 1-3 0V14H9l-5 4Z"/>' + DOTS('a', 9),
     // Something is looking out of the bin.
     trash:
-      '<path d="M5 9.500h14M6.500 9.500l.9 10.500h9.200l.9-10.500"/><path d="M4.500 6 19 2.800M10 4.600 9.700 3.100l3.800-.8.3 1.500"/>' +
-      '<path class="a" stroke-width="2.200" d="M10 7.400h.010M13.600 7.100h.010"/>',
+      '<path d="M5 9.5h14M6.5 9.5l.9 10.5h9.2l.9-10.5"/><path d="M4.5 6 19 2.8M10 4.6 9.7 3.1l3.8-.8.3 1.5"/>' +
+      '<path class="a" stroke-width="2.2" d="M10 7.4h.01M13.6 7.1h.01"/>',
     // A cobwebbed folder with a spider on a thread.
     folder:
       FOLDER +
-      '<path class="b" stroke-width="1.100" d="M20 8.500 14.500 13.500M20 8.500l-7 1M20 8.500l-1 7M15.050 9.200Q16.300 10.300 16.300 11.860 18 12.300 19.300 13.450M13 9.500q1.600 1.700 1.500 4 2.500.5 4.500 2"/>' +
-      '<path stroke-width="1.100" d="M7.500 7v5.200M6 12.800 4.800 12M6 14.300l-1.300.5M9 12.800l1.200-.8M9 14.300l1.300.5"/><circle class="kf" cx="7.500" cy="13.700" r="1.600"/>',
+      '<path class="b" stroke-width="1.1" d="M20 8.5 14.5 13.5M20 8.5l-7 1M20 8.5l-1 7M15.05 9.2Q16.3 10.3 16.3 11.86 18 12.3 19.3 13.45M13 9.5q1.6 1.7 1.5 4 2.5.5 4.5 2"/>' +
+      '<path stroke-width="1.1" d="M7.5 7v5.2M6 12.8 4.8 12M6 14.3l-1.3.5M9 12.8l1.2-.8M9 14.3l1.3.5"/><circle class="kf" cx="7.5" cy="13.7" r="1.6"/>',
     // A graveyard at night.
-    image: FRAME + '<path d="M4 17.500h16M13.200 17.500v-3a1.800 1.800 0 0 1 3.600 0v3"/>' +
+    image: FRAME + '<path d="M4 17.5h16M13.2 17.5v-3a1.8 1.8 0 0 1 3.6 0v3"/>' +
       G(`<path d="${CRESCENT}"/>`, 15.6, 8.4, 5.4) + G(b, 8.4, 9.2, 6),
     // ── the second ten ──
     // Three bones.
     menu:
-      '<path d="M6 5.500h12M6 12h12M6 18.500h12"/>' +
-      [5.5, 12, 18.5].map((y) => [5.2, 18.8].map((x) => `<circle class="af" cx="${x}" cy="${y - 1}" r="1.250"/><circle class="af" cx="${x}" cy="${y + 1}" r="1.250"/>`).join('')).join(''),
+      '<path d="M6 5.5h12M6 12h12M6 18.5h12"/>' +
+      [5.5, 12, 18.5].map((y) => [5.2, 18.8].map((x) => `<circle class="af" cx="${x}" cy="${y - 1}" r="1.25"/><circle class="af" cx="${x}" cy="${y + 1}" r="1.25"/>`).join('')).join(''),
     // Crossed bones.
     close:
       '<path d="M7 7l10 10M17 7 7 17"/>' +
-      ([[5.9, 7.3], [7.3, 5.9], [18.1, 16.7], [16.7, 18.1], [16.7, 5.9], [18.1, 7.3], [5.9, 16.7], [7.3, 18.1]] as const).map(([x, y]) => `<circle class="af" cx="${x}" cy="${y}" r="1.350"/>`).join(''),
+      ([[5.9, 7.3], [7.3, 5.9], [18.1, 16.7], [16.7, 18.1], [16.7, 5.9], [18.1, 7.3], [5.9, 16.7], [7.3, 18.1]] as const).map(([x, y]) => `<circle class="af" cx="${x}" cy="${y}" r="1.35"/>`).join(''),
     // A tick dripping slime.
-    check: '<path class="c" d="M9.500 16v2.800M13 12.500v6M16.500 9v3.200"/><path d="m4.500 11 5 5L19.500 5.500"/>',
+    check: '<path class="c" d="M9.5 16v2.8M13 12.5v6M16.5 9v3.2"/><path d="m4.5 11 5 5L19.5 5.5"/>',
     // A spider has moved in on the plus.
     plus:
-      '<path d="M12 5v14M5 12h14"/><path class="b" stroke-width="1.100" d="M12 12 6.500 6.500M12 8.500Q9.500 9.500 8.500 12M12 5.500Q7.500 7.500 5.500 12"/>' +
-      '<path stroke-width="1.100" d="M16.500 12v3.500M15.300 16.300l-1.500-.8M15.200 17.600l-1.600.7M17.700 16.300l1.500-.8M17.800 17.600l1.600.7"/><circle class="kf" cx="16.500" cy="17" r="1.700"/>',
+      '<path d="M12 5v14M5 12h14"/><path class="b" stroke-width="1.1" d="M12 12 6.5 6.5M12 8.5Q9.5 9.5 8.5 12M12 5.5Q7.5 7.5 5.5 12"/>' +
+      '<path stroke-width="1.1" d="M16.5 12v3.5M15.3 16.3l-1.5-.8M15.2 17.6l-1.6.7M17.7 16.3l1.5-.8M17.8 17.6l1.6.7"/><circle class="kf" cx="16.5" cy="17" r="1.7"/>',
     // A broomstick, pointed the way it flies.
-    arrow: '<path d="M8 12h12M14.500 6.500 20 12l-5.500 5.500"/><path class="af" d="M8.500 10.200 2.500 8v8l6-2.200Z"/><path class="b" stroke-width="1.600" d="M8.500 9.600v4.800"/>',
+    arrow: '<path d="M8 12h12M14.5 6.5 20 12l-5.5 5.5"/><path class="af" d="M8.5 10.2 2.5 8v8l6-2.2Z"/><path class="b" stroke-width="1.6" d="M8.5 9.6v4.8"/>',
     // Something for the cauldron.
     download:
-      '<path d="M12 2.500V11M8.500 7.800l3.500 3.500 3.500-3.500"/><path d="M4.500 15h15M6.300 15c-.9 3.600 1.500 6.500 5.700 6.500s6.600-2.900 5.700-6.500"/>' +
-      '<circle class="cf" cx="7" cy="12" r="1.200"/><circle class="cf" cx="16.800" cy="11.600" r="1.500"/><circle class="cf" cx="19.200" cy="8.600" r=".9"/>',
+      '<path d="M12 2.5V11M8.5 7.8l3.5 3.5 3.5-3.5"/><path d="M4.5 15h15M6.3 15c-.9 3.6 1.5 6.5 5.7 6.5s6.6-2.9 5.7-6.5"/>' +
+      '<circle class="cf" cx="7" cy="12" r="1.2"/><circle class="cf" cx="16.8" cy="11.6" r="1.5"/><circle class="cf" cx="19.2" cy="8.6" r=".9"/>',
     // Three eyes keeping watch.
     share:
-      '<path d="m8.200 10.800 7.600-4.100M8.200 13.200l7.600 4.100"/><circle class="af" cx="18" cy="5.500" r="3"/><circle class="af" cx="6" cy="12" r="3"/><circle class="af" cx="18" cy="18.500" r="3"/>' +
-      '<circle class="kf" cx="17.300" cy="6" r="1.300"/><circle class="kf" cx="6.900" cy="12" r="1.300"/><circle class="kf" cx="17.300" cy="18" r="1.300"/>',
+      '<path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/><circle class="af" cx="18" cy="5.5" r="3"/><circle class="af" cx="6" cy="12" r="3"/><circle class="af" cx="18" cy="18.5" r="3"/>' +
+      '<circle class="kf" cx="17.3" cy="6" r="1.3"/><circle class="kf" cx="6.9" cy="12" r="1.3"/><circle class="kf" cx="17.3" cy="18" r="1.3"/>',
     // A padlock carved like a lantern.
     lock:
-      '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.500a4 4 0 0 1 8 0V11"/>' +
-      '<path class="af" d="M7.800 15l1.700-2 1.200 2.300ZM16.200 15l-1.700-2-1.200 2.300ZM8 16.700c2.300 2.400 5.700 2.400 8 0l-1.600 1-1.200-.9-1.200.9-1.200-.9-1.200.9Z"/>',
+      '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/>' +
+      '<path class="af" d="M7.8 15l1.7-2 1.2 2.3ZM16.2 15l-1.7-2-1.2 2.3ZM8 16.7c2.3 2.4 5.7 2.4 8 0l-1.6 1-1.2-.9-1.2.9-1.2-.9-1.2.9Z"/>',
     // Two minutes to midnight, and a bat.
-    clock: '<circle cx="12" cy="12.500" r="8"/><path d="M12 12.500V8M12 12.500 9.800 9.300"/>' + G(b, 18, 4.800, 8.400),
+    clock: '<circle cx="12" cy="12.5" r="8"/><path d="M12 12.5V8M12 12.5 9.8 9.3"/>' + G(b, 18, 4.8, 8.4),
     // The pumpkin patch.
-    location: '<path d="M12 21.500c4.500-4.300 7-7.800 7-11.200a7 7 0 0 0-14 0c0 3.400 2.500 6.900 7 11.200Z"/>' + G(a, 12, 9.800, 8.200),
+    location: '<path d="M12 21.5c4.5-4.3 7-7.8 7-11.2a7 7 0 0 0-14 0c0 3.4 2.5 6.9 7 11.2Z"/>' + G(a, 12, 9.8, 8.2),
     // ── end ──
   },
 };

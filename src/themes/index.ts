@@ -63,6 +63,15 @@ export function isThemeId(value: unknown): value is ThemeId {
   return typeof value === 'string' && Object.prototype.hasOwnProperty.call(THEMES, value);
 }
 
+/**
+ * Reads a theme that comes from outside (a URL, an attribute, remote config):
+ * `null` for plain icons, undefined to follow the calendar.
+ */
+export function readTheme(value: unknown): ThemeId | null | undefined {
+  if (value === null || value === 'off' || value === 'none') return null;
+  return isThemeId(value) ? value : undefined;
+}
+
 export function getTheme(id: ThemeId): Theme {
   return THEMES[id];
 }

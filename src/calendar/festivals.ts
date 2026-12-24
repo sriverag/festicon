@@ -75,6 +75,16 @@ const table = (
   return [shape(parseDay(a!), parseDay(b ?? a!))];
 };
 
+/** Reading other calendars is slow and a year's dates never change, so each year is worked out once. */
+const remembered = (occurrences: (y: number) => Occurrence[]) => {
+  const years = new Map<number, Occurrence[]>();
+  return (y: number): Occurrence[] => {
+    let hit = years.get(y);
+    if (!hit) years.set(y, (hit = occurrences(y)));
+    return hit;
+  };
+};
+
 /**
  * A date in another calendar system, via the runtime's ICU data. Finds every
  * match in [searchFrom, searchTo] (months > 12 spill into the next year).
@@ -87,14 +97,14 @@ const intl = (
   searchTo: [number, number],
   length: number,
   startOffset = 0,
-) => (y: number): Occurrence[] => {
+) => remembered((y) => {
   const from = day(y, searchFrom[0], searchFrom[1]);
   const to = searchTo[0] > 12 ? day(y + 1, searchTo[0] - 12, searchTo[1]) : day(y, searchTo[0], searchTo[1]);
   return findAllIntlCalendarDates(calendar, month, dayOfMonth, from, to).map((found) => {
     const start = addDays(found, startOffset);
     return { start, end: addDays(start, length - 1) };
   });
-};
+});
 
 // ---------------------------------------------------------------------------
 // Date tables (verified against multiple published sources, Dec 2026).
@@ -127,6 +137,7 @@ export const DIWALI: Record<number, string> = {
   2027: '2027-10-29',
   2028: '2028-10-17',
   2029: '2029-11-05',
+  2030: '2030-10-26',
 };
 
 /** Rangwali Holi (day of colours). Ranges where panchang and gazette differ. */
@@ -172,6 +183,26 @@ export const FESTIVALS: Festival[] = [
     source: 'Fixed: Feb 14',
   },
   {
+    id: 'dia-dos-namorados',
+    name: 'Dia dos Namorados',
+    theme: 'valentines',
+    occurrences: fixed(6, 12),
+    lead: 3,
+    trail: 0,
+    priority: 30,
+    source: 'Fixed: Jun 12 (Brazil)',
+  },
+  {
+    id: 'amor-y-amistad',
+    name: 'Amor y Amistad',
+    theme: 'valentines',
+    occurrences: span(0, 0, (y) => nthWeekday(y, 9, 6, 3)),
+    lead: 3,
+    trail: 0,
+    priority: 30,
+    source: 'Computed: 3rd Saturday of September (Colombia)',
+  },
+  {
     id: 'carnival',
     name: 'Carnival',
     theme: 'carnival',
@@ -181,6 +212,17 @@ export const FESTIVALS: Festival[] = [
     trail: 0,
     priority: 50,
     source: 'Computed: Western Easter − 50 … − 47 days',
+  },
+  {
+    id: 'orthodox-carnival',
+    name: 'Apokries (Greek Carnival)',
+    theme: 'carnival',
+    // Carnival weekend and Clean Monday, counted from Orthodox Easter: up to five weeks after the Western one.
+    occurrences: span(-50, -48, orthodoxEaster),
+    lead: 3,
+    trail: 0,
+    priority: 50,
+    source: 'Computed: Orthodox Easter − 50 … − 48 days',
   },
   {
     id: 'st-patricks',
@@ -219,11 +261,12 @@ export const FESTIVALS: Festival[] = [
     name: 'Ramadan',
     theme: 'ramadan',
     // 1 Ramadan … the day before 1 Shawwal.
-    occurrences: (y) =>
+    occurrences: remembered((y) =>
       findAllIntlCalendarDates('islamic-umalqura', 9, 1, day(y, 1, 1), day(y, 12, 31)).map((start) => {
         const eid = findIntlCalendarDate('islamic-umalqura', 10, 1, addDays(start, 28), addDays(start, 31));
         return { start, end: addDays(eid ?? addDays(start, 30), -1) };
       }),
+    ),
     lead: 1,
     trail: 0,
     priority: 40,
@@ -310,7 +353,7 @@ export const FESTIVALS: Festival[] = [
     lead: 3,
     trail: 0,
     priority: 70,
-    source: 'Table (Drik Panchang), 2025–2029',
+    source: 'Table (Drik Panchang; 2030 from national calendars and the new moon), 2025–2030',
   },
   {
     id: 'thanksgiving-us',
@@ -349,7 +392,8 @@ export const FESTIVALS: Festival[] = [
     theme: 'christmas',
     occurrences: named(1, fixed(12, 24, 2)),
     lead: 23,
-    trail: 1,
+    // The lights stay up between Christmas and New Year's, so the icons do too.
+    trail: 4,
     priority: 50,
     source: 'Fixed: Dec 24–25',
   },
@@ -362,6 +406,16 @@ export const FESTIVALS: Festival[] = [
     trail: 1,
     priority: 55,
     source: 'Fixed: Jan 6–7 (Dec 24–25 Julian)',
+  },
+  {
+    id: 'armenian-christmas',
+    name: 'Armenian Christmas',
+    theme: 'christmas',
+    occurrences: named(1, fixed(1, 5, 2)),
+    lead: 2,
+    trail: 1,
+    priority: 55,
+    source: 'Fixed: Jan 5–6',
   },
 ];
 

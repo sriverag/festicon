@@ -1,6 +1,6 @@
 {
   "name": "festicon",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Icons that automatically dress up for whatever is being celebrated: Halloween, Christmas, Lunar New Year, Diwali and more.",
   "type": "module",
   "license": "MIT",
@@ -47,7 +47,7 @@
     "prepare": "npm run build"
   },
   "peerDependencies": {
-    "react": ">=17"
+    "react": ">=18"
   },
   "peerDependenciesMeta": {
     "react": {
@@ -68,6 +68,9 @@
     "vitest": "^5.1.2"
   },
   "homepage": "https://sriverag.github.io/festicon/",
+  "bugs": {
+    "url": "https://github.com/sriverag/festicon/issues"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/sriverag/festicon.git"

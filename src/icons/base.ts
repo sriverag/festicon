@@ -29,40 +29,59 @@ export const BASE_ICONS = {
   share: '<circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/>',
   lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
-  location: '<path d="M12 21.5c4.5-4.3 7-7.8 7-11.2a7 7 0 0 0-14 0c0 3.400 2.5 6.900 7 11.200Z"/><circle cx="12" cy="10.200" r="2.500"/>',
+  location: '<path d="M12 21.5c4.5-4.3 7-7.8 7-11.2a7 7 0 0 0-14 0c0 3.4 2.5 6.9 7 11.2Z"/><circle cx="12" cy="10.2" r="2.5"/>',
 } as const;
 
 export type BaseIconName = keyof typeof BASE_ICONS;
+/** A built-in icon, or the name another library has for it. */
+export type IconName = BaseIconName | (string & {});
 export const BASE_ICON_NAMES = Object.keys(BASE_ICONS) as BaseIconName[];
 
 /**
  * Names other icon libraries use for the same icons (Lucide, Feather, Tabler,
- * Heroicons, Material Symbols, Font Awesome, Phosphor), so an app can keep its
- * library and swap in the festive version by the name it already uses.
+ * Heroicons, Font Awesome, Bootstrap Icons, Phosphor, Remix, Material), so an
+ * app can keep its library and swap in the festive version by the name it
+ * already uses. Numbered variations (`home-2`, `cart4`, `user-3`) need no entry.
+ *
+ * Only the same picture counts: an open lock or a bell with a slash through it
+ * says something else, so it has no festive version.
  */
-export const ICON_ALIASES: Record<string, BaseIconName> = {
-  house: 'home', 'home-2': 'home', 'house-door': 'home',
-  'magnifying-glass': 'search', 'search-normal': 'search', zoom: 'search',
-  person: 'user', profile: 'user', account: 'user', 'account-circle': 'user', 'user-round': 'user', 'user-circle': 'user', 'person-circle': 'user',
-  cog: 'settings', gear: 'settings', 'cog-6-tooth': 'settings', sliders: 'settings', 'sliders-horizontal': 'settings', tune: 'settings', 'adjustments-horizontal': 'settings', 'gear-six': 'settings',
-  notifications: 'bell', notification: 'bell', 'bell-ring': 'bell',
-  favorite: 'heart', like: 'heart',
-  grade: 'star', 'star-rate': 'star',
-  'shopping-cart': 'cart', 'cart-shopping': 'cart', cart2: 'cart', cart3: 'cart', basket: 'cart', 'shopping-basket': 'cart',
-  envelope: 'mail', email: 'mail', inbox: 'mail',
-  event: 'calendar', 'calendar-days': 'calendar', 'calendar-today': 'calendar', 'calendar-month': 'calendar', 'calendar-blank': 'calendar', calendar2: 'calendar', calendar3: 'calendar',
-  message: 'chat', 'message-square': 'chat', 'chat-bubble': 'chat', 'chat-bubble-left': 'chat', comment: 'chat', 'chat-left': 'chat', 'chat-square': 'chat', 'chat-circle': 'chat',
-  delete: 'trash', 'trash-2': 'trash', 'trash-can': 'trash', trash3: 'trash', bin: 'trash',
-  'folder-open': 'folder', folder2: 'folder',
-  photo: 'image', picture: 'image',
-  bars: 'menu', 'bars-3': 'menu', 'menu-2': 'menu', navicon: 'menu', 'hamburger-menu': 'menu',
-  x: 'close', xmark: 'close', 'x-mark': 'close', 'x-lg': 'close', times: 'close', clear: 'close',
-  checkmark: 'check', done: 'check', tick: 'check', 'check-lg': 'check', check2: 'check',
-  add: 'plus', 'plus-lg': 'plus',
-  'arrow-right': 'arrow', 'arrow-forward': 'arrow', 'arrow-narrow-right': 'arrow', 'arrow-right-long': 'arrow', 'arrow-long-right': 'arrow', 'arrow-small-right': 'arrow', east: 'arrow',
-  'arrow-down-tray': 'download', 'file-download': 'download', 'download-simple': 'download', 'download-2': 'download',
-  'share-2': 'share', 'share-nodes': 'share', 'share-network': 'share',
-  'lock-closed': 'lock', 'lock-keyhole': 'lock', padlock: 'lock', 'lock-simple': 'lock',
-  time: 'clock', schedule: 'clock', 'access-time': 'clock', 'clock-3': 'clock', 'clock-4': 'clock',
-  'map-pin': 'location', 'location-dot': 'location', 'location-on': 'location', 'location-pin': 'location', 'location-marker': 'location', 'geo-alt': 'location', 'map-marker': 'location', place: 'location',
+const OTHER_NAMES: Partial<Record<BaseIconName, string>> = {
+  home: 'house house-door house-chimney home-modern home-lg',
+  search: 'magnifying-glass magnify search-normal zoom',
+  user: 'person person-circle profile account account-circle user-round user-circle user-large circle-user circle-user-round',
+  settings:
+    'cog cogs cog-6-tooth cog-8-tooth gear gears gear-six gear-fine gear-wide gear-wide-connected sliders sliders-h ' +
+    'sliders-horizontal sliders-vertical adjustments adjustments-horizontal adjustments-vertical tune',
+  bell: 'notifications notifications-active notification bell-ring bell-ringing bell-alert',
+  heart: 'favorite like heart-straight cards-heart',
+  star: 'grade star-rate star-s',
+  cart: 'shopping-cart cart-shopping basket shopping-basket basket-shopping',
+  mail: 'envelope email inbox',
+  calendar:
+    'event today date-range calendar-day calendar-days calendar-date calendar-week calendar-month calendar-today ' +
+    'calendar-event calendar-dots calendar-blank',
+  chat:
+    'message message-square message-circle comment chat-left chat-right chat-square chat-circle chat-centered ' +
+    'chat-teardrop chat-bubble chat-bubble-left chat-bubble-oval-left chat-bubble-bottom-center',
+  trash: 'delete delete-bin trash-can bin',
+  folder: 'folder-open folder2-open folder-closed',
+  image: 'photo picture insert-photo image-square',
+  menu: 'bars navicon hamburger-menu',
+  close: 'x xmark x-mark x-lg times clear',
+  check: 'checkmark check-lg done tick',
+  plus: 'add plus-lg',
+  arrow:
+    'arrow-right arrow-forward arrow-narrow-right arrow-small-right arrow-right-long arrow-long-right ' +
+    'long-arrow-right long-arrow-alt-right east',
+  download: 'arrow-down-tray file-download download-simple',
+  share: 'share-nodes share-network share-square share-from-square',
+  lock: 'lock-closed lock-keyhole lock-key lock-simple padlock',
+  clock: 'time schedule access-time clock-four clock-hour',
+  location: 'map-pin map-marker location-dot location-on location-pin location-marker geo geo-alt place room',
 };
+
+/** `{ house: 'home', 'magnifying-glass': 'search', … }` */
+export const ICON_ALIASES: Record<string, BaseIconName> = Object.fromEntries(
+  Object.entries(OTHER_NAMES).flatMap(([icon, names]) => names.split(' ').map((name) => [name, icon as BaseIconName])),
+);

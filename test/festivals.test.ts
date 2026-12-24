@@ -41,6 +41,10 @@ describe('festival dates (checked against published calendars)', () => {
     expect(formatDay(o!.end)).toBe('2026-11-10');
   });
 
+  it('Diwali is the evening before the October or November new moon', () => {
+    expect(FESTIVALS_BY_ID.diwali!.occurrences(2030).map((o) => formatDay(o.main!))).toEqual(['2030-10-26']);
+  });
+
   it('table-based festivals decorate nothing outside their table rather than guessing', () => {
     expect(FESTIVALS_BY_ID.diwali!.occurrences(2040)).toEqual([]);
     expect(FESTIVALS_BY_ID['lunar-new-year']!.occurrences(2040)).toEqual([]);
@@ -49,6 +53,17 @@ describe('festival dates (checked against published calendars)', () => {
   it('Carnival ends on Shrove Tuesday', () => {
     const [o] = FESTIVALS_BY_ID.carnival!.occurrences(2026);
     expect(formatDay(o!.end)).toBe('2026-02-17');
+  });
+
+  it('Greek Carnival ends on Clean Monday, counted from Orthodox Easter', () => {
+    const end = (y: number) => formatDay(FESTIVALS_BY_ID['orthodox-carnival']!.occurrences(y)[0]!.end);
+    expect([2025, 2026, 2027].map(end)).toEqual(['2025-03-03', '2026-02-23', '2027-03-15']);
+  });
+
+  it('Valentine’s Day falls in June in Brazil and in September in Colombia', () => {
+    expect(starts('dia-dos-namorados', 2026)).toEqual(['2026-06-12']);
+    expect(starts('amor-y-amistad', 2025)).toEqual(['2025-09-20']);
+    expect(starts('amor-y-amistad', 2026)).toEqual(['2026-09-19']);
   });
 });
 

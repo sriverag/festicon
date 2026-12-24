@@ -1,12 +1,11 @@
 import { getActiveFestival, type ActiveFestival, type ResolveOptions } from '../calendar/resolve.js';
-import { detectRegion } from '../calendar/regions.js';
-import { isThemeId, type ThemeId } from '../themes/index.js';
+import { detectRegion, regionCode } from '../calendar/regions.js';
+import { readTheme, type ThemeId } from '../themes/index.js';
 
 /**
  * Global runtime: holds configuration, works out the current theme, and
- * notifies subscribers when it changes, at local midnight, when the tab
- * becomes visible again, and on an hourly safety check (sleeping laptops and
- * time-zone changes while travelling).
+ * notifies subscribers when it changes: at local midnight, and when the tab
+ * becomes visible again (sleeping laptops, travellers).
  */
 
 export interface FestiveConfig extends ResolveOptions {
@@ -14,7 +13,7 @@ export interface FestiveConfig extends ResolveOptions {
   enabled?: boolean;
   /**
    * Force a theme regardless of date (QA, marketing previews, remote config).
-   * `null` forces plain icons.
+   * `null` forces plain icons. A value that is not a theme is ignored.
    */
   force?: ThemeId | null;
   /** Read `?festive=<theme|off>` from the URL and remember it in localStorage. Default true. */
@@ -32,69 +31,78 @@ export interface FestiveState {
 const STORAGE_KEY = 'festicon:override';
 
 let config: FestiveConfig = {};
+/** What components ask for while they are on the page. It goes on top of `config`, the last one on top. */
+const layers = new Map<object, FestiveConfig>();
+const options = (): FestiveConfig => Object.assign({}, config, ...layers.values());
 let state: FestiveState = { theme: null };
 const listeners = new Set<(s: FestiveState) => void>();
-let timers: { midnight?: ReturnType<typeof setTimeout>; hourly?: ReturnType<typeof setInterval> } = {};
+let timer: ReturnType<typeof setTimeout> | undefined;
 let started = false;
 
-function readOverride(): ThemeId | null | undefined {
-  if (config.allowUrlOverride === false || typeof window === 'undefined') return undefined;
+function readOverride(allowed = true): ThemeId | null | undefined {
+  if (!allowed || typeof window === 'undefined') return undefined;
+  let asked: string | null = null;
   try {
-    const q = new URLSearchParams(window.location.search).get('festive');
-    if (q !== null) {
-      // Only a value that means something is remembered; anything else is ignored.
-      if (q === 'auto' || q === '') window.localStorage?.removeItem(STORAGE_KEY);
-      else if (q === 'off' || q === 'none' || isThemeId(q)) window.localStorage?.setItem(STORAGE_KEY, q);
-    }
-    const v = q ?? window.localStorage?.getItem(STORAGE_KEY);
-    if (!v || v === 'auto') return undefined;
-    if (v === 'off' || v === 'none') return null;
-    return isThemeId(v) ? v : undefined;
+    asked = new URLSearchParams(window.location.search).get('festive');
+    // Only a value that means something is remembered; anything else is ignored.
+    if (asked === 'auto' || asked === '') window.localStorage.removeItem(STORAGE_KEY);
+    else if (asked && readTheme(asked) !== undefined) window.localStorage.setItem(STORAGE_KEY, asked);
+    asked ??= window.localStorage.getItem(STORAGE_KEY);
   } catch {
-    return undefined; // storage blocked (privacy mode, sandboxed iframe)
+    /* storage blocked (privacy mode, sandboxed iframe): what the address says still counts */
   }
+  return asked === null ? undefined : readTheme(asked);
 }
 
-export function computeState(cfg: FestiveConfig = config): FestiveState {
-  const region = (cfg.region ?? detectRegion())?.toUpperCase();
+export function computeState(cfg: FestiveConfig = options()): FestiveState {
+  const region = regionCode(cfg.region) ?? detectRegion();
   if (cfg.enabled === false) return { theme: null, region };
-  if (cfg.force !== undefined) return { theme: cfg.force, region };
-  const override = readOverride();
+  const forced = readTheme(cfg.force);
+  if (forced !== undefined) return { theme: forced, region };
+  const override = readOverride(cfg.allowUrlOverride ?? options().allowUrlOverride);
   if (override !== undefined) return { theme: override, region };
   const active = getActiveFestival((cfg.now ?? (() => new Date()))(), { ...cfg, region });
   return { theme: active?.theme ?? null, active, region };
 }
 
+/** What is shown, and what a countdown says. */
+const summary = ({ theme, region, active }: FestiveState) => [theme, region, active?.festival.id, active?.phase, active?.daysUntil].join();
+
 function refresh() {
   const next = computeState();
-  const changed = next.theme !== state.theme || next.region !== state.region || next.active?.festival.id !== state.active?.festival.id;
+  if (summary(next) === summary(state)) return;
   state = next;
-  if (changed) listeners.forEach((l) => l(state));
+  listeners.forEach((l) => l(state));
 }
 
-function msUntilNextMidnight(): number {
-  const now = (config.now ?? (() => new Date()))();
-  if (config.timeZone) {
-    // Seconds since local midnight in the configured zone.
-    const p = new Intl.DateTimeFormat('en-US', {
-      timeZone: config.timeZone, hour12: false, hour: 'numeric', minute: 'numeric', second: 'numeric',
-    }).formatToParts(now);
-    const g = (t: string) => Number(p.find((x) => x.type === t)?.value) % 24;
-    const elapsed = (g('hour') * 3600 + g('minute') * 60 + g('second')) * 1000;
-    return 86_400_000 - elapsed + 1000;
-  }
-  const next = new Date(now);
-  next.setHours(24, 0, 1, 0);
-  return next.getTime() - now.getTime();
-}
+/** In Node a pending timer keeps the process running, and a script that reads the theme once should end. */
+const background = <T>(timer: T): T => {
+  (timer as { unref?: () => void }).unref?.();
+  return timer;
+};
 
+const QUARTER_HOUR = 900_000;
+
+/**
+ * Look again a second into every quarter of an hour. Midnight falls on one in
+ * every time zone, so the icons change on time, also on days that are an hour
+ * longer or shorter and after the device has moved to another zone.
+ */
 function schedule() {
   if (typeof setTimeout === 'undefined') return;
-  clearTimeout(timers.midnight);
-  timers.midnight = setTimeout(() => {
-    refresh();
-    schedule();
-  }, Math.min(msUntilNextMidnight(), 2 ** 31 - 1));
+  clearTimeout(timer);
+  timer = background(
+    setTimeout(() => {
+      schedule();
+      refresh();
+    }, QUARTER_HOUR - (Date.now() % QUARTER_HOUR) + 1000),
+  );
+}
+
+function onVisible() {
+  if (document.visibilityState !== 'visible') return;
+  refresh();
+  schedule();
 }
 
 function start() {
@@ -102,26 +110,26 @@ function start() {
   started = true;
   state = computeState();
   schedule();
-  timers.hourly = setInterval(refresh, 3_600_000);
-  if (typeof document !== 'undefined') {
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') {
-        refresh();
-        schedule();
-      }
-    });
-  }
+  // Adding the same listener twice does nothing, so stopping and starting again never stacks them up.
+  if (typeof document !== 'undefined') document.addEventListener('visibilitychange', onVisible);
+}
+
+function evaluate() {
+  if (started) refresh();
+  else state = computeState();
 }
 
 /** Set options (merged with previous ones) and re-evaluate immediately. */
 export function configure(next: FestiveConfig): void {
   config = { ...config, ...next };
-  if (started) {
-    refresh();
-    schedule();
-  } else {
-    state = computeState();
-  }
+  evaluate();
+}
+
+/** Put a component's options on top of those from `configure`, or take them away again. */
+export function setLayer(owner: object, options?: FestiveConfig): void {
+  if (options) layers.set(owner, options);
+  else layers.delete(owner);
+  evaluate();
 }
 
 export function getState(): FestiveState {
@@ -140,10 +148,9 @@ export function subscribe(fn: (s: FestiveState) => void): () => void {
   return () => listeners.delete(fn);
 }
 
-/** Stop timers (tests, SSR teardown). */
+/** Stop following the clock (tests, teardown). Reading the theme or subscribing starts it again. */
 export function stop(): void {
-  clearTimeout(timers.midnight);
-  clearInterval(timers.hourly);
-  timers = {};
+  clearTimeout(timer);
+  if (typeof document !== 'undefined') document.removeEventListener('visibilitychange', onVisible);
   started = false;
 }

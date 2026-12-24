@@ -33,31 +33,29 @@ authentication error, stop and tell the user; do not try another package name. I
 | The project… | Do this |
 |---|---|
 | renders in the browser and uses Lucide, Tabler, Feather, Font Awesome, Bootstrap Icons, Phosphor's web font, Remix Icon, MDI, Material Icons/Symbols or MUI icons | **Auto-swap.** Add `import 'festicon/auto';` to the client entry point. Nothing else changes. |
-| is server-rendered React (Next.js, Remix) with one of those libraries | **Auto-swap after hydration**, with the component below. |
+| is server-rendered React (Next.js, Remix) with one of those libraries | **`<AutoSwap />`** from `festicon/react` (React 18 or later), once in the root layout, as below. |
+| is server-rendered Vue or Svelte (Nuxt, SvelteKit) with one of those libraries | **`startAutoSwap()`** from `festicon`, called in the root layout's `onMounted` or `onMount`. |
+| is an Astro site with one of those libraries | **Auto-swap**, as `<script>import 'festicon/auto';</script>` in the layout. It leaves each island alone until that one has started. |
 | uses a library that leaves no icon name in the DOM (Heroicons, react-icons, Phosphor's React components, an SVG sprite, hand-written SVGs) | **Mark the icons.** Either add `data-festive-icon="home"` to the icon's element and use auto-swap, or wrap it: `<Festive name="home">…</Festive>` in React, `<festive-swap name="home">…</festive-swap>` elsewhere. |
 | has no icon library, or the user wants the built-in icons | **Use the elements**: `<festive-icon name="bell" label="Notifications">` after `import 'festicon/web-component';`, or `<FestiveIcon name="bell" label="Notifications" />` from `festicon/react`. |
-| has no bundler | Copy `node_modules/festicon/dist/festicon.js` into the served folder and add `<script type="module" src="/festicon.js"></script>`. That one file registers the elements and starts auto-swap. |
+| has no bundler | Add `<script type="module" src="https://cdn.jsdelivr.net/npm/festicon@0.1/dist/festicon.js"></script>`, or copy that one file into the served folder. It registers the elements and starts auto-swap. |
 
 Prefer auto-swap when it applies: it is one line and leaves the project's markup alone.
 
-Server-rendered React, as a client component mounted once in the root layout:
+Server-rendered React (in Next.js, `app/layout.tsx`; it can stay a server component):
 
 ```tsx
-'use client';
-import { useEffect } from 'react';
-import { configure, startAutoSwap } from 'festicon';
+import { AutoSwap } from 'festicon/react';
 
-export function FestiveIcons({ region }: { region?: string }) {
-  useEffect(() => {
-    configure({ region });
-    return startAutoSwap(); // returns the function that stops it and restores every icon
-  }, [region]);
-  return null;
-}
+<body>
+  {children}
+  <AutoSwap region={user?.country} />
+</body>
 ```
 
-Do not import `festicon/auto` from server code or a shared module in a server-rendered app:
-it starts as soon as the DOM is ready, which is before React has compared the server's HTML.
+`<AutoSwap>` renders nothing. It starts after hydration, takes the options from step 5 as props,
+and puts every icon and option back when it unmounts. Sections in `<Suspense>` wait for their turn. Do not import `festicon/auto` in a server-rendered React,
+Vue or Svelte app: it starts as soon as the DOM is ready, before the framework has compared the server's HTML.
 
 ## 4. Only these icons change
 
@@ -96,7 +94,8 @@ before adding it: it is a product decision, not part of the wiring.
 Festival ids: `new-year`, `lunar-new-year`, `valentines`, `carnival`, `st-patricks`, `holi`,
 `nowruz`, `ramadan`, `eid-al-fitr`, `eid-al-adha`, `easter`, `orthodox-easter`, `songkran`,
 `halloween`, `dia-de-muertos`, `diwali`, `thanksgiving-us`, `thanksgiving-ca`, `hanukkah`,
-`orthodox-christmas`, `christmas`. If one is rejected, read `FESTIVALS` from the package for the
+`christmas`, `orthodox-christmas`, `armenian-christmas`, `dia-dos-namorados` (Brazil),
+`amor-y-amistad` (Colombia), `orthodox-carnival` (Greece, Cyprus). If one is rejected, read `FESTIVALS` from the package for the
 current list.
 
 ## 6. Check it
@@ -123,12 +122,17 @@ from the time zone) versus what they could pass in.
   Test with `?festive=halloween`, not by waiting.
 - **Auto-swap misses an icon.** Its element carries no name the library recognises. Add
   `data-festive-icon="<name>"` to it.
+- **The icon is an `<img>`.** It can't hold a drawing. Put `data-festive-icon="<name>"` on an element around it.
+- **Ratings and like buttons.** Auto-swap keeps a filled star or heart filled, and follows a click. For icons marked by hand, say
+  which it is (`data-festive-icon="star-filled"`); on `FestiveIcon`, `Festive` and the elements, set `filled`.
 - **An icon must never change** (a logo, a brand mark, a legal symbol). Put `data-festive-skip`
   on it or on any ancestor.
 - **Icons inside a shadow root** are not scanned. Call `startAutoSwap({ root })` with an element
   inside that shadow root.
-- **A strict Content-Security-Policy.** Auto-swap adds one `<style>` element. If inline styles are
-  blocked, use the wrapper or element options instead.
+- **An icon-font element that also holds its label** (`<a class="fa fa-home">Home</a>`) is left
+  alone. Give the icon an element of its own.
+- **Styles don't reach the drawing in `<festive-icon>`.** It is in a shadow root: colour and font size are inherited,
+  and `festive-icon::part(icon)` styles the `<svg>`.
 - **Filled icon sets.** The festive drawings are outline icons with round 2-unit strokes. Next to
   a filled set (Material's default, Font Awesome solid) they look lighter for the length of the
   festival. Show the user the screenshot and let them decide; `startAutoSwap({ mono: true })`

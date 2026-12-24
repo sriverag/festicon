@@ -1,10 +1,10 @@
 import { type CalendarDay, addDays, formatDay, ordinal, toCalendarDay } from './dates.js';
 import { FESTIVALS_BY_ID, type Festival, type Occurrence } from './festivals.js';
-import { FALLBACK_FESTIVALS, REGIONS, type RegionWindowOverride } from './regions.js';
+import { FALLBACK_FESTIVALS, REGIONS, regionCode, type RegionConfig, type RegionWindowOverride } from './regions.js';
 import type { ThemeId } from '../themes/types.js';
 
 export interface ResolveOptions {
-  /** ISO 3166-1 alpha-2 country. Unknown/undefined → only globally shared festivals. */
+  /** ISO 3166-1 alpha-2 country, in any case. Unknown/undefined → only globally shared festivals. */
   region?: string;
   /** Extra festival ids this user celebrates (e.g. from their profile). */
   celebrate?: string[];
@@ -31,16 +31,21 @@ export interface ActiveFestival {
   daysUntil: number;
 }
 
+function regionConfig(region?: string): RegionConfig | undefined {
+  const code = regionCode(region);
+  return code ? REGIONS[code] : undefined;
+}
+
 /** Which festival ids are enabled for these options. */
 export function enabledFestivals(opts: ResolveOptions = {}): string[] {
-  const base = opts.festivals ?? (opts.region && REGIONS[opts.region.toUpperCase()]?.festivals) ?? FALLBACK_FESTIVALS;
+  const base = opts.festivals ?? regionConfig(opts.region)?.festivals ?? FALLBACK_FESTIVALS;
   const set = new Set([...base, ...(opts.celebrate ?? [])]);
   for (const id of opts.exclude ?? []) set.delete(id);
-  return [...set].filter((id) => FESTIVALS_BY_ID[id]);
+  return [...set].filter((id) => Object.prototype.hasOwnProperty.call(FESTIVALS_BY_ID, id));
 }
 
 function windowFor(f: Festival, region?: string): Required<RegionWindowOverride> {
-  const o = region ? REGIONS[region.toUpperCase()]?.windows?.[f.id] : undefined;
+  const o = regionConfig(region)?.windows?.[f.id];
   return { lead: o?.lead ?? f.lead, trail: o?.trail ?? f.trail };
 }
 
@@ -55,7 +60,7 @@ export function getActiveFestivals(date: Date | CalendarDay = new Date(), opts: 
   for (const id of enabledFestivals(opts)) {
     const f = FESTIVALS_BY_ID[id]!;
     const { lead, trail } = windowFor(f, opts.region);
-    // Windows can cross year boundaries (and Christmas lead in PH is ~100 days),
+    // Windows can cross year boundaries (and Christmas lead in PH is 114 days),
     // so check occurrences starting in adjacent years too.
     for (const y of [today.y - 1, today.y, today.y + 1]) {
       for (const occ of f.occurrences(y)) {
@@ -80,12 +85,15 @@ export function getActiveFestivals(date: Date | CalendarDay = new Date(), opts: 
   );
 
   // Genuine ties between festivals that are both underway (e.g. Christmas and
-  // Hanukkah in 2027) rotate daily, so neither permanently wins.
+  // Hanukkah in 2027): each has the day it is named for, and the other days
+  // rotate, so neither permanently wins.
   const top = out[0];
   if (top && top.phase === 'during') {
     const tied = out.filter((a) => a.phase === 'during' && a.festival.priority === top.festival.priority);
     if (tied.length > 1) {
-      const pick = tied[t % tied.length]!;
+      const named = tied.filter((a) => a.daysUntil === 0);
+      const among = named.length ? named : tied;
+      const pick = among[Math.abs(t) % among.length]!;
       return [pick, ...out.filter((a) => a !== pick)];
     }
   }

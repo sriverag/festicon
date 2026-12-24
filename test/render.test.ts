@@ -38,6 +38,28 @@ describe('rendering', () => {
     for (const t of themeIds) expect(Object.keys(THEMES[t].icons).sort(), t).toEqual([...BASE_ICON_NAMES].sort());
   });
 
+  it('fills a star or a heart, and only the outline of it', () => {
+    for (const name of ['star', 'heart'] as const) {
+      expect(renderIcon(name, null, { filled: true })).toContain('fill="currentColor"');
+      for (const t of themeIds) {
+        const svg = renderIcon(name, t, { filled: true });
+        expect(svg.slice(0, svg.indexOf('>')), `${t}/${name}`).toContain('fill="currentColor"');
+        const shapes = [...svg.slice(svg.indexOf('>') + 1).matchAll(/<(?:path|circle|ellipse|rect)[^>]*>/g)].map(([m]) => m);
+        // Something takes the fill, and lines in the theme's colours never do. (The braided Easter bread is an outline in colour.)
+        const filled = shapes.filter((m) => !m.includes(' fill='));
+        expect(filled.length, `${t}/${name}`).toBeGreaterThan(0);
+        if (t !== 'orthodox-easter') for (const m of filled) expect(m, `${t}/${name}`).not.toContain(' stroke="#');
+      }
+    }
+    expect(renderIcon('home', 'halloween', { filled: true })).toBe(renderIcon('home', 'halloween'));
+  });
+
+  it('knows icons by the names other libraries have for them, wherever they are drawn', () => {
+    expect(renderIcon('shopping-cart', 'christmas')).toBe(renderIcon('cart', 'christmas'));
+    expect(festiveArt('magnifying-glass', 'diwali')).toBe(festiveArt('search', 'diwali'));
+    expect(() => renderIcon('rocket')).toThrow(/Unknown icon "rocket"/);
+  });
+
   it('mono mode uses only currentColor', () => {
     for (const t of themeIds) for (const n of BASE_ICON_NAMES) expect(renderIcon(n, t, { mono: true }), `${t}/${n}`).not.toMatch(/#[0-9a-f]{3,6}/i);
   });
@@ -80,6 +102,9 @@ describe('rendering', () => {
     // Lookalikes that mean something else stay unmapped.
     for (const name of ['list', 'arrow-left', 'chevron-right', 'pin', 'unlock', 'upload', 'minus']) expect(resolveIconName(name), name).toBeUndefined();
     for (const target of Object.values(ICON_ALIASES)) expect(BASE_ICONS[target]).toBeDefined();
+    // Written as lists, so a name could end up in two of them, or hide one of our own.
+    const names = Object.keys(ICON_ALIASES);
+    expect(names.filter((n) => n in BASE_ICONS)).toEqual([]);
   });
 });
 
